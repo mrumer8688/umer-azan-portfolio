@@ -18,7 +18,7 @@ html.lenis, html.lenis body { height: auto; }
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
-  background: var(--color-ink);
+  background: #0b0807; /* warm charcoal, never flat black */
 }
 body {
   background: transparent;
@@ -39,13 +39,9 @@ body {
 
 @layer components {
 /* ---------- Brand text ---------- */
+/* Highlight words: one solid brand orange (no animated gradient text). */
 .text-grad {
-  background: linear-gradient(100deg, #ff4d00 0%, #ff7a1a 35%, #ffb066 50%, #ff7a1a 65%, #ff4d00 100%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 7s ease-in-out infinite;
+  color: #ff7a1a;
 }
 .big-type {
   font-weight: 800;
@@ -55,7 +51,7 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 10px 40px rgba(255, 106, 0, 0.35));
+  filter: drop-shadow(0 10px 30px rgba(255, 106, 0, 0.16));
   user-select: none;
 }
 
@@ -69,21 +65,21 @@ body {
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s, box-shadow 0.35s;
 }
 .card-hover:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255, 106, 0, 0.55);
-  box-shadow: 0 30px 60px -25px rgba(255, 106, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateY(-4px);
+  border-color: rgba(255, 106, 0, 0.45);
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .card-hot {
   background: linear-gradient(160deg, #f26b12 0%, #c24600 45%, #3d1400 100%);
-  border-color: rgba(255, 140, 50, 0.7);
-  box-shadow: 0 25px 60px -20px rgba(255, 90, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 140, 50, 0.55);
+  box-shadow: 0 20px 44px -26px rgba(255, 90, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-/* Section bands: separated, each with its own glow */
+/* Section bands: separated by a hairline. Calm by default; only .band.lit (Hero/Projects) gets light. */
 .band {
   position: relative;
   isolation: isolate;
-  border-top: 1px solid rgba(255, 106, 0, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding-block: clamp(4rem, 8vw, 6rem);
 }
 .band::before {
@@ -93,17 +89,39 @@ body {
   height: 70%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(60% 80% at 50% 120%, rgba(255, 90, 0, 0.22), transparent 70%);
+  background: none;
 }
+/* Cinematic lighting: used only in Hero and Projects. One warm key light, soft falloff, edge vignette. */
+.band.lit::before {
+  inset: 0;
+  height: auto;
+  background:
+    radial-gradient(45% 55% at 62% 0%, rgba(255, 110, 20, 0.16), transparent 70%),
+    radial-gradient(60% 40% at 62% 100%, rgba(255, 90, 0, 0.07), transparent 75%);
+}
+.band.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(6, 4, 3, 0.55) 100%);
+}
+.cine-key {
+  background:
+    radial-gradient(38% 50% at 66% 32%, rgba(255, 120, 30, 0.2), transparent 70%),
+    linear-gradient(115deg, transparent 40%, rgba(255, 150, 70, 0.05) 55%, transparent 70%);
+}
+.cine-vignette {
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(6, 4, 3, 0.6) 100%),
+    linear-gradient(180deg, transparent 75%, rgba(11, 8, 7, 0.85) 100%);
+}
+
 .band.alt {
   background: linear-gradient(180deg, rgba(10, 9, 8, 0.55) 0%, rgba(5, 5, 5, 0.35) 100%);
 }
-.band.glow-left::before {
-  background: radial-gradient(55% 90% at -5% 110%, rgba(255, 90, 0, 0.28), transparent 70%);
-}
-.band.glow-right::before {
-  background: radial-gradient(55% 90% at 105% 110%, rgba(255, 90, 0, 0.28), transparent 70%);
-}
+
 
 .eyebrow {
   display: inline-flex;
@@ -140,11 +158,11 @@ body {
 .btn-primary {
   color: #120600;
   background: linear-gradient(180deg, #ff8a2a, #ff5a00);
-  box-shadow: 0 10px 30px -8px rgba(255, 106, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 20px -10px rgba(255, 106, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 40px -8px rgba(255, 106, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 26px -12px rgba(255, 106, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 .btn-ghost {
   color: #fff;
@@ -226,13 +244,13 @@ body {
   background-size: 100% 100%, 260% 100%;
   background-position: 0 0, 160% 0;
   background-repeat: no-repeat;
-  opacity: 0.55;
+  opacity: 0;
   transition: background-position 1s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s;
 }
 .card:hover::after,
 .ag-panel:hover::after,
 .ag-panel--active::after {
-  opacity: 1;
+  opacity: 0.6;
   background-position: 0 0, -60% 0;
 }
 .card-hot::after {
@@ -247,7 +265,7 @@ body {
   background-position: 0 0, -60% 0;
 }
 .fold-glow {
-  text-shadow: 0 0 28px rgba(255, 106, 0, 0.45);
+  text-shadow: none;
 }
 
 /* ---------- Progressive enhancement ----------

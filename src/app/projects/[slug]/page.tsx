@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <>
       <Navbar onHome={false} />
       <main id="main" className="relative isolate pt-[72px]">
-        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-[radial-gradient(50%_60%_at_80%_0%,rgba(255,90,0,0.25),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[40rem] bg-[radial-gradient(50%_60%_at_80%_0%,rgba(255,90,0,0.1),transparent_70%)]" />
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
           <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-brand">
             <ArrowLeft className="h-4 w-4" aria-hidden /> Back to projects

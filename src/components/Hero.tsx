@@ -33,10 +33,10 @@ export default function Hero() {
     <section ref={ref} id="home" aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-[72px]">
       {/* Background atmosphere */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="animate-drift absolute -left-40 top-10 h-[34rem] w-[34rem] rounded-full bg-brand/20 blur-[120px]" />
-        <div className="animate-drift absolute -right-32 top-40 h-[28rem] w-[28rem] rounded-full bg-brand-3/20 blur-[120px] [animation-delay:-6s]" />
+        {/* Cinematic key light from upper right, behind the portrait, and a soft floor vignette */}
+        <div className="cine-key absolute inset-0" />
+        <div className="cine-vignette absolute inset-0" />
         <ContourLines className="absolute -left-10 top-0 h-[70%] w-[55%] opacity-50 [mask-image:radial-gradient(80%_80%_at_0%_30%,#000,transparent)]" />
-        <ContourLines className="absolute -right-10 bottom-24 h-[45%] w-[40%] opacity-40 [mask-image:radial-gradient(80%_80%_at_100%_80%,#000,transparent)]" />
       </div>
 
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-10 sm:px-8 lg:grid-cols-[1.15fr_1.2fr_0.42fr] lg:gap-2 xl:grid-cols-[1fr_1.35fr_0.42fr] lg:pt-4">
@@ -95,7 +95,7 @@ export default function Hero() {
         {/* Portrait */}
         <motion.div style={{ y: portraitY }} className="relative order-2 mx-auto w-full max-w-[34rem] lg:max-w-none">
           <div className="relative aspect-[1/1.05]">
-            <div aria-hidden className="absolute inset-x-[22%] bottom-[20%] top-[12%] rounded-full bg-brand/45 blur-[90px]" />
+            <div aria-hidden className="absolute inset-x-[22%] bottom-[20%] top-[12%] rounded-full bg-brand/25 blur-[90px]" />
             <motion.div
               aria-hidden
               style={{ rotate: shapeRotate }}
@@ -130,7 +130,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease }}
-            className="ssr-reveal card card-hover animate-floaty rounded-2xl border-brand/40 bg-black/60 p-5 backdrop-blur"
+            className="ssr-reveal card card-hover rounded-2xl border-brand/40 bg-black/60 p-5 backdrop-blur"
           >
             <p className="text-4xl font-bold text-white">{projects.length}</p>
             <p className="mt-1 text-sm leading-snug text-white/75">
@@ -143,7 +143,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.45, ease }}
-            className="ssr-reveal animate-floaty rounded-2xl bg-[#f6f1ec] p-5 text-black shadow-[0_25px_60px_-20px_rgba(255,106,0,0.5)] [animation-delay:-3s]"
+            className="ssr-reveal rounded-2xl bg-[#f6f1ec] p-5 text-black shadow-[0_20px_40px_-24px_rgba(0,0,0,0.8)] [animation-delay:-3s]"
           >
             <p className="text-4xl font-bold" suppressHydrationWarning>
               {exp.value}

@@ -16,7 +16,7 @@ export default function ResumeContact() {
   const hasResume = Boolean(site.resumeUrl);
 
   return (
-    <div className="band alt glow-left">
+    <div className="band alt">
       <div className={`mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:gap-8 ${hasResume ? "lg:grid-cols-[0.85fr_2.15fr]" : ""}`}>
         {/* Resume: shown only once a CV is configured */}
         {hasResume && (

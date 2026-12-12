@@ -11,7 +11,7 @@ const cards = [
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="band alt glow-right">
+    <section id="about" aria-labelledby="about-title" className="band alt">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center lg:gap-14">
         <SectionHeading id="about-title" eyebrow="About me" title="Developer With" highlight="Purpose.">
           <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted">

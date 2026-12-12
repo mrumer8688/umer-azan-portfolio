@@ -8,7 +8,7 @@ import { projects } from "@/data/site";
 
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="band glow-left">
+    <section id="projects" aria-labelledby="projects-title" className="band lit">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.75fr_2fr] lg:gap-12">
         <SectionHeading id="projects-title" eyebrow="Featured projects" title="Selected Work That Showcases" highlight="My Skills.">
           <Link href="/projects" className="btn btn-ghost mt-8">

@@ -26,7 +26,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="band glow-left">
+    <section id="services" aria-labelledby="services-title" className="band">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center lg:gap-14">
         <SectionHeading
           id="services-title"

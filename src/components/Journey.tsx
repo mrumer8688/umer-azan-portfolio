@@ -5,7 +5,7 @@ import { education, experience } from "@/data/site";
 function Head({ icon: Icon, label, title, id }: { icon: typeof Briefcase; label: string; title: string; id: string }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-b from-[#ff8a2a] to-[#e65400] text-black shadow-[0_10px_30px_-8px_rgba(255,106,0,0.7)]">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-b from-[#ff8a2a] to-[#e65400] text-black shadow-[0_8px_20px_-12px_rgba(255,106,0,0.5)]">
         <Icon className="h-6 w-6" aria-hidden />
       </span>
       <div>
@@ -21,7 +21,7 @@ function Head({ icon: Icon, label, title, id }: { icon: typeof Briefcase; label:
 /** Experience (07) and Education (08): two independent cards sharing one band, like the reference. */
 export default function Journey() {
   return (
-    <div className="band alt glow-right">
+    <div className="band alt">
       <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:items-start">
         <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
           <Reveal direction="horizontal" y={90} className="card p-6 sm:p-8">
@@ -29,7 +29,7 @@ export default function Journey() {
             <ol className="relative mt-8 space-y-8 border-l border-brand/40 pl-7">
               {experience.map((e) => (
                 <li key={e.role + e.company} className="relative">
-                  <span aria-hidden className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,106,0,0.2),0_0_20px_rgba(255,106,0,0.8)]" />
+                  <span aria-hidden className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,106,0,0.18)]" />
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-lg font-semibold text-white">{e.role}</h3>
                     {e.current && (
@@ -72,7 +72,7 @@ export default function Journey() {
             <ol className="relative mt-8 space-y-8 border-l border-brand/40 pl-7">
               {education.map((ed) => (
                 <li key={ed.degree} className="relative">
-                  <span aria-hidden className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,106,0,0.2),0_0_20px_rgba(255,106,0,0.8)]" />
+                  <span aria-hidden className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,106,0,0.18)]" />
                   <h3 className="text-lg font-semibold text-white">{ed.degree}</h3>
                   <p className="mt-0.5 font-medium text-brand-2">{ed.institution}</p>
                   <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-white/70">

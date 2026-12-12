@@ -7,7 +7,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
   const year = new Date().getFullYear();
   return (
     <footer className="relative isolate overflow-hidden border-t border-brand/20">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(60%_70%_at_50%_0%,rgba(255,90,0,0.28),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(60%_70%_at_50%_0%,rgba(255,90,0,0.12),transparent_70%)]" />
       <div className="mx-auto max-w-[90rem] px-3 pt-10 sm:pt-14">
         <BigType />
       </div>
