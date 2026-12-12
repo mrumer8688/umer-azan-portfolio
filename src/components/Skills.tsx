@@ -4,7 +4,8 @@ import {
   SiExpress, SiGit, SiGithub, SiHtml5, SiJavascript, SiMongodb, SiMongoose,
   SiNextdotjs, SiNodedotjs, SiReact, SiTailwindcss,
 } from "react-icons/si";
-import Reveal from "./Reveal";
+import ScrubReveal from "./ScrubReveal";
+import SkillsStrip from "./SkillsStrip";
 import SectionHeading from "./SectionHeading";
 
 type Skill = { name: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; color: string };
@@ -31,19 +32,20 @@ export default function Skills() {
     <section id="skills" aria-labelledby="skills-title" className="band alt">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center lg:gap-14">
         <SectionHeading id="skills-title" eyebrow="My skills" title="Technologies" highlight="I Work With." />
-        <Reveal stagger={0.05} y={40} blur={6} scale={0.85} role="list" aria-label="Skills" className="flex flex-wrap gap-3">
+        <ScrubReveal role="list" aria-label="Skills" className="flex flex-wrap gap-3">
             {skills.map((s) => (
               <div
                 role="listitem"
                 key={s.name}
-                className="card group flex min-h-[52px] items-center gap-3 rounded-2xl px-4 py-2.5 transition hover:-translate-y-1 hover:border-brand/60"
+                className="card group flex min-h-[52px] items-center gap-3 rounded-2xl px-4 py-2.5 transition-[translate,border-color] duration-200 hover:-translate-y-1 hover:border-brand/60"
               >
                 <s.icon className="h-6 w-6 shrink-0 transition group-hover:scale-110" style={{ color: s.color }} aria-hidden />
                 <span className="text-[0.92rem] font-medium text-white">{s.name}</span>
               </div>
             ))}
-        </Reveal>
+        </ScrubReveal>
       </div>
+      <SkillsStrip names={skills.map((s) => s.name)} />
     </section>
   );
 }

@@ -321,3 +321,9 @@ html.js-motion .fold-text-piece {
 /* Projects swipe carousel (phones, tablets, reduced motion): native scroll without a visible bar */
 .pg-snap { scrollbar-width: none; overscroll-behavior-x: contain; }
 .pg-snap::-webkit-scrollbar { display: none; }
+
+/* Skills strip: outlined words alternate with faint solid ones */
+.skill-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 140, 60, 0.45);
+}
