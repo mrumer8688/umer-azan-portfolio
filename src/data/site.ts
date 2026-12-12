@@ -72,6 +72,10 @@ export type Project = {
   role: string | null;
   /** e.g. "Solo project (independently developed)". null = the Project Type section is hidden. */
   projectType: string | null;
+  /** Longer case-study overview. Falls back to `summary`. */
+  overview?: string;
+  /** Intended scope of a concept project (not claimed as implemented). Empty/absent = hidden. */
+  plannedScope?: string[];
 };
 
 // Summaries and tags come from the reference design and are awaiting confirmation.
@@ -110,7 +114,20 @@ export const projects: Project[] = [
     slug: "rankify",
     name: "Rankify",
     summary:
-      "An SEO platform to analyze websites, track rankings, and get data-driven optimization insights.",
+      "An all-in-one SEO management platform concept that brings different SEO tools and optimization workflows into one centralized application.",
+    overview:
+      "Rankify is an SEO platform concept designed to help users manage different aspects of search engine optimization from one place.",
+    // Confirmed by Umer: purpose, overview and intended scope. Implemented features, role, project type and tags pending.
+    plannedScope: [
+      "Website audits",
+      "Technical SEO",
+      "On-page optimization",
+      "Off-page SEO",
+      "Keyword research",
+      "Backlink analysis",
+      "Rank tracking",
+      "Competitor analysis",
+    ],
     tags: ["React.js", "Express.js", "MongoDB"],
     image: null,
     liveUrl: null,

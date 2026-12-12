@@ -81,10 +81,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <Reveal className="card p-6 md:col-span-2">
               <h2 className="text-xl font-semibold text-white">Overview</h2>
-              <p className="mt-3 leading-relaxed text-muted">{project.summary}</p>
+              <p className="mt-3 leading-relaxed text-muted">{project.overview ?? project.summary}</p>
+              {project.plannedScope && project.plannedScope.length > 0 && (
+                <>
+                  <h3 className="mt-6 text-base font-semibold text-white">Intended scope</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2" aria-label="Intended scope">
+                    {project.plannedScope.map((s) => (
+                      <li key={s} className="chip !text-[0.8rem]">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               {project.features.length > 0 && (
                 <>
-                  <h2 className="mt-8 text-xl font-semibold text-white">Features</h2>
+                  <h2 className="mt-8 text-xl font-semibold text-white">Key Features</h2>
                   <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-muted marker:text-brand">
                     {project.features.map((f) => (
                       <li key={f}>{f}</li>
