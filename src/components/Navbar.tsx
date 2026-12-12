@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ResumeButton from "./ResumeButton";
-import { navLinks } from "@/data/site";
+import { navLinks, site } from "@/data/site";
 
 export default function Navbar({ onHome = true }: { onHome?: boolean }) {
   const [active, setActive] = useState("home");
@@ -120,9 +120,11 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
                   </a>
                 </motion.li>
               ))}
-              <li className="pt-6" onClick={() => setOpen(false)}>
-                <ResumeButton variant="primary" className="w-full" />
-              </li>
+              {site.resumeUrl && (
+                <li className="pt-6" onClick={() => setOpen(false)}>
+                  <ResumeButton variant="primary" className="w-full" />
+                </li>
+              )}
             </ul>
           </motion.div>
         )}

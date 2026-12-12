@@ -5,9 +5,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CircleAlert, CircleCheck, FileText, LoaderCircle, Mail, PenLine, User } from "lucide-react";
 import { validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { PREFILL_EVENT } from "@/lib/prefill";
+import { site } from "@/data/site";
 
 const empty: ContactInput = { name: "", email: "", subject: "", message: "" };
-type Status = { kind: "idle" | "sending" | "success" | "error"; text?: string };
+type Status = { kind: "idle" | "sending" | "success" | "error"; text?: string; offerEmail?: boolean };
+
+/** Message shown when the form can't deliver: points to email when one is configured. */
+function unavailable(reason: string): Status {
+  return site.email
+    ? { kind: "error", text: `${reason} You can email me directly instead:`, offerEmail: true }
+    : { kind: "error", text: `${reason} Please try again later.` };
+}
 
 export default function ContactForm() {
   const [form, setForm] = useState<ContactInput>(empty);
@@ -48,26 +56,39 @@ export default function ContactForm() {
       return;
     }
     setStatus({ kind: "sending" });
+    let res: Response;
     try {
-      const res = await fetch("/api/contact", {
+      res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, company: honeypot.current?.value || "" }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        if (data.errors) setErrors(data.errors);
-        throw new Error(data.error || "Your message couldn't be sent right now. Please try again shortly.");
-      }
+    } catch {
+      setStatus(unavailable("Couldn't reach the server."));
+      return;
+    }
+    const data: { ok?: boolean; code?: string; error?: string; errors?: ContactErrors } = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
       setForm(empty);
       setTouched({});
       setErrors({});
       setStatus({ kind: "success", text: "Thanks! Your message has been sent. I'll get back to you soon." });
-    } catch (err) {
-      setStatus({
-        kind: "error",
-        text: err instanceof Error && err.message !== "Failed to fetch" ? err.message : "Network error. Please check your connection and try again.",
-      });
+      return;
+    }
+    switch (data.code) {
+      case "validation":
+        if (data.errors) setErrors(data.errors);
+        setStatus({ kind: "error", text: data.error || "Please fix the highlighted fields." });
+        break;
+      case "rate_limited":
+        setStatus({ kind: "error", text: data.error || "Too many messages. Please try again in a few minutes." });
+        break;
+      case "not_configured":
+        setStatus(unavailable("The contact form isn't connected yet."));
+        break;
+      default:
+        // provider_error, timeout, or an unexpected response (e.g. no API on a static host)
+        setStatus(unavailable("Your message couldn't be sent right now."));
     }
   }
 
@@ -155,7 +176,17 @@ export default function ContactForm() {
                 ) : (
                   <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                 )}
-                {status.text}
+                <span>
+                  {status.text}
+                  {status.offerEmail && site.email && (
+                    <>
+                      {" "}
+                      <a href={`mailto:${site.email}?subject=${encodeURIComponent(form.subject)}`} className="font-semibold text-white underline underline-offset-2 hover:text-brand">
+                        {site.email}
+                      </a>
+                    </>
+                  )}
+                </span>
               </motion.p>
             )}
           </AnimatePresence>

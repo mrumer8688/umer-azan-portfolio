@@ -44,7 +44,7 @@ export default function ProjectShowcase() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
             transition={{ duration: 0.35 }}
-            className="grid gap-5 md:grid-cols-[1.4fr_1fr] md:items-end"
+            className="ssr-reveal grid gap-5 md:grid-cols-[1.4fr_1fr] md:items-end"
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">

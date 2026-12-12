@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: `${site.name} | ${site.role}`, description: site.description, images: ["/og.jpg"] },
   icons: { icon: "/icon.svg" },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = { themeColor: "#050505", colorScheme: "dark" };
@@ -43,7 +44,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     sameAs: site.socials.map((s) => s.url).filter(Boolean),
   };
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Progressive enhancement: entrance animations may hide content only when JS runs.
+            If the app has not started within 6s, the class is removed and everything shows. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(d){d.classList.add('js-motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},6000)})(document.documentElement)",
+          }}
+        />
+      </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-black">
           Skip to content

@@ -9,7 +9,13 @@ import SectionHeading from "./SectionHeading";
 import { testimonials } from "@/data/site";
 import { prefillSubject } from "@/lib/prefill";
 
+/** Hidden entirely until real testimonials are added to `testimonials` in src/data/site.ts. */
 export default function Testimonials() {
+  if (testimonials.length === 0) return null;
+  return <TestimonialsSection />;
+}
+
+function TestimonialsSection() {
   const [i, setI] = useState(0);
   const n = testimonials.length;
   const go = (d: number) => setI((v) => (v + d + n) % n);

@@ -205,7 +205,7 @@ const AnimatedContent = ({
   ]);
 
   return (
-    <div ref={ref} className={className} style={{ visibility: 'hidden', ...style }} {...props}>
+    <div ref={ref} data-reveal="" className={className} style={{ visibility: 'hidden', ...style }} {...props}>
       {children}
     </div>
   );

@@ -250,6 +250,25 @@ body {
   text-shadow: 0 0 28px rgba(255, 106, 0, 0.45);
 }
 
+/* ---------- Progressive enhancement ----------
+   Content is hidden for its entrance animation only when JS is running (html.js-motion,
+   set by an inline script in layout.tsx). Without JS, or if JS fails to start, everything is visible. */
+html:not(.js-motion) [data-reveal],
+html:not(.js-motion) .ssr-reveal,
+html:not(.js-motion) .fold-text-piece,
+html:not(.js-motion) .fold-text-slat:not([data-fold-slat="b"]),
+html:not(.js-motion) .ag-panel__text {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* With JS: folded letters start hidden until FoldText sets their state (avoids a flash before hydration). */
+html.js-motion .fold-text-piece {
+  opacity: 0;
+}
+
 /* ---------- Motion ---------- */
 @keyframes shine {
   0%, 100% { background-position: 0% 50%; }

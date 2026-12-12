@@ -19,6 +19,7 @@ export default function ScrollEffects() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
 
   useEffect(() => {
+    document.documentElement.classList.add("motion-ready");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lenis: Lenis | null = null;
     const tick = (time: number) => lenis?.raf(time * 1000);

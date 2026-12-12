@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import ProjectLinks from "@/components/ProjectLinks";
 import ProjectThumb from "@/components/ProjectThumb";
 import Reveal from "@/components/Reveal";
-import { getProject, projects } from "@/data/site";
+import { getProject, projects, site } from "@/data/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -17,7 +17,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return { title: `${p.name} – Case Study`, description: p.summary, alternates: { canonical: `/projects/${p.slug}` } };
+  const title = `${p.name} – Case Study`;
+  const image = p.image ?? "/og.jpg";
+  return {
+    title,
+    description: p.summary,
+    alternates: { canonical: `/projects/${p.slug}` },
+    openGraph: { type: "article", title, description: p.summary, url: `/projects/${p.slug}`, siteName: site.brand, images: [{ url: image, alt: p.name }] },
+    twitter: { card: "summary_large_image", title, description: p.summary, images: [image] },
+  };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -26,6 +34,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
   const idx = projects.findIndex((p) => p.slug === slug);
   const next = projects[(idx + 1) % projects.length];
+  const hasLinks = Boolean(project.liveUrl || project.repoUrl);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.name,
+    description: project.summary,
+    url: `${site.url}/projects/${project.slug}`,
+    keywords: project.tags.join(", "),
+    author: { "@type": "Person", name: site.name, url: site.url },
+    ...(project.liveUrl ? { sameAs: [project.liveUrl] } : {}),
+  };
 
   return (
     <>
@@ -75,10 +94,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   </li>
                 ))}
               </ul>
-              <h2 className="mt-8 text-xl font-semibold text-white">Links</h2>
-              <div className="mt-4">
-                <ProjectLinks project={project} />
-              </div>
+              {hasLinks && (
+                <>
+                  <h2 className="mt-8 text-xl font-semibold text-white">Links</h2>
+                  <div className="mt-4">
+                    <ProjectLinks project={project} />
+                  </div>
+                </>
+              )}
             </Reveal>
           </div>
 
@@ -97,6 +120,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </main>
       <Footer onHome={false} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }

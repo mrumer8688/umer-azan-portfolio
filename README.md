@@ -36,8 +36,20 @@ The animated orange slat background is React Bits **MicroSlats** (`npx shadcn@la
 
 ## Contact form
 
-The form posts to `/api/contact`, which validates on the server, blocks bots (honeypot + rate limit) and sends the message by email through [Resend](https://resend.com).
-Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. Until those are set, the form shows a clear error instead of pretending to send.
+The form posts to `/api/contact`, which validates on the server, blocks bots (honeypot + rate limit, 5 messages per 10 minutes per IP) and sends the message by email. Copy `.env.example` to `.env.local` and configure one provider:
+
+- **Resend** (preferred): set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (optionally `CONTACT_FROM_EMAIL` with a verified sender).
+- **Formspree**: set `FORMSPREE_FORM_ID`.
+
+Until a provider is set, the form never pretends to send: it says it isn't connected yet and, once `email` is filled in `src/data/site.ts`, offers a direct mailto link. Delivery times out after 10 seconds. The API answers with a `code` (`validation`, `rate_limited`, `not_configured`, `provider_error`, `timeout`) that the form maps to a clear message.
+
+## Missing content shows nothing, not placeholders
+
+Values that are `null` in `src/data/site.ts` are simply not rendered: the resume card and resume buttons appear once `resumeUrl` is set, social icons once each profile URL is set, contact rows once email/profiles are set, project Live Demo / Source Code buttons once `liveUrl` / `repoUrl` are set, and the Testimonials section once `testimonials` has real entries.
+
+## Progressive enhancement
+
+Entrance animations only hide content while JavaScript is running (`html.js-motion`, set by an inline script). Without JavaScript, or if the app fails to start within 6 seconds, every section is shown in its final state.
 
 ## Deploy
 

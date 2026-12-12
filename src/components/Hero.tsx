@@ -46,7 +46,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="text-lg font-medium text-white/90 sm:text-xl"
+            className="ssr-reveal text-lg font-medium text-white/90 sm:text-xl"
           >
             Hello, I&apos;m {site.firstName}
           </motion.p>
@@ -65,7 +65,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.16, ease }}
-            className="mt-6 max-w-[27rem] text-[1.02rem] leading-relaxed text-white/80"
+            className="ssr-reveal mt-6 max-w-[27rem] text-[1.02rem] leading-relaxed text-white/80"
           >
             {site.intro} I work with React.js, Next.js and the MERN stack.
           </motion.p>
@@ -73,7 +73,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.24, ease }}
-            className="mt-8 flex flex-wrap gap-3"
+            className="ssr-reveal mt-8 flex flex-wrap gap-3"
           >
             <a href="#projects" className="btn btn-primary">
               View Projects <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -86,7 +86,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-8"
+            className="ssr-reveal mt-8"
           >
             <SocialLinks />
           </motion.div>
@@ -102,7 +102,7 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.9, skewX: -12 }}
               animate={{ opacity: 1, scale: 1, skewX: -12 }}
               transition={{ duration: 1, ease }}
-              className="absolute inset-x-[16%] bottom-[4%] top-[4%] rounded-[2.75rem] bg-[linear-gradient(165deg,#ff9a3c_0%,#ff6a00_40%,#b83800_85%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]"
+              className="ssr-reveal absolute inset-x-[16%] bottom-[4%] top-[4%] rounded-[2.75rem] bg-[linear-gradient(165deg,#ff9a3c_0%,#ff6a00_40%,#b83800_85%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]"
             >
               <div className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(70%_50%_at_30%_10%,rgba(255,255,255,0.35),transparent_60%)]" />
             </motion.div>
@@ -110,7 +110,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.15, ease }}
-              className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]"
+              className="ssr-reveal absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]"
             >
               <Image
                 src="/images/umer-portrait.webp"
@@ -130,7 +130,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.35, ease }}
-            className="card card-hover animate-floaty rounded-2xl border-brand/40 bg-black/60 p-5 backdrop-blur"
+            className="ssr-reveal card card-hover animate-floaty rounded-2xl border-brand/40 bg-black/60 p-5 backdrop-blur"
           >
             <p className="text-4xl font-bold text-white">{projects.length}</p>
             <p className="mt-1 text-sm leading-snug text-white/75">
@@ -143,7 +143,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.45, ease }}
-            className="animate-floaty rounded-2xl bg-[#f6f1ec] p-5 text-black shadow-[0_25px_60px_-20px_rgba(255,106,0,0.5)] [animation-delay:-3s]"
+            className="ssr-reveal animate-floaty rounded-2xl bg-[#f6f1ec] p-5 text-black shadow-[0_25px_60px_-20px_rgba(255,106,0,0.5)] [animation-delay:-3s]"
           >
             <p className="text-4xl font-bold" suppressHydrationWarning>
               {exp.value}
@@ -160,6 +160,7 @@ export default function Hero() {
       {/* Large decorative typography */}
       <div className="relative z-10 mx-auto mt-6 max-w-[90rem] overflow-hidden px-4 pb-4 lg:-mt-14">
         <motion.div
+          className="ssr-reveal"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3, ease }}

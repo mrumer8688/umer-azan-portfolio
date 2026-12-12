@@ -76,7 +76,6 @@ const FoldText = ({
             className="fold-text-piece"
             data-fold-hinge={safeHinge}
             data-fold-style="blinds"
-            style={startsFolded ? { opacity: 0 } : undefined}
           >
             <span className="fold-text-slat" data-fold-text={content}>
               {content}
@@ -91,7 +90,6 @@ const FoldText = ({
             data-fold-hinge={safeHinge}
             data-fold-style={safeStyle}
             data-fold-text={content}
-            style={startsFolded ? { opacity: 0 } : undefined}
           >
             {content}
           </span>
