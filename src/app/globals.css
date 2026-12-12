@@ -231,8 +231,7 @@ body {
 
 
 /* ---------- Reflective cards: cursor-following glare + diagonal sheen on hover ---------- */
-.card::after,
-.ag-panel::after {
+.card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -248,9 +247,7 @@ body {
   opacity: 0;
   transition: background-position 1s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s;
 }
-.card:hover::after,
-.ag-panel:hover::after,
-.ag-panel--active::after {
+.card:hover::after {
   opacity: 0.6;
   background-position: 0 0, -60% 0;
 }
@@ -273,10 +270,8 @@ body {
    Content is hidden for its entrance animation only when JS is running (html.js-motion,
    set by an inline script in layout.tsx). Without JS, or if JS fails to start, everything is visible. */
 html:not(.js-motion) [data-reveal],
-html:not(.js-motion) .ssr-reveal,
 html:not(.js-motion) .fold-text-piece,
-html:not(.js-motion) .fold-text-slat:not([data-fold-slat="b"]),
-html:not(.js-motion) .ag-panel__text {
+html:not(.js-motion) .fold-text-slat:not([data-fold-slat="b"]) {
   visibility: visible !important;
   opacity: 1 !important;
   transform: none !important;

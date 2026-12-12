@@ -49,9 +49,29 @@ export default function ProjectsGallery() {
       const slides = gsap.utils.toArray<HTMLElement>(".pg-slide", t);
       const bar = sec.querySelector(".pg-bar");
       const distance = () => Math.max(0, r.scrollWidth - window.innerWidth);
+      // Slide centres in rail coordinates (independent of the rail's current x and of offsetParent).
+      const measure = () => {
+        const left = r.getBoundingClientRect().left;
+        return slides.map((s) => {
+          const b = s.getBoundingClientRect();
+          return b.left - left + b.width / 2;
+        });
+      };
+      let centres: number[] = measure();
+      // The current slide is the one whose centre is nearest the screen centre. It is read from the rail's
+      // rendered x (GSAP's cached value) and slide centres measured once per refresh, so no layout reads per frame.
+      const syncActive = () => {
+        const mid = -Number(gsap.getProperty(r, "x")) + window.innerWidth / 2;
+        let best = 0;
+        centres.forEach((c, i) => {
+          if (Math.abs(c - mid) < Math.abs(centres[best] - mid)) best = i;
+        });
+        setActive(best);
+      };
       const tween = gsap.to(r, {
         x: () => -distance(),
         ease: "none",
+        onUpdate: syncActive,
         scrollTrigger: {
           trigger: stg,
           start: "top top",
@@ -63,20 +83,10 @@ export default function ProjectsGallery() {
           // Created after the triggers further down the page, so it must be measured first:
           // its pin spacing shifts everything below it.
           refreshPriority: 1,
+          onRefresh: () => {
+            centres = measure();
+          },
           onUpdate: (self) => {
-            // The slide whose centre is nearest the viewport centre is the current one.
-            const mid = window.innerWidth / 2;
-            let best = 0;
-            let bestD = Infinity;
-            slides.forEach((s, i) => {
-              const b = s.getBoundingClientRect();
-              const d = Math.abs(b.left + b.width / 2 - mid);
-              if (d < bestD) {
-                bestD = d;
-                best = i;
-              }
-            });
-            setActive(best);
             if (bar) gsap.set(bar, { scaleX: self.progress });
           },
         },
@@ -152,7 +162,9 @@ export default function ProjectsGallery() {
       const trig = st.current;
       if (pinned && trig) {
         // Scroll the page to the point where this slide sits in the centre.
-        const centreOffset = slide.offsetLeft + t.offsetLeft + slide.offsetWidth / 2 - window.innerWidth / 2;
+        const railEl = rail.current!;
+        const b = slide.getBoundingClientRect();
+        const centreOffset = b.left - railEl.getBoundingClientRect().left + b.width / 2 - window.innerWidth / 2;
         const max = trig.end - trig.start;
         const y = trig.start + Math.max(0, Math.min(max, centreOffset));
         // Go through Lenis when it is running so the two smooth scrollers don't fight.
@@ -225,8 +237,9 @@ export default function ProjectsGallery() {
                 >
                   <Link
                     href={`/projects/${p.slug}`}
-                    aria-label={`${p.name} case study`}
+                    // Duplicate of the title link below: hidden from keyboard and screen readers.
                     tabIndex={-1}
+                    aria-hidden
                     className={`relative block overflow-hidden ${pinned ? "h-full min-h-[18rem]" : ""}`}
                   >
                     <div className={`pg-cover h-full w-full ${pinned ? "scale-[1.07] [&>div]:aspect-auto [&>div]:h-full" : ""}`}>

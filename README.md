@@ -1,14 +1,26 @@
 # Umer.dev — Portfolio
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide icons.
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · GSAP ScrollTrigger · Lenis · Lucide icons.
 
-## Run it
+## Run it locally
+
+Requires Node.js 20.9 or newer (tested with Node 22) and npm.
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
+npm install                 # install dependencies
+cp .env.example .env.local  # optional: contact form provider and site URL
+npm run dev                 # development server on http://localhost:3000
 ```
+
+## Build for production
+
+```bash
+npm run lint                # TypeScript check (tsc --noEmit)
+npm run build               # production build
+npm start                   # serve the production build on http://localhost:3000
+```
+
+The contact form needs a server (`/api/contact`), so deploy on a Node host such as Vercel (see Deploy below).
 
 ## Add your content (one file)
 
@@ -26,13 +38,23 @@ Everything personal lives in `src/data/site.ts`. Anything left as `null` shows a
 
 The animated orange slat background is React Bits **MicroSlats** (`npx shadcn@latest add @react-bits/MicroSlats-JS-CSS`, uses `ogl`). It lives in `src/components/MicroSlats.jsx` and is mounted once, fixed behind every page, by `src/components/SiteBackground.tsx`. Tweak colour, slat size, speed and dimming there. It respects reduced-motion settings.
 
-## Animations
+## Animations (scroll-driven)
 
-- **FoldText** (React Bits): hero heading folds open on load; every section title folds in on scroll (`src/components/FoldHeading.tsx`).
-- **AnimatedContent** (React Bits): all scroll reveals go through `src/components/Reveal.tsx` (blur, tilt, slide, staggered skills).
-- **AccordionGallery** (React Bits): projects showcase on tablet/desktop (`src/components/ProjectShowcase.tsx`); phones get stacked cards. Covers live in `public/images/projects/*-cover.svg` until real screenshots are added.
-- Reflective glare and sheen on every card (`.card::after` in `globals.css`), Lenis smooth scrolling, a scroll progress bar, and scroll-linked hero parallax (`ScrollEffects.tsx`, `Hero.tsx`).
-- React Bits files are in `src/components/rb/`. Everything respects reduced-motion settings.
+All major motion is tied to scroll position with GSAP ScrollTrigger `scrub`, so it plays forward when scrolling down and reverses when scrolling up. Nothing large autoplays.
+
+- **Hero** (`Hero.tsx`): intro text, portrait, orange shape, key light and the big "developer / portfolio" words move with scroll; the stat counters count up with scroll. Short CSS entrances play once on load.
+- **Projects** (`ProjectsGallery.tsx`): on screens at least 1280px wide and 700px tall, the section pins and vertical scroll moves the projects sideways. Everywhere else (and with reduced motion) it is a native swipe carousel with snapping. Arrow buttons and a 01 / 03 counter work in both modes.
+- **Experience / Education** (`ScrollTimeline.tsx`): the timeline line draws with scroll and entries brighten as it reaches them.
+- **Skills** (`Skills.tsx`, `SkillsStrip.tsx`, `ScrubReveal.tsx`): skill cards settle in with scroll; a decorative two-row strip of the same skill names slides with scroll (hidden from screen readers; the card list is the accessible version).
+- **About, Services, Contact, project pages** (`Reveal.tsx`): calm scroll-tied rise and fade.
+- **Headings**: React Bits FoldText (`rb/FoldText.jsx`, `FoldHeading.tsx`).
+- Lenis smooth scrolling and the scroll progress bar live in `ScrollEffects.tsx`.
+
+Every effect is skipped with `prefers-reduced-motion: reduce`, and all content is visible without JavaScript.
+
+## Fonts
+
+Poppins (latin subset, weights 400 to 800) is self-hosted from `src/app/fonts/` through `next/font/local`, which preloads it and uses a size-matched fallback so text does not shift when the font loads.
 
 ## Contact form
 
@@ -53,7 +75,7 @@ Entrance animations only hide content while JavaScript is running (`html.js-moti
 
 ## Deploy
 
-Push to GitHub and import the repo on Vercel. Add the same environment variables in the Vercel project settings.
+Push to GitHub and import the repo on Vercel (framework preset: Next.js, build command `npm run build`). Add the same environment variables in the Vercel project settings, and set `NEXT_PUBLIC_SITE_URL` to the real domain so canonical URLs, Open Graph tags and the sitemap point to it.
 
 ## Structure
 

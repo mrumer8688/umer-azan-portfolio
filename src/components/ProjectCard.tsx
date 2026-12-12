@@ -7,7 +7,7 @@ import type { Project } from "@/data/site";
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="card card-hover group flex h-full flex-col overflow-hidden">
-      <Link href={`/projects/${project.slug}`} aria-label={`${project.name} case study`} className="block">
+      <Link href={`/projects/${project.slug}`} tabIndex={-1} aria-hidden className="block">
         <ProjectThumb project={project} />
       </Link>
       <div className="flex flex-1 flex-col p-5">

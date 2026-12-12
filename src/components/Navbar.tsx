@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Logo from "./Logo";
 import ResumeButton from "./ResumeButton";
 import { getNavLinks, site } from "@/data/site";
@@ -36,6 +37,18 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
     };
     document.addEventListener("click", onClick);
     window.addEventListener("hashchange", onHash);
+    // Section positions are measured on load, resize and every ScrollTrigger refresh (pinning changes them),
+    // so scrolling itself only compares numbers instead of reading layout each frame.
+    let boxes: { id: string; top: number; bottom: number }[] = [];
+    const measure = () => {
+      boxes = navLinks.flatMap((l) => {
+        const el = document.getElementById(l.id);
+        if (!el) return [];
+        const r = el.getBoundingClientRect();
+        return [{ id: l.id, top: r.top + window.scrollY, bottom: r.bottom + window.scrollY }];
+      });
+    };
+    measure();
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -43,10 +56,9 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       let current = navLinks[0].id;
       let currentTop = -Infinity;
-      for (const l of navLinks) {
-        const el = document.getElementById(l.id);
-        if (!el) continue;
-        const r = el.getBoundingClientRect();
+      for (const b of boxes) {
+        const l = b;
+        const r = { top: b.top - window.scrollY, bottom: b.bottom - window.scrollY };
         if (r.top > line || r.bottom <= 0) continue;
         // Sections side by side share a top: keep the first, unless the visitor picked the other one.
         const sameRow = Math.abs(r.top - currentTop) < 2;
@@ -61,15 +73,23 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const remeasure = () => {
+      measure();
+      onScroll();
+    };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", remeasure);
+    window.addEventListener("load", remeasure);
+    ScrollTrigger.addEventListener("refresh", remeasure);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("click", onClick);
       window.removeEventListener("hashchange", onHash);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", remeasure);
+      window.removeEventListener("load", remeasure);
+      ScrollTrigger.removeEventListener("refresh", remeasure);
     };
   }, [onHome]);
 

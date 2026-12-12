@@ -29,6 +29,7 @@ export default function ProjectsPage() {
               All <span className="text-grad">Projects.</span>
             </h1>
           </Reveal>
+          <h2 className="sr-only">Project list</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p, i) => (
               <Reveal key={p.slug} delay={0.08 * i} className="h-full">

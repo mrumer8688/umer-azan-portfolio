@@ -30,7 +30,7 @@ export default function ScrollEffects() {
     }
 
     const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.(".card, .ag-panel") as HTMLElement | null;
+      const el = (e.target as Element | null)?.closest?.(".card") as HTMLElement | null;
       if (!el) return;
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${e.clientX - r.left}px`);

@@ -41,7 +41,6 @@ export default function Services() {
               <a
                 href="#contact"
                 onClick={() => prefillSubject(`${s.title} enquiry`)}
-                aria-label={`${s.title}: start a project enquiry`}
                 className={`card card-hover group flex h-full flex-col p-6 sm:min-h-[16rem] ${s.hot ? "card-hot" : ""}`}
               >
                 <div className="flex items-start justify-between">
@@ -55,7 +54,9 @@ export default function Services() {
                     <ArrowUpRight className="h-4.5 w-4.5" />
                   </span>
                 </div>
-                <h3 className="mt-auto pt-10 text-xl font-semibold leading-tight text-white">{s.title}</h3>
+                <h3 className="mt-auto pt-10 text-xl font-semibold leading-tight text-white">
+                  {s.title}<span className="sr-only">: start a project enquiry</span>
+                </h3>
                 <p className={`mt-3 text-[15px] leading-relaxed ${s.hot ? "text-white" : "text-muted"}`}>{s.text}</p>
               </a>
             </Reveal>
