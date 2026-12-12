@@ -1,6 +1,6 @@
 /**
  * Single source of truth for all personal content.
- * Anything set to `null` renders as a tasteful "coming soon" state instead of a fake link.
+ * Anything set to `null` (or an empty list) is simply not rendered, so no fake links or placeholder text appear.
  * Fill these in as you get the real details. No other file needs editing.
  */
 
@@ -18,9 +18,9 @@ export const site = {
   location: "Bahawalpur, Pakistan",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://umer.dev",
   description:
-    "Umer Azan is a Front-End Developer building modern, responsive, user-friendly web applications with React.js, Next.js and the MERN stack.",
+    "Umer Azan is a Front-End Developer at Enigmatix in Bahawalpur, Pakistan, building modern, responsive, user-friendly web applications with React.js, Next.js and the MERN stack.",
   intro:
-    "I build modern, responsive, and user-friendly web applications that turn ideas into real digital experiences.",
+    "I build modern, responsive and user-friendly web applications with React.js and Next.js, and full-stack MERN features with Node.js, Express.js and MongoDB. Currently at Enigmatix, Bahawalpur.",
 
   /** Professional email shown in the contact section. e.g. "hello@umer.dev" */
   email: null as string | null,
@@ -48,7 +48,7 @@ export const navLinks = [
 ] as const;
 
 export const focusAreas = [
-  "Frontend Development",
+  "Front-End Development",
   "Full-Stack Web Applications",
   "MERN Stack Development",
   "AI-Assisted Development",
@@ -66,20 +66,27 @@ export type Project = {
   liveUrl: string | null;
   repoUrl: string | null;
   accent: "violet" | "silver" | "blue";
+  /** Key features, written from real project details only. Empty = the Features section is hidden. */
+  features: string[];
+  /** What Umer did on the project (e.g. solo build, front end only). null = the My Role section is hidden. */
+  role: string | null;
 };
 
-// Names, summaries and tags follow the reference design. Confirm or edit them.
+// Summaries and tags come from the reference design and are awaiting confirmation.
+// features / role stay empty until the real details are provided.
 export const projects: Project[] = [
   {
     slug: "fintrack",
     name: "FinTrack",
     summary:
       "A personal finance tracker to manage income, expenses, and budgets with insightful reports.",
-    tags: ["React", "Node.js", "MongoDB"],
+    tags: ["React.js", "Node.js", "MongoDB"],
     image: null,
     liveUrl: null,
     repoUrl: null,
     accent: "violet",
+    features: [],
+    role: null,
   },
   {
     slug: "apex-velocity",
@@ -91,17 +98,21 @@ export const projects: Project[] = [
     liveUrl: null,
     repoUrl: null,
     accent: "silver",
+    features: [],
+    role: null,
   },
   {
     slug: "rankify",
     name: "Rankify",
     summary:
       "An SEO platform to analyze websites, track rankings, and get data-driven optimization insights.",
-    tags: ["React", "Express", "MongoDB"],
+    tags: ["React.js", "Express.js", "MongoDB"],
     image: null,
     liveUrl: null,
     repoUrl: null,
     accent: "blue",
+    features: [],
+    role: null,
   },
 ];
 
@@ -112,6 +123,10 @@ export const experience = [
     period: "Dec 2025 – Present",
     location: "Bahawalpur, Pakistan",
     current: true,
+    /** Real responsibilities only. Empty = the list is hidden. */
+    responsibilities: [] as string[],
+    /** Technologies named in the role summary. */
+    stack: ["React.js", "MERN stack"],
     summary:
       "Building responsive web interfaces, reusable components and modern web applications using React.js and the MERN stack.",
   },
@@ -125,7 +140,7 @@ export const education = [
   },
 ];
 
-/** Add real testimonials only. Empty = elegant "coming soon" state. */
+/** Add real testimonials only. Empty = the Testimonials section is hidden. */
 export const testimonials: {
   quote: string;
   name: string;

@@ -46,6 +46,20 @@ export default function Journey() {
                     </span>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-muted">{e.summary}</p>
+                  {e.responsibilities.length > 0 && (
+                    <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-brand">
+                      {e.responsibilities.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+                    {e.stack.map((t) => (
+                      <li key={t} className="chip">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ol>

@@ -35,6 +35,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const idx = projects.findIndex((p) => p.slug === slug);
   const next = projects[(idx + 1) % projects.length];
   const hasLinks = Boolean(project.liveUrl || project.repoUrl);
+  const pending = [
+    !project.image && "screenshots",
+    project.features.length === 0 && "key features",
+    !project.role && "my role on the project",
+  ].filter(Boolean) as string[];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -77,16 +82,31 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Reveal className="card p-6 md:col-span-2">
               <h2 className="text-xl font-semibold text-white">Overview</h2>
               <p className="mt-3 leading-relaxed text-muted">{project.summary}</p>
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-dashed border-brand/40 bg-brand/[0.06] p-4 text-sm text-white/80">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
-                <p>
-                  The full case study, with screenshots, key features and the build process, is being prepared and will be
-                  added here soon.
-                </p>
-              </div>
+              {project.features.length > 0 && (
+                <>
+                  <h2 className="mt-8 text-xl font-semibold text-white">Features</h2>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-muted marker:text-brand">
+                    {project.features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {project.role && (
+                <>
+                  <h2 className="mt-8 text-xl font-semibold text-white">My Role</h2>
+                  <p className="mt-3 leading-relaxed text-muted">{project.role}</p>
+                </>
+              )}
+              {pending.length > 0 && (
+                <div className="mt-6 flex items-start gap-3 rounded-2xl border border-dashed border-brand/40 bg-brand/[0.06] p-4 text-sm text-white/80">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
+                  <p>The full case study, with {pending.join(", ").replace(/, ([^,]*)$/, " and $1")}, is being prepared and will be added here soon.</p>
+                </div>
+              )}
             </Reveal>
             <Reveal delay={0.08} className="card p-6">
-              <h2 className="text-xl font-semibold text-white">Tech stack</h2>
+              <h2 className="text-xl font-semibold text-white">Technology Stack</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {project.tags.map((t) => (
                   <li key={t} className="chip !text-[0.8rem]">

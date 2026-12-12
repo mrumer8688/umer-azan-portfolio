@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.role}`, template: `%s | ${site.brand}` },
   description: site.description,
-  keywords: ["Umer Azan", "Front-End Developer", "React.js", "Next.js", "MERN stack", "Bahawalpur", "Web Developer", "Portfolio"],
+  keywords: ["Umer Azan", "Front-End Developer", "React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "MERN stack", "Bahawalpur", "Web Developer", "Portfolio"],
   authors: [{ name: site.name }],
   openGraph: {
     type: "website",

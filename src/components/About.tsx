@@ -1,12 +1,12 @@
-import { ArrowUpRight, CodeXml, Layers, Zap } from "lucide-react";
+import { ArrowUpRight, Bot, CodeXml, Layers } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { focusAreas } from "@/data/site";
 
 const cards = [
-  { n: "01", icon: CodeXml, title: "Modern Development", text: "Build clean, scalable and maintainable web applications." },
-  { n: "02", icon: Zap, title: "Performance Focused", text: "Deliver fast, optimized and user-friendly web experiences.", hot: true },
-  { n: "03", icon: Layers, title: "Scalable Solutions", text: "Build reliable and production-ready applications." },
+  { n: "01", icon: CodeXml, title: "Front-End Focus", text: "Interfaces built with HTML5, CSS3, JavaScript, React.js, Next.js and Tailwind CSS." },
+  { n: "02", icon: Layers, title: "MERN Stack", text: "Full-stack web applications with MongoDB, Mongoose, Express.js, React.js and Node.js.", hot: true },
+  { n: "03", icon: Bot, title: "AI-Assisted Development", text: "Prompt engineering and agentic AI development as part of how I build for the web." },
 ];
 
 export default function About() {
@@ -15,9 +15,9 @@ export default function About() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center lg:gap-14">
         <SectionHeading id="about-title" eyebrow="About me" title="Developer With" highlight="Purpose.">
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
-            I&apos;m a Front-End Developer at Enigmatix, building modern, responsive and high-performance web
-            applications using React.js and the MERN stack. Alongside the front end, I build full-stack features and
-            use AI-assisted workflows to ship faster.
+            I&apos;m Umer Azan, a Front-End Developer at Enigmatix in Bahawalpur, Pakistan. I build responsive,
+            user-friendly web applications with React.js and Next.js, and full-stack features with the MERN stack:
+            MongoDB, Express.js, React.js and Node.js. I also work with AI-assisted and agentic AI development.
           </p>
           <ul className="mt-6 flex max-w-md flex-wrap gap-2" aria-label="Focus areas">
             {focusAreas.map((f) => (

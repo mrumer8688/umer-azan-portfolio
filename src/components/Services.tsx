@@ -8,19 +8,19 @@ import { prefillSubject } from "@/lib/prefill";
 const services = [
   {
     icon: CodeXml,
-    title: "Frontend Development",
-    text: "Build responsive and high-performance interfaces using React and Next.js.",
+    title: "Front-End Development",
+    text: "Responsive, user-friendly interfaces built with React.js, Next.js and Tailwind CSS, organised into reusable components.",
     hot: true,
   },
   {
     icon: AppWindow,
     title: "Web Application Development",
-    text: "Develop interactive and feature-rich web applications with modern technologies.",
+    text: "Interactive web applications in React.js and Next.js, from page structure and routing to forms and API integration.",
   },
   {
     icon: ServerCog,
     title: "Full-Stack Development",
-    text: "Build complete MERN applications, from MongoDB data and Express APIs to polished React front ends.",
+    text: "Complete MERN applications: MongoDB and Mongoose data, Node.js and Express.js APIs, and a React.js front end.",
   },
 ];
 
@@ -33,7 +33,7 @@ export default function Services() {
           eyebrow="Services"
           title="What I Can Do"
           highlight="For You."
-          text="Focused on building high-quality, scalable, and modern web applications."
+          text="Front-End and full-stack web development with React.js, Next.js and the MERN stack."
         />
         <div className="grid gap-5 sm:grid-cols-3">
           {services.map((s, i) => (

@@ -48,7 +48,7 @@ export default function Hero() {
             transition={{ duration: 0.6, ease }}
             className="ssr-reveal text-lg font-medium text-white/90 sm:text-xl"
           >
-            Hello, I&apos;m {site.firstName}
+            Hello, I&apos;m {site.name}
           </motion.p>
           <h1
             id="hero-title"
@@ -67,7 +67,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.16, ease }}
             className="ssr-reveal mt-6 max-w-[27rem] text-[1.02rem] leading-relaxed text-white/80"
           >
-            {site.intro} I work with React.js, Next.js and the MERN stack.
+            {site.intro}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
