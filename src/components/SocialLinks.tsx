@@ -10,7 +10,7 @@ const icons: Record<Social["id"], React.ComponentType<{ className?: string }>> =
 export default function SocialLinks({ size = "md", className = "" }: { size?: "md" | "lg"; className?: string }) {
   const links = site.socials.filter((s): s is Social & { url: string } => Boolean(s.url));
   if (links.length === 0) return null;
-  const box = size === "lg" ? "h-11 w-11 text-[1.15rem]" : "h-10 w-10 text-[1.05rem]";
+  const box = size === "lg" ? "h-12 w-12 text-[1.15rem]" : "h-11 w-11 text-[1.05rem]";
   return (
     <ul className={`flex items-center gap-3 ${className}`}>
       {links.map((s) => {

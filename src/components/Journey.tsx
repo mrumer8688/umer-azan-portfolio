@@ -22,9 +22,9 @@ function Head({ icon: Icon, label, title, id }: { icon: typeof Briefcase; label:
 export default function Journey() {
   return (
     <div className="band alt glow-right">
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:items-start">
         <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
-          <Reveal direction="horizontal" y={90} className="card h-full p-6 sm:p-8">
+          <Reveal direction="horizontal" y={90} className="card p-6 sm:p-8">
             <Head icon={Briefcase} label="Experience" title="Professional Journey" id="experience-title" />
             <ol className="relative mt-8 space-y-8 border-l border-brand/40 pl-7">
               {experience.map((e) => (
@@ -33,7 +33,7 @@ export default function Journey() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-lg font-semibold text-white">{e.role}</h3>
                     {e.current && (
-                      <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-black">Current</span>
+                      <span className="rounded-full bg-brand px-3 py-1 text-[13px] font-semibold text-black">Current</span>
                     )}
                   </div>
                   <p className="mt-0.5 font-medium text-brand-2">{e.company}</p>
@@ -67,7 +67,7 @@ export default function Journey() {
         </section>
 
         <section id="education" aria-labelledby="education-title" className="scroll-mt-24">
-          <Reveal delay={0.1} direction="horizontal" reverse y={90} className="card h-full p-6 sm:p-8">
+          <Reveal delay={0.1} direction="horizontal" reverse y={90} className="card p-6 sm:p-8">
             <Head icon={GraduationCap} label="Education" title="Academic Background" id="education-title" />
             <ol className="relative mt-8 space-y-8 border-l border-brand/40 pl-7">
               {education.map((ed) => (

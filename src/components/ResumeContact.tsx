@@ -44,7 +44,7 @@ export default function ResumeContact() {
                   <div className="h-1.5 w-11/12 rounded bg-white/20" />
                   <div className="h-1.5 w-4/5 rounded bg-white/20" />
                 </div>
-                <p className="mt-4 text-xs font-medium text-white/80">
+                <p className="mt-4 text-[13px] font-medium text-white/80">
                   PDF · {site.name} · {site.role}
                 </p>
               </div>
@@ -77,7 +77,7 @@ export default function ResumeContact() {
               >
                 Have a Project <span className="text-grad">in Mind?</span>
               </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">
+              <p className="mt-4 text-base leading-relaxed text-balance text-muted">
                 I&apos;m always open to new opportunities and collaborations.
               </p>
               {contacts.length > 0 && (
@@ -88,7 +88,7 @@ export default function ResumeContact() {
                         <c.icon className="h-[18px] w-[18px]" aria-hidden />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-xs text-white/50">{c.label}</span>
+                        <span className="block text-[13px] text-white/65">{c.label}</span>
                         <a
                           href={c.href ?? undefined}
                           target={c.label === "Email" ? undefined : "_blank"}

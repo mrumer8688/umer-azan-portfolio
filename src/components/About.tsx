@@ -14,7 +14,7 @@ export default function About() {
     <section id="about" aria-labelledby="about-title" className="band alt glow-right">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center lg:gap-14">
         <SectionHeading id="about-title" eyebrow="About me" title="Developer With" highlight="Purpose.">
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
+          <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted">
             I&apos;m Umer Azan, a Front-End Developer at Enigmatix in Bahawalpur, Pakistan. I build responsive,
             user-friendly web applications with React.js and Next.js, and full-stack features with the MERN stack:
             MongoDB, Express.js, React.js and Node.js. I also work with AI-assisted and agentic AI development.
@@ -28,7 +28,7 @@ export default function About() {
           </ul>
           <a
             href="#experience"
-            className="mt-7 inline-flex items-center gap-1.5 font-semibold text-brand transition hover:gap-2.5"
+            className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand transition hover:gap-2.5"
           >
             More About Me <ArrowUpRight className="h-4 w-4" aria-hidden />
           </a>
@@ -48,7 +48,7 @@ export default function About() {
                 </span>
                 <c.icon className={`h-9 w-9 ${c.hot ? "text-black/80" : "text-brand"}`} strokeWidth={1.8} aria-hidden />
                 <h3 className="mt-auto pt-10 text-xl font-semibold leading-tight text-white">{c.title}</h3>
-                <p className={`mt-3 text-sm leading-relaxed ${c.hot ? "text-white/85" : "text-muted"}`}>{c.text}</p>
+                <p className={`mt-3 text-[15px] leading-relaxed ${c.hot ? "text-white" : "text-muted"}`}>{c.text}</p>
               </article>
             </Reveal>
           ))}

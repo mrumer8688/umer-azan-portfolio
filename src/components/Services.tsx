@@ -56,7 +56,7 @@ export default function Services() {
                   </span>
                 </div>
                 <h3 className="mt-auto pt-10 text-xl font-semibold leading-tight text-white">{s.title}</h3>
-                <p className={`mt-3 text-sm leading-relaxed ${s.hot ? "text-white/85" : "text-muted"}`}>{s.text}</p>
+                <p className={`mt-3 text-[15px] leading-relaxed ${s.hot ? "text-white" : "text-muted"}`}>{s.text}</p>
               </a>
             </Reveal>
           ))}

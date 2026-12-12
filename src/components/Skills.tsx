@@ -30,7 +30,7 @@ export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="band alt glow-right">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center lg:gap-14">
-        <SectionHeading id="skills-title" eyebrow="My skills" title="Technologies I" highlight="Work With." />
+        <SectionHeading id="skills-title" eyebrow="My skills" title="Technologies" highlight="I Work With." />
         <Reveal stagger={0.05} y={40} blur={6} scale={0.85} role="list" aria-label="Skills" className="flex flex-wrap gap-3">
             {skills.map((s) => (
               <div

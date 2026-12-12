@@ -37,15 +37,19 @@ export const site = {
   experienceStart: "2025-12-01",
 };
 
-export const navLinks = [
+export type NavLink = { id: string; label: string };
+
+/** Main navigation. Resume and Testimonials appear only once they have real content. */
+export const navLinks: NavLink[] = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
+  { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
-] as const;
+];
 
 export const focusAreas = [
   "Front-End Development",
@@ -197,4 +201,13 @@ export const testimonials: {
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
+}
+
+/** Navigation shown to visitors: optional sections join only when they render. */
+export function getNavLinks(): NavLink[] {
+  const links = [...navLinks];
+  const at = (id: string) => links.findIndex((l) => l.id === id);
+  if (testimonials.length > 0) links.splice(at("contact"), 0, { id: "testimonials", label: "Testimonials" });
+  if (site.resumeUrl) links.splice(at("contact"), 0, { id: "resume", label: "Resume" });
+  return links;
 }

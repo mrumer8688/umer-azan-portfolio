@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ResumeButton from "./ResumeButton";
-import { navLinks, site } from "@/data/site";
+import { getNavLinks, site } from "@/data/site";
+
+const navLinks = getNavLinks();
 
 export default function Navbar({ onHome = true }: { onHome?: boolean }) {
   const [active, setActive] = useState("home");
@@ -20,25 +22,91 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll spy: highlight the section in the middle of the viewport.
+  // Scroll spy: the active link is the last section whose top has passed 40% of the viewport.
+  // Side-by-side sections (Experience / Education) resolve by reading position, and the
+  // bottom of the page always selects the last section.
+  const picked = useRef<string | null>(null);
   useEffect(() => {
     if (!onHome) return;
-    const els = navLinks
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => !!el);
-    const spy = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => spy.observe(el));
-    return () => spy.disconnect();
+    const onHash = () => (picked.current = location.hash.slice(1) || null);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.("a[href^='#']");
+      if (!a) return;
+      picked.current = a.getAttribute("href")!.slice(1);
+      setTimeout(onScroll, 50);
+    };
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", onHash);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = navLinks[0].id;
+      let currentTop = -Infinity;
+      for (const l of navLinks) {
+        const el = document.getElementById(l.id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top > line || r.bottom <= 0) continue;
+        // Sections side by side share a top: keep the first, unless the visitor picked the other one.
+        const sameRow = Math.abs(r.top - currentTop) < 2;
+        if (!sameRow || l.id === picked.current) {
+          current = l.id;
+          currentTop = r.top;
+        }
+      }
+      if (atBottom) current = navLinks[navLinks.length - 1].id;
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [onHome]);
 
+  // Mobile menu: lock page scroll, trap focus inside, close on Escape, return focus to the toggle.
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    if (open) {
+      wasOpen.current = true;
+      requestAnimationFrame(() => menuRef.current?.querySelector<HTMLElement>("a,button")?.focus());
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      toggleRef.current?.focus();
+    }
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = [toggleRef.current, ...Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a,button") ?? [])].filter(
+        (el): el is HTMLElement => !!el
+      );
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -78,6 +146,7 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
         <div className="flex items-center gap-3">
           <ResumeButton className="hidden !min-h-[40px] !px-4 !text-[0.85rem] sm:inline-flex" />
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
@@ -93,14 +162,19 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
+            onClick={(e) => {
+              // Tapping the empty area below the links closes the menu.
+              if (e.target === e.currentTarget) setOpen(false);
+            }}
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "100dvh" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden lg:hidden"
+            className="overflow-y-auto overscroll-contain lg:hidden"
           >
-            <ul className="flex flex-col gap-1 px-5 pb-10 pt-4">
+            <ul className="mx-auto flex max-w-xl flex-col gap-1 px-5 pb-10 pt-4">
               {navLinks.map((l, i) => (
                 <motion.li
                   key={l.id}
@@ -111,12 +185,14 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
                   <a
                     href={href(l.id)}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between border-b border-white/[0.06] py-4 text-2xl font-semibold ${
+                    className={`flex items-center justify-between border-b border-white/[0.06] py-3.5 text-xl font-semibold sm:text-2xl ${
                       onHome && active === l.id ? "text-brand" : "text-white"
                     }`}
                   >
                     {l.label}
-                    <span className="text-sm font-medium text-white/30">0{i + 1}</span>
+                    <span aria-hidden className="text-sm font-medium text-white/50">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                   </a>
                 </motion.li>
               ))}

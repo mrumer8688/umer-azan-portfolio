@@ -40,7 +40,7 @@ export default function ProjectThumb({ project, priority = false, large = false 
           {project.name}
         </span>
       </div>
-      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 text-[0.7rem] font-medium text-white/70 backdrop-blur">
+      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 text-[0.8125rem] font-medium text-white/80 backdrop-blur">
         <ImageIcon className="h-3 w-3" aria-hidden /> Screenshot coming soon
       </span>
     </div>

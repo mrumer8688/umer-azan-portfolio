@@ -19,13 +19,13 @@ export default function SectionHeading({ eyebrow, title, highlight, text, id, cl
       </Reveal>
       <h2
         id={id}
-        className="mt-4 text-[clamp(2rem,4.2vw,2.9rem)] font-bold leading-[1.08] tracking-tight text-white text-balance"
+        className="mt-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.08] tracking-tight text-white text-balance"
       >
         <FoldHeading title={title} highlight={highlight} />
       </h2>
       {(text || children) && (
         <Reveal y={30} delay={0.15}>
-          {text && <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">{text}</p>}
+          {text && <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-pretty text-muted">{text}</p>}
           {children}
         </Reveal>
       )}

@@ -1,7 +1,7 @@
 import BigType from "./BigType";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
-import { navLinks } from "@/data/site";
+import { getNavLinks } from "@/data/site";
 
 export default function Footer({ onHome = true }: { onHome?: boolean }) {
   const year = new Date().getFullYear();
@@ -16,7 +16,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
           <Logo />
           <nav aria-label="Footer">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              {navLinks.map((l) => (
+              {getNavLinks().map((l) => (
                 <li key={l.id}>
                   <a href={onHome ? `#${l.id}` : `/#${l.id}`} className="text-sm text-white/70 transition hover:text-brand">
                     {l.label}
@@ -29,7 +29,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
         </div>
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-5 pb-8 sm:px-8">
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-brand/60" />
-          <p className="text-center text-xs text-white/60">© {year} Umer.dev. All rights reserved.</p>
+          <p className="text-center text-[13px] text-white/65">© {year} Umer.dev. All rights reserved.</p>
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-brand/60" />
         </div>
       </div>

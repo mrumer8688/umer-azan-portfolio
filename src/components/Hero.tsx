@@ -39,7 +39,7 @@ export default function Hero() {
         <ContourLines className="absolute -right-10 bottom-24 h-[45%] w-[40%] opacity-40 [mask-image:radial-gradient(80%_80%_at_100%_80%,#000,transparent)]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-10 sm:px-8 lg:grid-cols-[1fr_1.35fr_0.42fr] lg:gap-2 lg:pt-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-10 sm:px-8 lg:grid-cols-[1.15fr_1.2fr_0.42fr] lg:gap-2 xl:grid-cols-[1fr_1.35fr_0.42fr] lg:pt-4">
         {/* Intro */}
         <motion.div style={{ y: introY, opacity: introOpacity }} className="relative z-20 order-1 lg:pb-16">
           <motion.p

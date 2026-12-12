@@ -47,11 +47,11 @@ export default function ProjectShowcase() {
             className="ssr-reveal grid gap-5 md:grid-cols-[1.4fr_1fr] md:items-end"
           >
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-brand">
                 Project {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
               </p>
               <h3 className="mt-2 text-2xl font-bold text-white">
-                <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-2 hover:text-brand">
+                <Link href={`/projects/${p.slug}`} className="inline-flex min-h-11 items-center gap-2 hover:text-brand">
                   {p.name} <ArrowUpRight className="h-5 w-5" aria-hidden />
                 </Link>
               </h3>
@@ -70,14 +70,14 @@ export default function ProjectShowcase() {
             </div>
             <div className="flex flex-wrap gap-2.5 md:justify-end">
               <ProjectLinks project={p} />
-              <Link href={`/projects/${p.slug}`} className="btn btn-ghost !min-h-[38px] !px-3.5 !text-[0.8rem]">
+              <Link href={`/projects/${p.slug}`} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
                 Case Study <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </div>
           </motion.div>
         </AnimatePresence>
       </div>
-      <p className="text-xs text-white/45">Hover or tap a panel to explore. Click the open panel for the full case study.</p>
+      <p className="text-[13px] text-white/65">Hover or tap a panel to explore. Click the open panel for the full case study.</p>
     </div>
   );
 }

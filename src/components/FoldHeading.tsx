@@ -19,7 +19,9 @@ export default function FoldHeading({ title, highlight, delayHighlight = true }:
         fontWeight="inherit"
         color="#ffffff"
         style={inherit}
-      />{" "}
+      />
+      {/* Deliberate break: the highlighted words always start their own line, so no word is stranded. */}
+      <br />
       <FoldText
         text={highlight}
         splitBy="char"

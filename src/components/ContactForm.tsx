@@ -104,7 +104,7 @@ export default function ContactForm() {
   });
   const Err = ({ k }: { k: keyof ContactInput }) =>
     err(k) ? (
-      <p id={`cf-${k}-err`} className="mt-1.5 text-xs text-[#ff7b7b]">
+      <p id={`cf-${k}-err`} className="mt-1.5 text-[13px] text-[#ff8f8f]">
         {err(k)}
       </p>
     ) : null;
