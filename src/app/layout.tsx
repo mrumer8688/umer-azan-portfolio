@@ -7,12 +7,12 @@ import { site } from "@/data/site";
 
 // Editorial type system (both self-hosted variable fonts, latin subset, served by next/font so
 // they are preloaded and get metric-matched fallbacks: no layout shift when they arrive).
-// Bodoni Moda: display serif (weight + optical-size axes). Manrope: body, navigation and labels.
-const bodoni = localFont({
-  src: [{ path: "./fonts/bodoni-moda-latin-opsz-normal.woff2", weight: "400 900", style: "normal" }],
+// Libre Baskerville: display serif. Manrope: body, navigation, labels and buttons.
+const baskerville = localFont({
+  src: [{ path: "./fonts/libre-baskerville-latin-wght-normal.woff2", weight: "400 700", style: "normal" }],
   display: "swap",
-  variable: "--font-bodoni",
-  fallback: ["Didot", "Georgia", "serif"],
+  variable: "--font-baskerville",
+  fallback: ["Baskerville", "Georgia", "serif"],
   adjustFontFallback: "Times New Roman",
 });
 const manrope = localFont({
@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     sameAs: site.socials.map((s) => s.url).filter(Boolean),
   };
   return (
-    <html lang="en" className={`${manrope.variable} ${bodoni.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${baskerville.variable}`} suppressHydrationWarning>
       <head>
         {/* Progressive enhancement: entrance animations may hide content only when JS runs.
             If the app has not started within 6s, the class is removed and everything shows. */}

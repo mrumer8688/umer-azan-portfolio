@@ -76,10 +76,10 @@ export default function StyleGuide() {
         </ul>
       </Block>
 
-      <Block label="Typography" tag="Bodoni Moda · Manrope">
+      <Block label="Typography" tag="Libre Baskerville · Manrope">
         <div className="space-y-10">
           <div>
-            <p className="ed-tag mb-4 inline-block">Display H1 · Bodoni Moda</p>
+            <p className="ed-tag mb-4 inline-block">Display H1 · Libre Baskerville</p>
             <p className="ed-heading is-h1">Building modern<span className="ed-accent">web experiences</span></p>
           </div>
           <div>
@@ -110,7 +110,7 @@ export default function StyleGuide() {
       <Block label="Section header" tag="What I do">
         <div className="relative isolate overflow-hidden rounded-2xl border border-line px-6 py-14 sm:px-12">
           <GiantLetters text={"SK\nILLS"} className="right-[3%] top-[10%] hidden text-right lg:block" style={{ fontSize: "clamp(8rem, 13vw, 13rem)" }} />
-          <EditorialHeading lead="Skills &" accent="Technologies" />
+          <div className="lg:max-w-[56%]"><EditorialHeading lead="Skills &" accent="Technologies" /></div>
           <IntroLine className="mt-8">
             Tools I use to build responsive, real-world web applications.
           </IntroLine>
@@ -131,7 +131,7 @@ export default function StyleGuide() {
       </Block>
 
       <Block label="Numbered cards" tag="Services">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {cards.map((c, i) => (
             <NumberedCard key={c.title} index={i + 1} title={c.title} text={c.text} icon={<c.icon className="h-7 w-7" />} />
           ))}
