@@ -26,6 +26,7 @@ export default function ScrollEffects() {
     if (!reduce) {
       lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -84 } });
       lenis.on("scroll", ScrollTrigger.update);
+      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
     }
@@ -50,6 +51,7 @@ export default function ScrollEffects() {
       window.clearTimeout(t);
       gsap.ticker.remove(tick);
       lenis?.destroy();
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);
 

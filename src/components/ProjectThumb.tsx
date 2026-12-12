@@ -9,7 +9,7 @@ const accents: Record<Project["accent"], string> = {
 };
 
 /** Real screenshot when provided; otherwise a branded cover that clearly says the screenshot is on its way. */
-export default function ProjectThumb({ project, priority = false, large = false }: { project: Project; priority?: boolean; large?: boolean }) {
+export default function ProjectThumb({ project, priority = false, large = false, titleClass }: { project: Project; priority?: boolean; large?: boolean; titleClass?: string }) {
   if (project.image) {
     return (
       <div className="relative aspect-[16/10] overflow-hidden">
@@ -34,7 +34,7 @@ export default function ProjectThumb({ project, priority = false, large = false 
       <div className="absolute inset-0 grid place-items-center">
         <span
           className={`font-extrabold tracking-tight text-white/90 transition duration-700 group-hover:scale-105 ${
-            large ? "text-[clamp(2.5rem,7vw,5rem)]" : "text-[clamp(1.6rem,3vw,2.1rem)]"
+            titleClass ?? (large ? "text-[clamp(2.5rem,7vw,5rem)]" : "text-[clamp(1.6rem,3vw,2.1rem)]")
           }`}
         >
           {project.name}

@@ -317,3 +317,7 @@ html.js-motion .fold-text-piece {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Projects swipe carousel (phones, tablets, reduced motion): native scroll without a visible bar */
+.pg-snap { scrollbar-width: none; overscroll-behavior-x: contain; }
+.pg-snap::-webkit-scrollbar { display: none; }
