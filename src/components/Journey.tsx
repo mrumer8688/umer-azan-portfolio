@@ -1,0 +1,75 @@
+import { Briefcase, Calendar, GraduationCap, MapPin } from "lucide-react";
+import Reveal from "./Reveal";
+import { education, experience } from "@/data/site";
+
+function Head({ icon: Icon, label, title, id }: { icon: typeof Briefcase; label: string; title: string; id: string }) {
+  return (
+    <div className="flex items-center gap-4">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-b from-[#ff8a2a] to-[#e65400] text-black shadow-[0_10px_30px_-8px_rgba(255,106,0,0.7)]">
+        <Icon className="h-6 w-6" aria-hidden />
+      </span>
+      <div>
+        <p className="eyebrow">{label}</p>
+        <h2 id={id} className="mt-1 text-2xl font-bold text-white sm:text-[1.7rem]">
+          {title}
+        </h2>
+      </div>
+    </div>
+  );
+}
+
+/** Experience (07) and Education (08): two independent cards sharing one band, like the reference. */
+export default function Journey() {
+  return (
+    <div className="band alt glow-right">
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-2">
+        <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24">
+          <Reveal direction="horizontal" y={90} className="card h-full p-6 sm:p-8">
+            <Head icon={Briefcase} label="Experience" title="Professional Journey" id="experience-title" />
+            <ol className="relative mt-8 space-y-8 border-l border-brand/40 pl-7">
+              {experience.map((e) => (
+                <li key={e.role + e.company} className="relative">
+                  <span aria-hidden className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,106,0,0.2),0_0_20px_rgba(255,106,0,0.8)]" />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h3 className="text-lg font-semibold text-white">{e.role}</h3>
+                    {e.current && (
+                      <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-black">Current</span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 font-medium text-brand-2">{e.company}</p>
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-4 w-4 text-brand" aria-hidden /> {e.period}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-4 w-4 text-brand" aria-hidden /> {e.location}
+                    </span>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{e.summary}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
+
+        <section id="education" aria-labelledby="education-title" className="scroll-mt-24">
+          <Reveal delay={0.1} direction="horizontal" reverse y={90} className="card h-full p-6 sm:p-8">
+            <Head icon={GraduationCap} label="Education" title="Academic Background" id="education-title" />
+            <ol className="relative mt-8 space-y-8 border-l border-brand/40 pl-7">
+              {education.map((ed) => (
+                <li key={ed.degree} className="relative">
+                  <span aria-hidden className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,106,0,0.2),0_0_20px_rgba(255,106,0,0.8)]" />
+                  <h3 className="text-lg font-semibold text-white">{ed.degree}</h3>
+                  <p className="mt-0.5 font-medium text-brand-2">{ed.institution}</p>
+                  <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-white/70">
+                    <Calendar className="h-4 w-4 text-brand" aria-hidden /> {ed.period}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
+      </div>
+    </div>
+  );
+}

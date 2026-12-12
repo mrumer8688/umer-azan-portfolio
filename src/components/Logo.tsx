@@ -1,0 +1,12 @@
+import Link from "next/link";
+
+export default function Logo({ className = "" }: { className?: string }) {
+  return (
+    <Link href="/#home" aria-label="Umer.dev home" className={`group inline-flex items-center gap-1.5 ${className}`}>
+      <span aria-hidden className="text-[1.35rem] font-extrabold italic tracking-[-0.18em] text-brand transition-transform group-hover:-skew-x-6">
+        //
+      </span>
+      <span className="text-[1.3rem] font-semibold tracking-tight text-white">Umer.dev</span>
+    </Link>
+  );
+}
