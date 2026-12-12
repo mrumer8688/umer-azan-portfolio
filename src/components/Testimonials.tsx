@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, MessageSquareQuote, Quote } from "lucide-react";
 import Reveal from "./Reveal";
@@ -47,14 +46,9 @@ function TestimonialsSection() {
           ) : (
             <div className="flex items-center gap-4">
               <div className="card relative min-h-[11rem] flex-1 overflow-hidden p-7 sm:p-9">
-                <AnimatePresence mode="wait">
-                  <motion.figure
+                  <figure
                     key={i}
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -30 }}
-                    transition={{ duration: 0.4 }}
-                    className="flex flex-col gap-6 sm:flex-row sm:items-center"
+                    className="swap-in flex flex-col gap-6 sm:flex-row sm:items-center"
                   >
                     <Quote className="h-12 w-12 shrink-0 rotate-180 fill-brand text-brand" aria-hidden />
                     <blockquote className="flex-1 text-[1.02rem] leading-relaxed text-white/90">“{t.quote}”</blockquote>
@@ -67,8 +61,7 @@ function TestimonialsSection() {
                         <span className="block text-sm text-muted">{t.title}</span>
                       </span>
                     </figcaption>
-                  </motion.figure>
-                </AnimatePresence>
+                  </figure>
               </div>
               {n > 1 && (
                 <div className="flex flex-col gap-3">

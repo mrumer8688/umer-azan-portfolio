@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
-import "@fontsource/poppins/800.css";
+import localFont from "next/font/local";
 import "./globals.css";
-import MotionProvider from "@/components/MotionProvider";
 import SiteBackground from "@/components/SiteBackground";
 import ScrollEffects from "@/components/ScrollEffects";
 import { site } from "@/data/site";
+
+// Poppins (latin subset) served by next/font: preloaded, and with a metric-matched fallback
+// so text does not reflow when the web font arrives (this was the mobile layout shift).
+const poppins = localFont({
+  src: [
+    { path: "./fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/poppins-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
+  display: "swap",
+  variable: "--font-poppins",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     sameAs: site.socials.map((s) => s.url).filter(Boolean),
   };
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <head>
         {/* Progressive enhancement: entrance animations may hide content only when JS runs.
             If the app has not started within 6s, the class is removed and everything shows. */}
@@ -61,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SiteBackground />
         <ScrollEffects />
-        <MotionProvider>{children}</MotionProvider>
+        {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

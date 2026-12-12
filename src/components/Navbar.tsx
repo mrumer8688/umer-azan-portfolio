@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ResumeButton from "./ResumeButton";
@@ -74,6 +73,31 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
     };
   }, [onHome]);
 
+  // Desktop underline: one indicator that slides to the active link (CSS transition).
+  const listRef = useRef<HTMLUListElement>(null);
+  const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const a = listRef.current?.querySelector<HTMLElement>('a[aria-current="true"]');
+      setBar(a ? { x: a.offsetLeft + 14, w: a.offsetWidth - 28 } : null);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active, onHome]);
+
+  // Mobile menu stays mounted briefly after closing so it can animate out.
+  const [menuShown, setMenuShown] = useState(false);
+  useEffect(() => {
+    if (open) {
+      setMenuShown(true);
+      return;
+    }
+    const t = window.setTimeout(() => setMenuShown(false), 250);
+    return () => window.clearTimeout(t);
+  }, [open]);
+
   // Mobile menu: lock page scroll, trap focus inside, close on Escape, return focus to the toggle.
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -119,7 +143,7 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
     >
       <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Logo />
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul ref={listRef} className="relative hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => {
             const isActive = onHome && active === l.id;
             return (
@@ -132,16 +156,16 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
                   }`}
                 >
                   {l.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-brand"
-                    />
-                  )}
                 </a>
               </li>
             );
           })}
+          <li aria-hidden role="presentation" className="pointer-events-none absolute -bottom-0.5 left-0">
+            <span
+              className="nav-indicator block h-[2px] rounded-full bg-brand"
+              style={{ width: bar?.w ?? 0, transform: `translateX(${bar?.x ?? 0}px)`, opacity: bar ? 1 : 0 }}
+            />
+          </li>
         </ul>
         <div className="flex items-center gap-3">
           <ResumeButton className="hidden !min-h-[40px] !px-4 !text-[0.85rem] sm:inline-flex" />
@@ -159,29 +183,19 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {(open || menuShown) && (
+          <div
             ref={menuRef}
             id="mobile-menu"
             onClick={(e) => {
               // Tapping the empty area below the links closes the menu.
               if (e.target === e.currentTarget) setOpen(false);
             }}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "100dvh" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-y-auto overscroll-contain lg:hidden"
+            className={`h-[100dvh] overflow-y-auto overscroll-contain lg:hidden ${open ? "menu-in" : "menu-out"}`}
           >
             <ul className="mx-auto flex max-w-xl flex-col gap-1 px-5 pb-10 pt-4">
               {navLinks.map((l, i) => (
-                <motion.li
-                  key={l.id}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
-                >
+                <li key={l.id} className="menu-item-in" style={{ "--enter-delay": `${0.05 * i}s` } as React.CSSProperties}>
                   <a
                     href={href(l.id)}
                     onClick={() => setOpen(false)}
@@ -194,7 +208,7 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </a>
-                </motion.li>
+                </li>
               ))}
               {site.resumeUrl && (
                 <li className="pt-6" onClick={() => setOpen(false)}>
@@ -202,9 +216,8 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
                 </li>
               )}
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </header>
   );
 }

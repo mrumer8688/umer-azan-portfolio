@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CircleAlert, CircleCheck, FileText, LoaderCircle, Mail, PenLine, User } from "lucide-react";
 import { validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { PREFILL_EVENT } from "@/lib/prefill";
@@ -161,15 +160,11 @@ export default function ContactForm() {
           )}
         </button>
         <div aria-live="polite" className="min-h-[1.5rem] flex-1">
-          <AnimatePresence mode="wait">
-            {(status.kind === "success" || status.kind === "error") && (
-              <motion.p
+          {(status.kind === "success" || status.kind === "error") && (
+              <p
                 key={status.kind + status.text}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
                 role={status.kind === "error" ? "alert" : "status"}
-                className={`flex items-start gap-2 text-sm ${status.kind === "success" ? "text-[#7ee2a8]" : "text-[#ff8f8f]"}`}
+                className={`status-in flex items-start gap-2 text-sm ${status.kind === "success" ? "text-[#7ee2a8]" : "text-[#ff8f8f]"}`}
               >
                 {status.kind === "success" ? (
                   <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
@@ -187,9 +182,8 @@ export default function ContactForm() {
                     </>
                   )}
                 </span>
-              </motion.p>
+              </p>
             )}
-          </AnimatePresence>
         </div>
       </div>
     </form>

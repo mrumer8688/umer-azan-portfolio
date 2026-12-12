@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,12 +10,11 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Site-wide scroll experience:
  * - Lenis inertial smooth scrolling, synced with GSAP ScrollTrigger (skipped for reduced motion)
- * - orange scroll-progress bar
+ * - orange scroll-progress bar (GSAP, scrubbed to page progress)
  * - cursor position for the reflective card glare
  */
 export default function ScrollEffects() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.add("motion-ready");
@@ -40,6 +38,15 @@ export default function ScrollEffects() {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
+    // Progress bar follows the whole page's scroll position, with a short smoothing lag.
+    const barTween = barRef.current
+      ? gsap.fromTo(
+          barRef.current,
+          { scaleX: 0 },
+          { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: reduce ? true : 0.3 } },
+        )
+      : null;
+
     // Recalculate trigger positions once fonts and images settle.
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
@@ -50,15 +57,18 @@ export default function ScrollEffects() {
       window.removeEventListener("load", refresh);
       window.clearTimeout(t);
       gsap.ticker.remove(tick);
+      barTween?.scrollTrigger?.kill();
+      barTween?.kill();
       lenis?.destroy();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);
 
   return (
-    <motion.div
+    <div
+      ref={barRef}
       aria-hidden
-      style={{ scaleX }}
+      style={{ transform: "scaleX(0)" }}
       className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-brand-3 via-brand to-[#ffb066] shadow-[0_0_12px_rgba(255,106,0,0.8)]"
     />
   );
