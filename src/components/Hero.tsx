@@ -1,26 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import FoldText from "./rb/FoldText";
-import ContourLines from "./ContourLines";
-import SocialLinks from "./SocialLinks";
 import { projects, site } from "@/data/site";
 import { experienceStat } from "@/lib/experience";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Editorial hero (reference: "Umer.dev Portfolio: Modern Web Experiences").
+const focus = ["Web Development", "UI Implementation", "Performance Optimization", "Real-World Projects"];
+const strip = [
+  { href: "#projects", label: "Featured Projects" },
+  { href: "#services", label: "Services" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+];
 
 export default function Hero() {
   // Experience is computed from the real start date, so it stays accurate over time.
   const [exp, setExp] = useState(() => experienceStat(site.experienceStart));
   useEffect(() => setExp(experienceStat(site.experienceStart)), []);
 
-  // Scroll-driven scene (GSAP ScrollTrigger, scrubbed): everything is tied to scroll position,
-  // so it plays forward on the way down and reverses on the way up. Skipped for reduced motion.
+  // Scroll-driven scene (GSAP ScrollTrigger, scrubbed): plays forward on the way down and
+  // reverses on the way up. Skipped entirely for reduced motion.
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = ref.current;
@@ -36,22 +41,20 @@ export default function Hero() {
           defaults: { ease: "none" },
           scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
         });
-        tl.to(q("[data-s=intro]"), { y: -90, opacity: 0.12 }, 0)
-          .to(q("[data-s=line-a]"), { x: desktop ? -36 : -16 }, 0)
-          .to(q("[data-s=line-b]"), { x: desktop ? 36 : 16 }, 0)
-          .to(q("[data-s=portrait]"), { y: desktop ? 150 : 70, scale: 0.94 }, 0)
-          .to(q("[data-s=shape]"), { rotate: 7, y: desktop ? 40 : 20 }, 0)
-          .to(q("[data-s=halo]"), { opacity: 0.35, scale: 1.25 }, 0)
-          .to(q("[data-s=key]"), { yPercent: 22, opacity: 0.3 }, 0)
-          .to(q("[data-s=vignette]"), { opacity: 1.0 }, 0)
-          .to(q("[data-s=stats]"), { y: desktop ? -70 : -20 }, 0)
-          .to(q("[data-s=big-l]"), { x: desktop ? -180 : -60 }, 0)
-          .to(q("[data-s=big-r]"), { x: desktop ? 180 : 60 }, 0);
+        tl.to(q("[data-s=intro]"), { y: desktop ? -80 : -30, opacity: 0.2 }, 0)
+          .to(q("[data-s=big-a]"), { x: desktop ? -120 : -40 }, 0)
+          .to(q("[data-s=big-b]"), { x: desktop ? 120 : 40 }, 0)
+          .to(q("[data-s=portrait]"), { y: desktop ? 90 : 40, scale: 0.96 }, 0)
+          .to(q("[data-s=key]"), { yPercent: 18, opacity: 0.4 }, 0)
+          .to(q("[data-s=side]"), { y: desktop ? -60 : 0, opacity: 0.3 }, 0);
 
-        // Counters count up as their cards come into view, and back down when scrolled back.
+        // Counters count up as they come into view, and back down when scrolled back.
         q<HTMLElement>("[data-count]").forEach((el) => {
+          // Already on screen at load: keep the real number instead of starting from 0.
+          if (el.getBoundingClientRect().top < window.innerHeight) return;
           const target = Number(el.dataset.count);
           const suffix = el.dataset.suffix ?? "";
+          const pad = Number(el.dataset.pad ?? 0);
           const n = { v: 0 };
           gsap.fromTo(
             n,
@@ -59,8 +62,8 @@ export default function Hero() {
             {
               v: target,
               ease: "none",
-              onUpdate: () => (el.textContent = `${Math.round(n.v)}${suffix}`),
-              scrollTrigger: { trigger: el, start: "top bottom", end: "top 65%", scrub: 0.4 },
+              onUpdate: () => (el.textContent = `${String(Math.round(n.v)).padStart(pad, "0")}${suffix}`),
+              scrollTrigger: { trigger: el, start: "top bottom", end: "top 70%", scrub: 0.4 },
             },
           );
         });
@@ -68,7 +71,8 @@ export default function Hero() {
     );
     return () => mm.revert();
   }, []);
-  const foldStyle = { lineHeight: "inherit", letterSpacing: "inherit" };
+
+  const d = (s: number) => ({ "--enter-delay": `${s}s` }) as React.CSSProperties;
 
   return (
     <section
@@ -77,133 +81,115 @@ export default function Hero() {
       aria-labelledby="hero-title"
       // Entrances start partly visible, so the main content paints (and counts for LCP) immediately.
       style={{ "--enter-o": "0.35" } as React.CSSProperties}
-      className="relative isolate overflow-hidden pt-[72px]"
+      className="hero-ed relative isolate overflow-hidden pt-[72px]"
     >
-      {/* Background atmosphere */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        {/* Cinematic key light from upper right, behind the portrait, and a soft floor vignette */}
-        <div data-s="key" className="cine-key absolute inset-0 will-change-transform" />
-        <div data-s="vignette" className="cine-vignette absolute inset-0 opacity-80" />
-        <ContourLines className="absolute -left-10 top-0 h-[70%] w-[55%] opacity-50 [mask-image:radial-gradient(80%_80%_at_0%_30%,#000,transparent)]" />
+      {/* Warm cinematic key light behind the portrait */}
+      <div aria-hidden className="absolute inset-0 -z-20">
+        <div data-s="key" className="hero-key absolute inset-0 will-change-transform" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 pt-10 sm:px-8 lg:grid-cols-[1.15fr_1.2fr_0.42fr] lg:gap-2 xl:grid-cols-[1fr_1.35fr_0.42fr] lg:pt-4">
-        {/* Intro */}
-        <div data-s="intro" className="relative z-20 order-1 lg:pb-16">
-          <p
-            style={{ "--enter-y": "16px" } as React.CSSProperties}
-            className="enter-up text-lg font-medium text-white/90 sm:text-xl"
-          >
-            Hello, I&apos;m {site.name}
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-2 text-[clamp(2.8rem,5.2vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.01em]"
-          >
-            <span data-s="line-a" className="block">
-              <FoldText text="Front-End" splitBy="char" hinge="top" duration={0.9} stagger={0.05} fontSize="inherit" fontWeight="inherit" color="#ffffff" style={foldStyle} />
-            </span>
-            <span data-s="line-b" className="block">
-              <FoldText text="Developer" splitBy="char" hinge="bottom" foldStyle="blinds" duration={0.9} stagger={0.06} fontSize="inherit" fontWeight="inherit" color="#ff6a00" className="fold-glow" style={foldStyle} hoverRefold refoldRadius={120} refoldAngle={35} />
-            </span>
-          </h1>
-          <p
-            style={{ "--enter-delay": "0.16s" } as React.CSSProperties}
-            className="enter-up mt-6 max-w-[27rem] text-[1.02rem] leading-relaxed text-white/80"
-          >
-            {site.intro}
-          </p>
-          <div
-            style={{ "--enter-delay": "0.24s" } as React.CSSProperties}
-            className="enter-up mt-8 flex flex-wrap gap-3"
-          >
-            <a href="#projects" className="btn btn-primary">
-              View Projects <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </a>
-            <a href="#contact" className="btn btn-ghost">
-              Get in Touch <Mail className="h-4 w-4" aria-hidden />
-            </a>
+      <div className="hero-grid relative mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Visual: giant name letters behind the portrait */}
+        <div className="hero-visual">
+          <div aria-hidden className="hero-letters enter-fade" style={d(0.05)}>
+            <span data-s="big-a" className="hero-word hero-word-a">UMER</span>
+            <span data-s="big-b" className="hero-word hero-word-b">AZAN</span>
           </div>
-          <div style={{ "--enter-delay": "0.4s" } as React.CSSProperties} className="enter-fade mt-8">
-            <SocialLinks />
-          </div>
-        </div>
-
-        {/* Portrait */}
-        <div data-s="portrait" className="relative order-2 mx-auto w-full max-w-[34rem] lg:max-w-none">
-          <div className="relative aspect-[1/1.05]">
-            <div data-s="halo" aria-hidden className="absolute inset-x-[22%] bottom-[20%] top-[12%] rounded-full bg-brand/25 blur-[90px]" />
-            <div data-s="shape" aria-hidden className="absolute inset-0">
-            <div
-              aria-hidden
-              className="enter-shape absolute inset-x-[16%] bottom-[4%] top-[4%] rounded-[2.75rem] bg-[linear-gradient(165deg,#ff9a3c_0%,#ff6a00_40%,#b83800_85%)] [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]"
-            >
-              <div className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(70%_50%_at_30%_10%,rgba(255,255,255,0.35),transparent_60%)]" />
-            </div>
-            </div>
-            <div
-              style={{ "--enter-y": "40px", "--enter-delay": "0.15s", animationDuration: "1s" } as React.CSSProperties}
-              className="enter-up absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]"
-            >
+          <div data-s="portrait" className="hero-portrait">
+            <div className="enter-up absolute inset-0" style={{ "--enter-y": "40px", ...d(0.15), animationDuration: "1s" } as React.CSSProperties}>
               <Image
                 src="/images/umer-portrait.webp"
                 alt="Portrait of Umer Azan, Front-End Developer"
                 fill
                 priority
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-contain object-bottom"
               />
             </div>
           </div>
         </div>
 
-        {/* Stats */}
-        <div data-s="stats" className="relative z-20 order-3 grid grid-cols-2 gap-4 self-center lg:grid-cols-1 lg:self-start lg:pt-8">
-          <div
-            style={{ "--enter-delay": "0.35s" } as React.CSSProperties}
-            className="enter-x card card-hover rounded-2xl border-brand/40 bg-black/60 p-5 backdrop-blur"
-          >
-            <p className="text-4xl font-bold tabular-nums text-white" data-count={projects.length}>
-              {projects.length}
-            </p>
-            <p className="mt-1 text-sm leading-snug text-white/75">
-              Featured
+        {/* Text column */}
+        <div data-s="intro" className="hero-copy relative z-20">
+          <div className="enter-up" style={d(0)}>
+            <p className="sr-only">{site.name}</p>
+            <p className="hero-role">
+              Front-End Developer
               <br />
-              Projects
+              &amp; UI Implementer
             </p>
+            <ul className="hero-focus" aria-label="Focus areas">
+              {focus.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
           </div>
-          <div
-            style={{ "--enter-delay": "0.45s" } as React.CSSProperties}
-            className="enter-x rounded-2xl bg-[#f6f1ec] p-5 text-black shadow-[0_20px_40px_-24px_rgba(0,0,0,0.8)] [animation-delay:-3s]"
-          >
-            <p
-              className="text-4xl font-bold tabular-nums"
+
+          <span aria-hidden className="hero-divider enter-fade" style={d(0.1)} />
+
+          <h1 id="hero-title" className="hero-title">
+            <span className="hero-line"><span className="enter-up block" style={d(0.05)}>Building</span></span>
+            <span className="hero-line"><span className="enter-up block" style={d(0.12)}>Modern</span></span>
+            <span className="hero-line text-orange"><span className="enter-up block" style={d(0.19)}>Web</span></span>
+            <span className="hero-line text-orange"><span className="enter-up block" style={d(0.26)}>Experiences</span></span>
+          </h1>
+
+          <p className="enter-up hero-desc" style={d(0.3)}>
+            I design and build fast, responsive and user-focused web applications.
+          </p>
+
+          <div className="enter-up mt-7" style={d(0.36)}>
+            <a href="#projects" className="btn btn-primary">
+              View Projects <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
+          </div>
+        </div>
+
+        {/* Real stats only: project count from the data, experience from the start date */}
+        <dl className="hero-stats enter-fade" style={d(0.5)}>
+          <div>
+            <dt className="sr-only">Featured projects</dt>
+            <dd data-count={projects.length} data-pad={2}>{String(projects.length).padStart(2, "0")}</dd>
+            <dd aria-hidden>Featured Projects</dd>
+          </div>
+          <div>
+            <dt className="sr-only" suppressHydrationWarning>{exp.label}</dt>
+            <dd
               suppressHydrationWarning
               data-count={parseInt(exp.value, 10)}
               data-suffix={exp.value.replace(/^\d+/, "")}
             >
               {exp.value}
-            </p>
-            <p className="mt-1 text-sm leading-snug text-black/70" suppressHydrationWarning>
-              {exp.label.split(" ")[0]}
-              <br />
-              {exp.label.split(" ").slice(1).join(" ")}
-            </p>
+            </dd>
+            <dd aria-hidden suppressHydrationWarning>{exp.label}</dd>
           </div>
+        </dl>
+
+        {/* Vertical label on the right edge */}
+        <div data-s="side" aria-hidden className="hero-side enter-fade" style={d(0.4)}>
+          <span className="hero-side-rule" />
+          <span className="hero-side-text">Portfolio / {new Date().getFullYear()}</span>
         </div>
       </div>
 
-      {/* Large decorative typography */}
-      <div className="relative z-10 mx-auto mt-6 max-w-[90rem] overflow-hidden px-4 pb-4 lg:-mt-14">
-        <div
-          style={{ "--enter-y": "40px", "--enter-delay": "0.3s", animationDuration: "1s" } as React.CSSProperties}
-          className="enter-up"
-        >
-          <div aria-hidden className="pointer-events-none flex flex-col md:flex-row md:items-end md:justify-between md:gap-6">
-            <span data-s="big-l" className="big-type pb-[0.08em] text-[18vw] md:text-[min(8.6vw,8.9rem)]">developer</span>
-            <span data-s="big-r" className="big-type self-end pb-[0.08em] text-[18vw] md:text-[min(8.6vw,8.9rem)]">portfolio</span>
-          </div>
-        </div>
+      {/* Bottom: bordered section strip and closing line */}
+      <div className="relative z-20 mx-auto max-w-7xl px-5 pb-10 sm:px-8">
+        <nav aria-label="Highlights" className="hero-strip enter-up" style={d(0.45)}>
+          {strip.map((s) => (
+            <a key={s.href} href={s.href}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+        <a href="#contact" className="hero-cta enter-fade" style={d(0.55)}>
+          <span>
+            Let&apos;s work
+            <br />
+            together
+          </span>
+          <span aria-hidden className="hero-cta-rule" />
+          <ArrowUpRight aria-hidden className="h-5 w-5 shrink-0" />
+        </a>
       </div>
     </section>
   );
