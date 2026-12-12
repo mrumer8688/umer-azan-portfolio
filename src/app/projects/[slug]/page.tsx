@@ -98,6 +98,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   <p className="mt-3 leading-relaxed text-muted">{project.role}</p>
                 </>
               )}
+              {project.projectType && (
+                <>
+                  <h2 className="mt-8 text-xl font-semibold text-white">Project Type</h2>
+                  <p className="mt-3 leading-relaxed text-muted">{project.projectType}</p>
+                </>
+              )}
               {pending.length > 0 && (
                 <div className="mt-6 flex items-start gap-3 rounded-2xl border border-dashed border-brand/40 bg-brand/[0.06] p-4 text-sm text-white/80">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />

@@ -70,6 +70,8 @@ export type Project = {
   features: string[];
   /** What Umer did on the project (e.g. solo build, front end only). null = the My Role section is hidden. */
   role: string | null;
+  /** e.g. "Solo project (independently developed)". null = the Project Type section is hidden. */
+  projectType: string | null;
 };
 
 // Summaries and tags come from the reference design and are awaiting confirmation.
@@ -79,14 +81,16 @@ export const projects: Project[] = [
     slug: "fintrack",
     name: "FinTrack",
     summary:
-      "A personal finance tracker to manage income, expenses, and budgets with insightful reports.",
+      "A personal expense tracking application that helps users manage and organize their expenses.",
+    // Confirmed by Umer: purpose, role and project type. Tags still awaiting confirmation.
     tags: ["React.js", "Node.js", "MongoDB"],
     image: null,
     liveUrl: null,
     repoUrl: null,
     accent: "violet",
     features: [],
-    role: null,
+    role: "Full-Stack Developer",
+    projectType: "Solo project (independently developed)",
   },
   {
     slug: "apex-velocity",
@@ -100,6 +104,7 @@ export const projects: Project[] = [
     accent: "silver",
     features: [],
     role: null,
+    projectType: null,
   },
   {
     slug: "rankify",
@@ -113,6 +118,7 @@ export const projects: Project[] = [
     accent: "blue",
     features: [],
     role: null,
+    projectType: null,
   },
 ];
 
