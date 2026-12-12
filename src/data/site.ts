@@ -78,6 +78,8 @@ export type Project = {
   plannedScope?: string[];
   /** Project goal, shown in the Overview. */
   goal?: string;
+  /** Honest scope note shown under Key Features (e.g. what is front-end only). */
+  notes?: string;
 };
 
 // Summaries and tags come from the reference design and are awaiting confirmation.
@@ -102,13 +104,27 @@ export const projects: Project[] = [
     slug: "apex-velocity",
     name: "Apex Velocity",
     summary:
-      "A modern web platform for car enthusiasts with listings, details, and a smooth browsing experience.",
-    tags: ["Next.js", "Tailwind CSS", "Node.js"],
+      "An interactive automotive showcase web app with a vehicle lineup, Track/Road performance modes, 3D vehicle views and an interactive world map.",
+    overview:
+      "Apex Velocity is a modern car showcase and test-drive experience web application. It is a front-end project that runs entirely in the browser and presents a lineup of 16 vehicles through interactive, animated sections.",
+    // Verified from the source code (github.com/mrumer8688/apex-velocity-app, Dec 12 2026).
+    // Role and project type still to be confirmed by Umer.
+    tags: ["React.js", "TypeScript", "Vite", "Tailwind CSS", "Three.js", "D3.js", "Motion"],
     image: null,
-    liveUrl: null,
-    repoUrl: null,
+    liveUrl: "https://apex-velocity-app.vercel.app",
+    repoUrl: "https://github.com/mrumer8688/apex-velocity-app",
     accent: "silver",
-    features: [],
+    features: [
+      "Vehicle showcase and selector for 16 vehicles, with detail views and specifications",
+      "Track / Road mode toggle that recalculates the displayed performance figures, per vehicle or for the whole lineup",
+      "Side-by-side vehicle comparison",
+      "3D vehicle viewer and camera-based AR preview built with Three.js",
+      "Interactive world map rendered with D3.js",
+      "Community Pulse feed with filters, likes and post submission",
+      "Engine sound with the Web Audio API, theme toggle and language selector",
+    ],
+    notes:
+      "All data is built into the app. The contact, test-drive and newsletter forms show a confirmation message but do not send data, and Community Pulse posts are sample content stored in the page only.",
     role: null,
     projectType: null,
   },

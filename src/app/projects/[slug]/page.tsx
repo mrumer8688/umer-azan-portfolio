@@ -108,6 +108,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
+                  {project.notes && <p className="mt-3 text-sm leading-relaxed text-white/60">{project.notes}</p>}
                 </>
               )}
               {project.role && (
