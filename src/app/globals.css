@@ -327,3 +327,10 @@ html.js-motion .fold-text-piece {
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 140, 60, 0.45);
 }
+
+/* Cards moved by scroll-scrubbed GSAP tweens: no CSS transform transition, or it would lag behind the scroll. */
+[data-reveal].card,
+[data-tl-card].card,
+.pg-card.card {
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
