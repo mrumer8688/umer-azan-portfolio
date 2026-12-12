@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const hasLinks = Boolean(project.liveUrl || project.repoUrl);
   const pending = [
     !project.image && "screenshots",
-    project.features.length === 0 && "key features",
+    project.features.length === 0 && !project.plannedScope?.length && "key features",
     !project.role && "my role on the project",
   ].filter(Boolean) as string[];
   const jsonLd = {
@@ -82,10 +82,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Reveal className="card p-6 md:col-span-2">
               <h2 className="text-xl font-semibold text-white">Overview</h2>
               <p className="mt-3 leading-relaxed text-muted">{project.overview ?? project.summary}</p>
-              {project.plannedScope && project.plannedScope.length > 0 && (
+              {project.goal && (
+                <p className="mt-3 leading-relaxed text-muted">
+                  <span className="font-semibold text-white">Goal:</span> {project.goal}
+                </p>
+              )}
+              {project.plannedScope && project.plannedScope.length > 0 && project.features.length === 0 && (
                 <>
-                  <h3 className="mt-6 text-base font-semibold text-white">Intended scope</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2" aria-label="Intended scope">
+                  <h2 className="mt-8 text-xl font-semibold text-white">Key Features</h2>
+                  <p className="mt-2 text-sm text-white/60">As a concept, {project.name} is designed around these areas:</p>
+                  <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key features (concept scope)">
                     {project.plannedScope.map((s) => (
                       <li key={s} className="chip !text-[0.8rem]">
                         {s}

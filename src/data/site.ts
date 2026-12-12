@@ -76,6 +76,8 @@ export type Project = {
   overview?: string;
   /** Intended scope of a concept project (not claimed as implemented). Empty/absent = hidden. */
   plannedScope?: string[];
+  /** Project goal, shown in the Overview. */
+  goal?: string;
 };
 
 // Summaries and tags come from the reference design and are awaiting confirmation.
@@ -114,19 +116,20 @@ export const projects: Project[] = [
     slug: "rankify",
     name: "Rankify",
     summary:
-      "An all-in-one SEO management platform concept that brings different SEO tools and optimization workflows into one centralized application.",
+      "An all-in-one SEO management platform concept that brings multiple SEO tools and workflows into one centralized application.",
     overview:
-      "Rankify is an SEO platform concept designed to help users manage different aspects of search engine optimization from one place.",
-    // Confirmed by Umer: purpose, overview and intended scope. Implemented features, role, project type and tags pending.
+      "Rankify is an all-in-one SEO management platform concept designed to bring multiple search engine optimization tools and workflows into one centralized application. It aims to help users manage website SEO, perform SEO audits, research keywords, analyze backlinks, optimize website content and monitor search engine visibility through a unified dashboard.",
+    goal: "To simplify SEO management by bringing different SEO activities together in one platform.",
+    // Confirmed by Umer (Dec 12): overview, goal, role, project type, SaaS concept.
+    // plannedScope = the concept's intended capabilities, NOT verified as implemented. Tags still awaiting confirmation.
     plannedScope: [
-      "Website audits",
-      "Technical SEO",
-      "On-page optimization",
-      "Off-page SEO",
+      "Website SEO management",
+      "SEO audits",
       "Keyword research",
       "Backlink analysis",
-      "Rank tracking",
-      "Competitor analysis",
+      "Content optimization",
+      "Search visibility monitoring",
+      "Unified dashboard",
     ],
     tags: ["React.js", "Express.js", "MongoDB"],
     image: null,
@@ -134,8 +137,8 @@ export const projects: Project[] = [
     repoUrl: null,
     accent: "blue",
     features: [],
-    role: null,
-    projectType: null,
+    role: "Full-Stack Developer",
+    projectType: "Solo project (independently developed) · SaaS concept",
   },
 ];
 
