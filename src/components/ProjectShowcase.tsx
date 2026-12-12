@@ -57,11 +57,15 @@ export default function ProjectShowcase() {
               </h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{p.summary}</p>
               <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-                {p.tags.map((t) => (
-                  <li key={t} className="chip">
-                    {t}
-                  </li>
-                ))}
+                {p.verified ? (
+                  p.tags.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))
+                ) : (
+                  <li className="chip border-dashed !text-white/60">Tech stack pending verification</li>
+                )}
               </ul>
             </div>
             <div className="flex flex-wrap gap-2.5 md:justify-end">

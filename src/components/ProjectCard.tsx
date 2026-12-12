@@ -18,11 +18,15 @@ export default function ProjectCard({ project }: { project: Project }) {
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-          {project.tags.map((t) => (
-            <li key={t} className="chip">
-              {t}
-            </li>
-          ))}
+          {project.verified ? (
+            project.tags.map((t) => (
+              <li key={t} className="chip">
+                {t}
+              </li>
+            ))
+          ) : (
+            <li className="chip border-dashed !text-white/60">Tech stack pending verification</li>
+          )}
         </ul>
         <div className="mt-auto pt-5">
           <ProjectLinks project={project} />

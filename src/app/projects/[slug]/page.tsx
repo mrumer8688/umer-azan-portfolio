@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     name: project.name,
     description: project.summary,
     url: `${site.url}/projects/${project.slug}`,
-    keywords: project.tags.join(", "),
+    ...(project.tags.length ? { keywords: project.tags.join(", ") } : {}),
     author: { "@type": "Person", name: site.name, url: site.url },
     ...(project.liveUrl ? { sameAs: [project.liveUrl] } : {}),
   };
@@ -132,13 +132,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </Reveal>
             <Reveal delay={0.08} className="card p-6">
               <h2 className="text-xl font-semibold text-white">Technology Stack</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((t) => (
-                  <li key={t} className="chip !text-[0.8rem]">
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              {project.verified ? (
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {project.tags.map((t) => (
+                    <li key={t} className="chip !text-[0.8rem]">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-sm leading-relaxed text-white/60">
+                  Pending technical verification. Only confirmed technologies will be listed here.
+                </p>
+              )}
               {hasLinks && (
                 <>
                   <h2 className="mt-8 text-xl font-semibold text-white">Links</h2>

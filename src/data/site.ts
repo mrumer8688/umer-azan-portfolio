@@ -78,20 +78,22 @@ export type Project = {
   plannedScope?: string[];
   /** Project goal, shown in the Overview. */
   goal?: string;
+  /** true once the source code has been checked. false = tech stack shown as "pending verification". */
+  verified: boolean;
   /** Honest scope note shown under Key Features (e.g. what is front-end only). */
   notes?: string;
 };
 
-// Summaries and tags come from the reference design and are awaiting confirmation.
-// features / role stay empty until the real details are provided.
+// Only details confirmed by Umer or verified from source code. Empty fields are hidden.
 export const projects: Project[] = [
   {
     slug: "fintrack",
     name: "FinTrack",
     summary:
       "A personal expense tracking application that helps users manage and organize their expenses.",
-    // Confirmed by Umer: purpose, role and project type. Tags still awaiting confirmation.
-    tags: ["React.js", "Node.js", "MongoDB"],
+    // Confirmed by Umer: purpose, role and project type. Source not published yet: tech stack pending verification.
+    tags: [],
+    verified: false,
     image: null,
     liveUrl: null,
     repoUrl: null,
@@ -108,8 +110,9 @@ export const projects: Project[] = [
     overview:
       "Apex Velocity is a modern car showcase and test-drive experience web application. It is a front-end project that runs entirely in the browser and presents a lineup of 16 vehicles through interactive, animated sections.",
     // Verified from the source code (github.com/mrumer8688/apex-velocity-app, Dec 12 2026).
-    // Role and project type still to be confirmed by Umer.
+    // Role and project type confirmed by Umer.
     tags: ["React.js", "TypeScript", "Vite", "Tailwind CSS", "Three.js", "D3.js", "Motion"],
+    verified: true,
     image: null,
     liveUrl: "https://apex-velocity-app.vercel.app",
     repoUrl: "https://github.com/mrumer8688/apex-velocity-app",
@@ -125,8 +128,8 @@ export const projects: Project[] = [
     ],
     notes:
       "All data is built into the app. The contact, test-drive and newsletter forms show a confirmation message but do not send data, and Community Pulse posts are sample content stored in the page only.",
-    role: null,
-    projectType: null,
+    role: "Front-End Developer",
+    projectType: "Solo project",
   },
   {
     slug: "rankify",
@@ -147,7 +150,9 @@ export const projects: Project[] = [
       "Search visibility monitoring",
       "Unified dashboard",
     ],
-    tags: ["React.js", "Express.js", "MongoDB"],
+    // Source not published yet: tech stack pending verification.
+    tags: [],
+    verified: false,
     image: null,
     liveUrl: null,
     repoUrl: null,
