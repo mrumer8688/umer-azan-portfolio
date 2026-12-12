@@ -60,6 +60,9 @@ export default function ProjectsGallery() {
           scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          // Created after the triggers further down the page, so it must be measured first:
+          // its pin spacing shifts everything below it.
+          refreshPriority: 1,
           onUpdate: (self) => {
             // The slide whose centre is nearest the viewport centre is the current one.
             const mid = window.innerWidth / 2;
@@ -107,6 +110,7 @@ export default function ProjectsGallery() {
         { opacity: 1 },
         { opacity: 0.25, ease: "none", scrollTrigger: { trigger: stg, start: "top top", end: () => `+=${window.innerWidth * 0.45}`, scrub: true } },
       );
+      ScrollTrigger.sort();
       ScrollTrigger.refresh();
     }, sec);
     return () => {
