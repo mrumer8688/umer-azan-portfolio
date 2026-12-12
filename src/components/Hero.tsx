@@ -98,7 +98,7 @@ export default function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="mt-2 text-[clamp(2.8rem,5.2vw,4.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em]"
+            className="mt-2 text-[clamp(2.8rem,5.2vw,4.6rem)] font-medium leading-[0.98] tracking-[-0.01em]"
           >
             <span data-s="line-a" className="block">
               <FoldText text="Front-End" splitBy="char" hinge="top" duration={0.9} stagger={0.05} fontSize="inherit" fontWeight="inherit" color="#ffffff" style={foldStyle} />

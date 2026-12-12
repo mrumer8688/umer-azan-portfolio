@@ -25,7 +25,7 @@ export default function ProjectsPage() {
           </Link>
           <Reveal className="mt-8">
             <p className="eyebrow">Featured projects</p>
-            <h1 className="mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-white">
+            <h1 className="mt-4 text-[clamp(2.4rem,6vw,4rem)] font-medium leading-[1.02] tracking-[-0.01em] text-white">
               All <span className="text-grad">Projects.</span>
             </h1>
           </Reveal>

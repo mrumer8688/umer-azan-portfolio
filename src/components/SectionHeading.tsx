@@ -19,7 +19,7 @@ export default function SectionHeading({ eyebrow, title, highlight, text, id, cl
       </Reveal>
       <h2
         id={id}
-        className="mt-4 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.08] tracking-tight text-white text-balance"
+        className="mt-4 text-[clamp(2.25rem,4.4vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.01em] text-white text-balance"
       >
         <FoldHeading title={title} highlight={highlight} />
       </h2>

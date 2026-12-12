@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <Reveal className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
               <p className="eyebrow">Case study · {String(idx + 1).padStart(2, "0")}</p>
-              <h1 className="mt-4 text-[clamp(2.6rem,7vw,4.6rem)] font-extrabold leading-[1] tracking-[-0.03em]">
+              <h1 className="mt-4 text-[clamp(2.6rem,7vw,4.6rem)] font-medium leading-[1] tracking-[-0.01em]">
                 <span className="text-grad">{project.name}</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{project.summary}</p>
@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <Reveal className="card p-6 md:col-span-2">
-              <h2 className="text-xl font-semibold text-white">Overview</h2>
+              <h2 className="text-[1.75rem] font-medium leading-tight text-white">Overview</h2>
               <p className="mt-3 leading-relaxed text-muted">{project.overview ?? project.summary}</p>
               {project.goal && (
                 <p className="mt-3 leading-relaxed text-muted">
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
               {project.plannedScope && project.plannedScope.length > 0 && project.features.length === 0 && (
                 <>
-                  <h2 className="mt-8 text-xl font-semibold text-white">Key Features</h2>
+                  <h2 className="mt-8 text-[1.75rem] font-medium leading-tight text-white">Key Features</h2>
                   <p className="mt-2 text-sm text-white/60">As a concept, {project.name} is designed around these areas:</p>
                   <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key features (concept scope)">
                     {project.plannedScope.map((s) => (
@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
               {project.features.length > 0 && (
                 <>
-                  <h2 className="mt-8 text-xl font-semibold text-white">Key Features</h2>
+                  <h2 className="mt-8 text-[1.75rem] font-medium leading-tight text-white">Key Features</h2>
                   <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-muted marker:text-brand">
                     {project.features.map((f) => (
                       <li key={f}>{f}</li>
@@ -113,13 +113,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
               {project.role && (
                 <>
-                  <h2 className="mt-8 text-xl font-semibold text-white">My Role</h2>
+                  <h2 className="mt-8 text-[1.75rem] font-medium leading-tight text-white">My Role</h2>
                   <p className="mt-3 leading-relaxed text-muted">{project.role}</p>
                 </>
               )}
               {project.projectType && (
                 <>
-                  <h2 className="mt-8 text-xl font-semibold text-white">Project Type</h2>
+                  <h2 className="mt-8 text-[1.75rem] font-medium leading-tight text-white">Project Type</h2>
                   <p className="mt-3 leading-relaxed text-muted">{project.projectType}</p>
                 </>
               )}
@@ -131,7 +131,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
             </Reveal>
             <Reveal delay={0.08} className="card p-6">
-              <h2 className="text-xl font-semibold text-white">Technology Stack</h2>
+              <h2 className="text-[1.75rem] font-medium leading-tight text-white">Technology Stack</h2>
               {project.verified ? (
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.tags.map((t) => (
@@ -147,7 +147,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               )}
               {hasLinks && (
                 <>
-                  <h2 className="mt-8 text-xl font-semibold text-white">Links</h2>
+                  <h2 className="mt-8 text-[1.75rem] font-medium leading-tight text-white">Links</h2>
                   <div className="mt-4">
                     <ProjectLinks project={project} />
                   </div>

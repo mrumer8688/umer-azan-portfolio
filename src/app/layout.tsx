@@ -5,18 +5,20 @@ import SiteBackground from "@/components/SiteBackground";
 import ScrollEffects from "@/components/ScrollEffects";
 import { site } from "@/data/site";
 
-// Poppins (latin subset) served by next/font: preloaded, and with a metric-matched fallback
-// so text does not reflow when the web font arrives (this was the mobile layout shift).
-const poppins = localFont({
-  src: [
-    { path: "./fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/poppins-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/poppins-latin-700-normal.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/poppins-latin-800-normal.woff2", weight: "800", style: "normal" },
-  ],
+// Editorial type system (both self-hosted variable fonts, latin subset, served by next/font so
+// they are preloaded and get metric-matched fallbacks: no layout shift when they arrive).
+// Bodoni Moda: display serif (weight + optical-size axes). Manrope: body, navigation and labels.
+const bodoni = localFont({
+  src: [{ path: "./fonts/bodoni-moda-latin-opsz-normal.woff2", weight: "400 900", style: "normal" }],
   display: "swap",
-  variable: "--font-poppins",
+  variable: "--font-bodoni",
+  fallback: ["Didot", "Georgia", "serif"],
+  adjustFontFallback: "Times New Roman",
+});
+const manrope = localFont({
+  src: [{ path: "./fonts/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
+  display: "swap",
+  variable: "--font-manrope",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#050505", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0B0807", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
@@ -54,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     sameAs: site.socials.map((s) => s.url).filter(Boolean),
   };
   return (
-    <html lang="en" className={poppins.variable} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${bodoni.variable}`} suppressHydrationWarning>
       <head>
         {/* Progressive enhancement: entrance animations may hide content only when JS runs.
             If the app has not started within 6s, the class is removed and everything shows. */}

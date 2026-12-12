@@ -22,7 +22,7 @@ function Head({
         <p className="eyebrow">{label}</p>
         <h2
           id={id}
-          className="mt-1 text-2xl font-bold text-white sm:text-[1.7rem]"
+          className="mt-1 text-[1.75rem] font-medium text-white sm:text-[1.7rem]"
         >
           {title}
         </h2>

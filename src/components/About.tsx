@@ -38,14 +38,14 @@ export default function About() {
           {cards.map((c, i) => (
             <Reveal key={c.n} delay={0.12 * i} tilt={18} y={80} className="h-full">
               <article className={`card card-hover group flex h-full flex-col overflow-hidden p-6 sm:min-h-[15.5rem] ${c.hot ? "card-hot" : ""}`}>
+                {/* Decorative number drawn as CSS content, so it is not read out or treated as text */}
                 <span
                   aria-hidden
-                  className={`absolute right-4 top-2 text-[3.6rem] font-extrabold leading-none tracking-tight ${
+                  data-n={c.n}
+                  className={`deco-num absolute right-4 top-2 text-[3.6rem] font-extrabold leading-none tracking-tight ${
                     c.hot ? "text-black/20" : "text-white/[0.07]"
                   }`}
-                >
-                  {c.n}
-                </span>
+                />
                 <c.icon className={`h-9 w-9 ${c.hot ? "text-black/80" : "text-brand"}`} strokeWidth={1.8} aria-hidden />
                 <h3 className="mt-auto pt-10 text-xl font-semibold leading-tight text-white">{c.title}</h3>
                 <p className={`mt-3 text-[15px] leading-relaxed ${c.hot ? "text-white" : "text-muted"}`}>{c.text}</p>

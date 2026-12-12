@@ -27,7 +27,7 @@ export default function ResumeContact() {
                 <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/40 bg-black/15">
                   <FileText className="h-7 w-7 text-white" aria-hidden />
                 </span>
-                <h2 id="resume-title" className="text-2xl font-bold text-white">
+                <h2 id="resume-title" className="text-[1.75rem] font-medium text-white">
                   My Resume
                 </h2>
               </div>
@@ -73,7 +73,7 @@ export default function ResumeContact() {
               <p className="eyebrow">Let&apos;s work together</p>
               <h2
                 id="contact-title"
-                className="mt-4 text-[clamp(2rem,3.6vw,2.6rem)] font-bold leading-[1.08] tracking-tight text-white"
+                className="mt-4 text-[clamp(2rem,3.6vw,2.6rem)] font-medium leading-[1.04] tracking-[-0.01em] text-white"
               >
                 Have a Project <span className="text-grad">in Mind?</span>
               </h2>

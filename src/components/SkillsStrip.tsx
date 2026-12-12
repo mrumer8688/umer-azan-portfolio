@@ -38,7 +38,7 @@ export default function SkillsStrip({ names }: { names: string[] }) {
   const row = [...names, ...names];
   const Item = ({ n, i, outline }: { n: string; i: number; outline: boolean }) => (
     <span className="inline-flex items-center gap-[0.5em] pr-[0.5em]" key={n + i}>
-      <span className={outline ? "skill-outline" : "text-white/[0.14]"}>{n}</span>
+      <span className={outline ? "skill-outline" : "skill-faint"} data-t={n} />
       <span className="text-[0.45em] text-brand/70">✦</span>
     </span>
   );
