@@ -1,0 +1,257 @@
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { Layer } from "./particles";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Projects in 3D (WebGL Phase D). Each project's visual becomes a real 3D object, drawn where the
+ * HTML visual sits (1 world unit = 1 CSS pixel), so the vertical showcase layout stays the same:
+ * - Apex Velocity: a laptop showing the real home page screenshot, and a phone showing the real
+ *   mobile view of the same page (captured from a local build of the public repo).
+ * - FinTrack and Rankify: their own typographic panels (no invented screens) as thick 3D slabs.
+ * Scroll drives everything: the laptop lid opens as it rises into view and the device turns to face
+ * you, square in the middle of the screen; then it turns away as it leaves. Reverses on the way up.
+ */
+type Item = {
+  el: HTMLElement;
+  group: THREE.Group;
+  dir: number;
+  kind: "laptop" | "slab";
+  lid?: THREE.Group;
+  phone?: THREE.Group;
+  top: number;
+  w: number;
+  h: number;
+  left: number;
+};
+
+const loader = new THREE.TextureLoader();
+const tex = async (url: string) => {
+  const t = await loader.loadAsync(url);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+};
+
+/** The FinTrack / Rankify panel, painted to a canvas from the page's own colours and fonts. */
+function panelTexture(stage: HTMLElement) {
+  const W = 1280;
+  const H = Math.round((W * 11) / 16);
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const g = c.getContext("2d")!;
+  const cs = getComputedStyle(stage);
+  const orange = stage.classList.contains("is-orange");
+  g.fillStyle = cs.backgroundColor || (orange ? "#F36B18" : "#E8D7C3");
+  g.fillRect(0, 0, W, H);
+  const ink = "rgba(11,8,7,";
+  if (orange) {
+    // concentric rings, top right
+    for (let r = 110; r < W; r += 110) {
+      const a = Math.max(0, 0.18 * (1 - r / (W * 0.55)));
+      if (a <= 0) break;
+      g.strokeStyle = `${ink}${a})`;
+      g.lineWidth = 4;
+      g.beginPath();
+      g.arc(W * 0.82, H * 0.3, r, 0, Math.PI * 2);
+      g.stroke();
+    }
+  } else {
+    // rising steps, bottom right (last one orange)
+    const steps = [0.22, 0.34, 0.46, 0.58, 0.72];
+    steps.forEach((h, i) => {
+      g.fillStyle = i === steps.length - 1 ? "#F36B18" : `${ink}${0.1 + i * 0.03})`;
+      const x = W * (0.64 + i * 0.075) - (W * 0.055) / 2 + W * 0.0275 * 0;
+      g.fillRect(x - W * 0.0275 + W * 0.0275, H * (1 - h), W * 0.055, H * h);
+    });
+  }
+  const word = stage.querySelector<HTMLElement>(".ps-word");
+  const tag = stage.querySelector<HTMLElement>(".ps-tagline");
+  g.fillStyle = "#0B0807";
+  if (tag) {
+    g.font = `700 ${Math.round(W * 0.018)}px ${getComputedStyle(tag).fontFamily}`;
+    (g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = `${Math.round(W * 0.0036)}px`;
+    g.textBaseline = "top";
+    g.fillText((tag.textContent ?? "").toUpperCase(), W * 0.07, H * 0.08);
+  }
+  if (word) {
+    const size = Math.round(W * 0.09);
+    (g as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "0px";
+    g.font = `400 ${size}px ${getComputedStyle(word).fontFamily}`;
+    g.textBaseline = "alphabetic";
+    const words = (word.textContent ?? "").toUpperCase().split(/\s+/);
+    const lines: string[] = [];
+    let line = "";
+    for (const w of words) {
+      const next = line ? `${line} ${w}` : w;
+      if (g.measureText(next).width > W * 0.52 && line) {
+        lines.push(line);
+        line = w;
+      } else line = next;
+    }
+    if (line) lines.push(line);
+    const lh = size * 0.95;
+    lines.forEach((l, i) => g.fillText(l, W * 0.07, H * 0.93 - (lines.length - 1 - i) * lh));
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return { t, color: g.fillStyle };
+}
+
+export async function startProjects(addLayer: (l: Layer) => () => void) {
+  const visuals = Array.from(document.querySelectorAll<HTMLElement>("#projects .ps-visual"));
+  if (!visuals.length) return () => {};
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 1, 20000);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+  const key = new THREE.DirectionalLight(0xf36b18, 1.6);
+  key.position.set(1, 0.4, 0.6);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xfff1e0, 1.1);
+  fill.position.set(-0.8, 0.8, 1);
+  scene.add(fill);
+
+  const body = new THREE.MeshStandardMaterial({ color: 0x1c1612, roughness: 0.45, metalness: 0.6 });
+  const edge = new THREE.MeshStandardMaterial({ color: 0x2a211b, roughness: 0.5, metalness: 0.5 });
+  const disposables: { dispose: () => void }[] = [body, edge];
+
+  const items: Item[] = [];
+  for (const el of visuals) {
+    const stage = el.querySelector<HTMLElement>(".ps-stage");
+    if (!stage) continue;
+    const dir = el.closest(".is-flip") ? -1 : 1;
+    const group = new THREE.Group();
+    scene.add(group);
+    const imgs = Array.from(stage.querySelectorAll("img")).map((i) => i.currentSrc || i.src);
+    if (imgs.length) {
+      // ---- laptop + phone (unit sizes; scaled to the visual's width each frame) ----
+      const mobile = el.dataset.glMobile;
+      const [screenTex, phoneTex] = await Promise.all([tex(imgs[0]), mobile ? tex(mobile) : Promise.resolve(null)]);
+      disposables.push(screenTex);
+      const sw = 0.78;
+      const sh = (sw * 10) / 16;
+      const lid = new THREE.Group();
+      const lidBox = new RoundedBoxGeometry(sw + 0.03, sh + 0.04, 0.012, 2, 0.008);
+      lidBox.translate(0, (sh + 0.04) / 2, -0.006);
+      lid.add(new THREE.Mesh(lidBox, body));
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+      scr.position.set(0, (sh + 0.04) / 2, 0.0015);
+      lid.add(scr);
+      const baseGeo = new RoundedBoxGeometry(sw + 0.06, 0.014, sh * 0.8, 2, 0.006);
+      baseGeo.translate(0, -0.007, (sh * 0.8) / 2);
+      const base = new THREE.Mesh(baseGeo, edge);
+      const laptop = new THREE.Group();
+      laptop.add(base, lid);
+      laptop.position.set(-0.04, -0.17, -0.1);
+      group.add(laptop);
+      disposables.push(lidBox, baseGeo, scr.geometry, scr.material as THREE.Material);
+      let phone: THREE.Group | undefined;
+      if (phoneTex) {
+        disposables.push(phoneTex);
+        phone = new THREE.Group();
+        const pw = 0.17;
+        const ph = pw * (1688 / 780);
+        const pb = new RoundedBoxGeometry(pw + 0.012, ph + 0.012, 0.014, 3, 0.02);
+        phone.add(new THREE.Mesh(pb, body));
+        const ps = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false }));
+        ps.position.z = 0.0075;
+        phone.add(ps);
+        phone.position.set(0.38, -0.08, 0.16);
+        group.add(phone);
+        disposables.push(pb, ps.geometry, ps.material as THREE.Material);
+      }
+      items.push({ el, group, dir, kind: "laptop", lid, phone, top: 0, w: 0, h: 0, left: 0 });
+    } else {
+      // ---- slab with the project's own panel ----
+      const { t, color } = panelTexture(stage);
+      disposables.push(t);
+      const ar = 11 / 16;
+      const slabGeo = new RoundedBoxGeometry(1, ar, 0.05, 3, 0.025);
+      const sideMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.55), roughness: 0.6 });
+      const slab = new THREE.Mesh(slabGeo, sideMat);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.985, ar * 0.98), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+      face.position.z = 0.0255;
+      group.add(slab, face);
+      disposables.push(slabGeo, sideMat, face.geometry, face.material as THREE.Material);
+      items.push({ el, group, dir, kind: "slab", top: 0, w: 0, h: 0, left: 0 });
+    }
+  }
+
+  // Take over from the CSS turn on these visuals, then measure their resting boxes.
+  for (const it of items) {
+    gsap.getTweensOf(it.el).forEach((tw) => {
+      const parent = tw.parent as gsap.core.Timeline | null;
+      (parent as unknown as { scrollTrigger?: ScrollTrigger })?.scrollTrigger?.kill();
+      tw.scrollTrigger?.kill();
+      tw.kill();
+    });
+    gsap.set(it.el, { clearProps: "transform,opacity" });
+  }
+  const measure = () => {
+    const y = window.scrollY;
+    for (const it of items) {
+      const r = it.el.getBoundingClientRect();
+      it.top = r.top + y;
+      it.left = r.left;
+      it.w = r.width;
+      it.h = r.height;
+    }
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+  };
+  measure();
+  ScrollTrigger.addEventListener("refresh", measure);
+  document.documentElement.classList.add("webgl-projects");
+
+  const ease = gsap.parseEase("power2.out");
+  const layer: Layer = (renderer) => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const sy = window.scrollY;
+    let any = false;
+    for (const it of items) {
+      const top = it.top - sy;
+      const on = top < vh + 200 && top + it.h > -200;
+      it.group.visible = on;
+      if (!on) continue;
+      any = true;
+      // -1 (entering, below) .. 0 (centre) .. 1 (leaving, above)
+      const t = THREE.MathUtils.clamp((vh / 2 - (top + it.h / 2)) / vh, -1, 1);
+      const s = it.w;
+      it.group.scale.setScalar(s);
+      it.group.position.set(it.left + it.w / 2 - vw / 2, vh / 2 - (top + it.h / 2), t < 0 ? t * 260 : -t * 200);
+      if (it.kind === "laptop") {
+        const turnIn = -t; // >0 while entering
+        it.group.rotation.set(0.22 + t * 0.25, (turnIn > 0 ? turnIn * 0.9 : turnIn * 0.5) * it.dir, 0);
+        // lid opens as it rises into view: closed (lying on the base) -> open
+        const open = ease(THREE.MathUtils.clamp((0.75 - turnIn) / 0.65, 0, 1));
+        it.lid!.rotation.x = THREE.MathUtils.lerp(Math.PI / 2, -0.12, open);
+        if (it.phone) {
+          it.phone.rotation.set(0.05, -0.35 * it.dir + t * 1.1, -0.04);
+          it.phone.position.y = -0.08 + t * 0.08;
+        }
+      } else {
+        it.group.rotation.set(t * 0.35, (t < 0 ? -t * 0.85 : -t * 0.45) * it.dir, t * 0.05 * it.dir);
+      }
+    }
+    if (!any) return;
+    camera.position.set(0, 0, vh / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    camera.lookAt(0, 0, 0);
+    renderer.clearDepth();
+    renderer.render(scene, camera);
+  };
+  const remove = addLayer(layer);
+
+  return () => {
+    remove();
+    ScrollTrigger.removeEventListener("refresh", measure);
+    document.documentElement.classList.remove("webgl-projects");
+    disposables.forEach((d) => d.dispose());
+  };
+}

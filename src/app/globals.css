@@ -1281,3 +1281,6 @@ html.js-motion .fold-text-piece {
 
 /* WebGL hero: the 3D letters take over from the HTML ones (which stay for layout) */
 html.webgl-hero .hero-letters:not(.hero-letters-ghost) .hero-word { color: transparent; transition: color 0.6s ease; }
+
+/* WebGL projects: the 3D devices take over from the HTML visuals (which keep the layout and link) */
+html.webgl-projects #projects .ps-visual .ps-stage { visibility: hidden; }

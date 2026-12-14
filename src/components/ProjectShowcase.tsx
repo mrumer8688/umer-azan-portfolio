@@ -95,7 +95,7 @@ export default function ProjectShowcase() {
                   </h3>
                 </div>
                 <div className="ps-row">
-                  <div className="ps-visual">
+                  <div className="ps-visual" data-gl-mobile={p.slug === "apex-velocity" ? "/images/projects/apex-velocity-mobile.webp" : undefined}>
                     <Link href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="block">
                       <Preview p={p} />
                     </Link>

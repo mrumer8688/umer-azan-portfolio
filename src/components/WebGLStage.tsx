@@ -27,11 +27,17 @@ export default function WebGLStage() {
     let dispose: (() => void) | undefined;
     let cancelled = false;
     const start = () =>
-      Promise.all([import("./webgl/particles"), import("./webgl/hero")]).then(([{ startParticles }, { startHero }]) => {
+      Promise.all([import("./webgl/particles"), import("./webgl/hero"), import("./webgl/projects")]).then(([{ startParticles }, { startHero }, { startProjects }]) => {
         if (cancelled) return;
         const stage = startParticles(host, { count, dpr });
         const stopHero = startHero(stage.addLayer, dpr);
+        let stopProjects: (() => void) | undefined;
+        startProjects(stage.addLayer).then((stop) => {
+          if (cancelled) stop();
+          else stopProjects = stop;
+        });
         dispose = () => {
+          stopProjects?.();
           stopHero();
           stage.dispose();
         };
