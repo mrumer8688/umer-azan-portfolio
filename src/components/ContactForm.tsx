@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, CircleAlert, CircleCheck, FileText, LoaderCircle, Mail, PenLine, User } from "lucide-react";
+import { ArrowUpRight, CircleAlert, CircleCheck, LoaderCircle, X } from "lucide-react";
 import { validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { PREFILL_EVENT } from "@/lib/prefill";
 import { site } from "@/data/site";
 
-const empty: ContactInput = { name: "", email: "", subject: "", message: "" };
+/** The design has no subject field: messages go out as a project enquiry unless a service card set one. */
+const DEFAULT_SUBJECT = "Project enquiry";
+const empty: ContactInput = { name: "", email: "", subject: DEFAULT_SUBJECT, message: "" };
 type Status = { kind: "idle" | "sending" | "success" | "error"; text?: string; offerEmail?: boolean };
 
 /** Message shown when the form can't deliver: points to email when one is configured. */
@@ -101,6 +103,7 @@ export default function ContactForm() {
     "aria-invalid": err(k) ? true : undefined,
     "aria-describedby": err(k) ? `cf-${k}-err` : undefined,
   });
+  const prefilled = form.subject !== DEFAULT_SUBJECT;
   const Err = ({ k }: { k: keyof ContactInput }) =>
     err(k) ? (
       <p id={`cf-${k}-err`} className="mt-1.5 text-[13px] text-[#ff8f8f]">
@@ -109,82 +112,72 @@ export default function ContactForm() {
     ) : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Contact form" className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate aria-label="Contact form" className="ct-form">
+      {prefilled && (
+        <p className="ct-regarding">
+          <span>Regarding: {form.subject}</span>
+          <button type="button" onClick={() => setForm((f) => ({ ...f, subject: DEFAULT_SUBJECT }))} aria-label="Clear the selected service">
+            <X className="h-3.5 w-3.5" aria-hidden />
+          </button>
+        </p>
+      )}
+      <input type="hidden" id="cf-subject" name="subject" value={form.subject} />
+      <div className="ct-row">
         <div>
-          <label htmlFor="cf-name" className="sr-only">Full Name</label>
-          <div className="relative">
-            <User className="pointer-events-none absolute left-4 top-[15px] h-[18px] w-[18px] text-white/60" aria-hidden />
-            <input {...fieldProps("name")} type="text" autoComplete="name" placeholder="Full Name" className="field" />
-          </div>
+          <label htmlFor="cf-name" className="sr-only">Your Name</label>
+          <input {...fieldProps("name")} type="text" autoComplete="name" placeholder="Your Name" className="ct-field" />
           <Err k="name" />
         </div>
         <div>
-          <label htmlFor="cf-email" className="sr-only">Email Address</label>
-          <div className="relative">
-            <Mail className="pointer-events-none absolute left-4 top-[15px] h-[18px] w-[18px] text-white/60" aria-hidden />
-            <input {...fieldProps("email")} type="email" autoComplete="email" inputMode="email" placeholder="Email Address" className="field" />
-          </div>
+          <label htmlFor="cf-email" className="sr-only">Your Email</label>
+          <input {...fieldProps("email")} type="email" autoComplete="email" inputMode="email" placeholder="Your Email" className="ct-field" />
           <Err k="email" />
         </div>
       </div>
       <div>
-        <label htmlFor="cf-subject" className="sr-only">Subject</label>
-        <div className="relative">
-          <FileText className="pointer-events-none absolute left-4 top-[15px] h-[18px] w-[18px] text-white/60" aria-hidden />
-          <input {...fieldProps("subject")} type="text" placeholder="Subject" className="field" />
-        </div>
-        <Err k="subject" />
-      </div>
-      <div>
-        <label htmlFor="cf-message" className="sr-only">Message</label>
-        <div className="relative">
-          <PenLine className="pointer-events-none absolute left-4 top-[15px] h-[18px] w-[18px] text-white/60" aria-hidden />
-          <textarea {...fieldProps("message")} rows={5} placeholder="Your Message..." className="field min-h-[140px] resize-y" />
-        </div>
+        <label htmlFor="cf-message" className="sr-only">Tell me about your project</label>
+        <textarea {...fieldProps("message")} rows={4} placeholder="Tell me about your project..." className="ct-field ct-area" />
         <Err k="message" />
       </div>
       {/* Honeypot for bots: hidden from people and assistive tech */}
       <input ref={honeypot} type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button type="submit" disabled={status.kind === "sending"} className="btn btn-primary sm:min-w-[12rem]">
-          {status.kind === "sending" ? (
-            <>
-              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> Sending…
-            </>
-          ) : (
-            <>
-              Send Message <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </>
-          )}
-        </button>
-        <div aria-live="polite" className="min-h-[1.5rem] flex-1">
-          {(status.kind === "success" || status.kind === "error") && (
-              <p
-                key={status.kind + status.text}
-                role={status.kind === "error" ? "alert" : "status"}
-                className={`status-in flex items-start gap-2 text-sm ${status.kind === "success" ? "text-[#7ee2a8]" : "text-[#ff8f8f]"}`}
-              >
-                {status.kind === "success" ? (
-                  <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                ) : (
-                  <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                )}
-                <span>
-                  {status.text}
-                  {status.offerEmail && site.email && (
-                    <>
-                      {" "}
-                      <a href={`mailto:${site.email}?subject=${encodeURIComponent(form.subject)}`} className="font-semibold text-white underline underline-offset-2 hover:text-brand">
-                        {site.email}
-                      </a>
-                    </>
-                  )}
-                </span>
-              </p>
+      <button type="submit" disabled={status.kind === "sending"} className="ct-send">
+        {status.kind === "sending" ? (
+          <>
+            <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden /> Sending…
+          </>
+        ) : (
+          <>
+            Send Message <ArrowUpRight className="h-5 w-5" aria-hidden />
+          </>
+        )}
+      </button>
+      <div aria-live="polite" className="ct-status">
+        {(status.kind === "success" || status.kind === "error") && (
+          <p
+            key={status.kind + status.text}
+            role={status.kind === "error" ? "alert" : "status"}
+            className={`status-in flex items-start gap-2 text-sm ${status.kind === "success" ? "text-[#7ee2a8]" : "text-[#ff8f8f]"}`}
+          >
+            {status.kind === "success" ? (
+              <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            ) : (
+              <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             )}
-        </div>
+            <span>
+              {status.text}
+              {status.offerEmail && site.email && (
+                <>
+                  {" "}
+                  <a href={`mailto:${site.email}?subject=${encodeURIComponent(form.subject)}`} className="font-semibold text-cream underline underline-offset-2 hover:text-orange">
+                    {site.email}
+                  </a>
+                </>
+              )}
+            </span>
+          </p>
+        )}
       </div>
     </form>
   );
