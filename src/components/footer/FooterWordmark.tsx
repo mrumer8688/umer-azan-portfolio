@@ -25,8 +25,9 @@ export default function FooterWordmark() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         el.querySelector(".fo-word"),
-        { yPercent: 30, opacity: 0.3 },
-        { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: 0.6 } },
+        // 3D: the word lies flat on the floor and stands up as the footer arrives.
+        { yPercent: 30, rotateX: 80, z: -200, opacity: 0.3, transformPerspective: 900, transformOrigin: "50% 100%" },
+        { yPercent: 0, rotateX: 0, z: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom bottom", scrub: 0.6 } },
       );
       gsap.fromTo(
         el.querySelector(".fo-word"),

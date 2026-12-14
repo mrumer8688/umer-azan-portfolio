@@ -1,6 +1,6 @@
 import { MapPin } from "lucide-react";
 import ScrollTimeline from "./ScrollTimeline";
-import Reveal from "./Reveal";
+import Depth from "./Depth";
 import SectionLabel from "./editorial/SectionLabel";
 import { education, experience } from "@/data/site";
 
@@ -22,13 +22,13 @@ export default function Journey() {
         <SectionLabel label="Experience & Education" tag="My journey" />
 
         <section id="experience" aria-labelledby="experience-title" className="jr-block scroll-mt-24">
-          <Reveal className="jr-head-wrap">
+          <Depth preset="flip" items=".jr-head > span" className="jr-head-wrap" step={90}>
             <p className="eyebrow">Experience</p>
             <h2 id="experience-title" className="jr-head">
               <span>Professional</span>
               <span className="text-orange">Journey.</span>
             </h2>
-          </Reveal>
+          </Depth>
           <div data-tl-card className="jr-panel">
             <div data-tl className="jr-tl">
               <Line />
@@ -70,13 +70,13 @@ export default function Journey() {
         </section>
 
         <section id="education" aria-labelledby="education-title" className="jr-block is-flip scroll-mt-24">
-          <Reveal className="jr-head-wrap">
+          <Depth preset="flip" items=".jr-head > span" className="jr-head-wrap" step={90}>
             <p className="eyebrow">Education</p>
             <h2 id="education-title" className="jr-head">
               <span>Academic</span>
               <span className="text-orange">Background.</span>
             </h2>
-          </Reveal>
+          </Depth>
           <div data-tl-card className="jr-panel">
             <div data-tl className="jr-tl">
               <Line />

@@ -20,12 +20,14 @@ export default function ScrollTimeline({ children, className }: { children: Reac
     if (!root) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const m = window.innerWidth < 768 ? 0.6 : 1;
       // Cards settle in gently as they enter, tied to scroll rather than played once.
       gsap.utils.toArray<HTMLElement>("[data-tl-card]", root).forEach((card) => {
         gsap.fromTo(
           card,
-          { y: 40, opacity: 0.35 },
-          { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: card, start: "top 92%", end: "top 62%", scrub: 0.5 } },
+          // 3D: the panel comes forward out of depth, tipped back, and stands up square.
+          { y: 80 * m, z: -380 * m, rotateX: 22 * m, opacity: 0.2, transformPerspective: m < 1 ? 800 : 1200, transformOrigin: "50% 100%" },
+          { y: 0, z: 0, rotateX: 0, opacity: 1, ease: "power1.out", scrollTrigger: { trigger: card, start: "top 96%", end: "top 55%", scrub: 0.6 } },
         );
       });
 

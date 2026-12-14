@@ -1,3 +1,4 @@
+import Depth from "./Depth";
 import FooterWordmark from "./footer/FooterWordmark";
 
 /**
@@ -29,11 +30,13 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
               <span aria-hidden className="cx-dash" />
               Contact
             </p>
-            <h2 className="fo-head">
-              <span>Let&rsquo;s Build</span>
-              <span>Something</span>
-              <span className="text-orange">Great.</span>
-            </h2>
+            <Depth preset="flip" items=".fo-head > span" step={80}>
+              <h2 className="fo-head">
+                <span>Let&rsquo;s Build</span>
+                <span>Something</span>
+                <span className="text-orange">Great.</span>
+              </h2>
+            </Depth>
             <p className="fo-copy">Have an idea or project in mind? Let&rsquo;s talk and turn it into reality.</p>
           </div>
 

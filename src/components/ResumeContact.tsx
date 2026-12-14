@@ -1,6 +1,7 @@
 import { Download, ExternalLink, FileText } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
+import Depth from "./Depth";
 import ContactForm from "./ContactForm";
 import Reveal from "./Reveal";
 import { site, verifiedLinks } from "@/data/site";
@@ -78,13 +79,16 @@ export default function ResumeContact() {
               <span aria-hidden className="cx-dash" />
               Contact
             </p>
-            <h2 id="contact-title" className="cx-head">
-              <span>Let&rsquo;s</span>
-              <span className="text-orange">Connect.</span>
-            </h2>
+            <Depth preset="flip" items=".cx-head > span" step={90}>
+              <h2 id="contact-title" className="cx-head">
+                <span>Let&rsquo;s</span>
+                <span className="text-orange">Connect.</span>
+              </h2>
+            </Depth>
             <p className="cx-copy">
               Have a project, idea or opportunity in mind? Let&rsquo;s talk and build something great together.
             </p>
+            <Depth preset="swing" items=".cx-icon" step={40}>
             <ul className="cx-icons" aria-label="Contact links">
               {links.map((l) => (
                 <li key={l.label}>
@@ -99,14 +103,17 @@ export default function ResumeContact() {
                 </li>
               ))}
             </ul>
+            </Depth>
           </div>
 
+          <Depth preset="hinge" items=".cx-panel" own className="min-w-0">
           <div className="cx-panel">
             <span aria-hidden className="cx-stripe cx-stripe-1" />
             <span aria-hidden className="cx-stripe cx-stripe-2" />
             <h3 className="cx-panel-head">Send a Message</h3>
             <ContactForm />
           </div>
+          </Depth>
         </div>
       </section>
     </>
