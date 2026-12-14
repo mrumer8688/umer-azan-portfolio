@@ -525,6 +525,9 @@ html.js-motion .fold-text-piece {
   padding-top: var(--pad);
   pointer-events: none;
   user-select: none;
+  /* 3D space for the scroll-scattered letters (each layer keeps its own z-order) */
+  perspective: calc(var(--F) * 7);
+  perspective-origin: 55% 45%;
 }
 .hero-word {
   display: block;
@@ -539,6 +542,8 @@ html.js-motion .fold-text-piece {
   will-change: transform;
 }
 .hero-word-b { margin-left: calc(var(--F) * 1.24); }
+.hero-word { transform-style: preserve-3d; }
+.hero-ch { display: inline-block; }
 /* Outline copy of the name drawn over the portrait: letters hidden behind the photo still read */
 .hero-letters-ghost { z-index: 2; }
 .hero-letters-ghost .hero-word {

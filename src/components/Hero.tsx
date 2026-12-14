@@ -18,6 +18,19 @@ const strip = [
   { href: "#experience", label: "Experience" },
 ];
 
+// Each letter of the name is its own 3D piece, so scrolling can scatter them in depth.
+const letters = (word: string, offset: number) =>
+  word.split("").map((c, i) => (
+    <span key={i} className="hero-ch" data-ch={offset + i}>
+      {c}
+    </span>
+  ));
+
+// Camera push: depth (px), tilt (deg) and lift (px) each letter travels to as the hero scrolls away.
+const CH_Z = [170, -130, 230, -90, -210, 150, -170, 250];
+const CH_RX = [-22, 16, -12, 26, 18, -24, 13, -16];
+const CH_Y = [-34, 22, -52, 12, 42, -22, 32, -44];
+
 export default function Hero() {
   // Experience is computed from the real start date, so it stays accurate over time.
   const [exp, setExp] = useState(() => experienceStat(site.experienceStart));
@@ -36,17 +49,30 @@ export default function Hero() {
       (ctx) => {
         const { motion: ok, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
         if (!ok) return;
+        const pin = desktop && window.innerHeight >= 700;
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
+          // Desktop: the hero holds still for a short while (pinned) so the camera push plays in view.
+          scrollTrigger: pin
+            ? { trigger: root, start: "top top", end: "+=85%", pin: true, anticipatePin: 1, scrub: 0.6 }
+            : { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
         });
-        tl.to(q("[data-s=intro]"), { y: desktop ? -80 : -30, opacity: 0.2 }, 0)
+        const m = desktop ? 1.35 : 0.6;
+        const chIndex = (el: HTMLElement) => Number(el.dataset.ch ?? 0);
+        // 3D camera push: the copy tips back into depth, the portrait comes forward,
+        // the name's letters scatter in depth (front and outline copies move together).
+        tl.to(q("[data-s=intro]"), { y: desktop ? -70 : -30, z: -220 * m, rotateX: 22 * m, opacity: 0.15, transformPerspective: 1000, transformOrigin: "50% 0%" }, 0)
           .to(q("[data-s=big-a]"), { x: desktop ? 60 : 20 }, 0)
-          // AZAN starts under "ER" and slides back under UMER as you scroll (reverses on the way up)
+          // AZAN starts under "ER" of UMER and slides back under UMER as you scroll (reverses on the way up)
           .to(q("[data-s=big-b]"), { x: (_i: number, el: HTMLElement) => -el.offsetWidth * 0.55 }, 0)
-          .to(q("[data-s=portrait]"), { y: desktop ? 90 : 40, scale: 0.96 }, 0)
+          .to(q(".hero-ch"), {
+            z: (_i: number, el: HTMLElement) => CH_Z[chIndex(el)] * m,
+            rotateX: (_i: number, el: HTMLElement) => CH_RX[chIndex(el)] * m,
+            y: (_i: number, el: HTMLElement) => CH_Y[chIndex(el)] * m,
+          }, 0)
+          .to(q("[data-s=portrait]"), { y: desktop ? 70 : 30, z: 90 * m, rotateY: -7 * m, transformPerspective: 1200 }, 0)
           .to(q("[data-s=key]"), { yPercent: 18, opacity: 0.4 }, 0)
-          .to(q("[data-s=side]"), { y: desktop ? -60 : 0, opacity: 0.3 }, 0);
+          .to(q("[data-s=side]"), { y: desktop ? -60 : 0, rotateY: 70, opacity: 0.3, transformPerspective: 800 }, 0);
 
         // Counters count up as they come into view, and back down when scrolled back.
         q<HTMLElement>("[data-count]").forEach((el) => {
@@ -92,8 +118,8 @@ export default function Hero() {
         {/* Visual: giant name letters behind the portrait */}
         <div className="hero-visual">
           <div aria-hidden className="hero-letters enter-fade" style={d(0.05)}>
-            <span data-s="big-a" className="hero-word hero-word-a">UMER</span>
-            <span data-s="big-b" className="hero-word hero-word-b">AZAN</span>
+            <span data-s="big-a" className="hero-word hero-word-a">{letters("UMER", 0)}</span>
+            <span data-s="big-b" className="hero-word hero-word-b">{letters("AZAN", 4)}</span>
           </div>
           <div data-s="portrait" className="hero-portrait">
             <div className="enter-up absolute inset-0" style={{ "--enter-y": "40px", ...d(0.15), animationDuration: "1s" } as React.CSSProperties}>
@@ -108,8 +134,8 @@ export default function Hero() {
             </div>
           </div>
           <div aria-hidden className="hero-letters hero-letters-ghost enter-fade" style={d(0.05)}>
-            <span data-s="big-a" className="hero-word hero-word-a">UMER</span>
-            <span data-s="big-b" className="hero-word hero-word-b">AZAN</span>
+            <span data-s="big-a" className="hero-word hero-word-a">{letters("UMER", 0)}</span>
+            <span data-s="big-b" className="hero-word hero-word-b">{letters("AZAN", 4)}</span>
           </div>
         </div>
 
