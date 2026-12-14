@@ -1,5 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { buildLaptop, buildPhone, deviceMaterials } from "./devices";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Layer } from "./particles";
@@ -110,17 +112,22 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 1, 20000);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-  const key = new THREE.DirectionalLight(0xf36b18, 1.6);
-  key.position.set(1, 0.4, 0.6);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  // warm white key from upper left, brand-orange rim from the right/back, cool soft fill
+  const key = new THREE.DirectionalLight(0xfff0e0, 2.2);
+  key.position.set(-0.6, 1, 0.8);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xfff1e0, 1.1);
-  fill.position.set(-0.8, 0.8, 1);
+  const rim = new THREE.DirectionalLight(0xf36b18, 2.4);
+  rim.position.set(1, 0.3, -0.5);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xdfe6ff, 0.5);
+  fill.position.set(0.5, -0.2, 1);
   scene.add(fill);
 
-  const body = new THREE.MeshStandardMaterial({ color: 0x1c1612, roughness: 0.45, metalness: 0.6 });
-  const edge = new THREE.MeshStandardMaterial({ color: 0x2a211b, roughness: 0.5, metalness: 0.5 });
-  const disposables: { dispose: () => void }[] = [body, edge];
+  const mats = deviceMaterials();
+  const disposables: { dispose: () => void }[] = [...mats.all];
+  const sheens: { uShift: { value: number } }[] = [];
+  let envReady = false;
 
   const liquids: ReturnType<typeof liquidMaterial>["uniforms"][] = [];
   const liquid = (t: THREE.Texture) => {
@@ -143,37 +150,24 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
       const mobile = el.dataset.glMobile;
       const [screenTex, phoneTex] = await Promise.all([tex(imgs[0]), mobile ? tex(mobile) : Promise.resolve(null)]);
       disposables.push(screenTex);
-      const sw = 0.78;
-      const sh = (sw * 10) / 16;
-      const lid = new THREE.Group();
-      const lidBox = new RoundedBoxGeometry(sw + 0.03, sh + 0.04, 0.012, 2, 0.008);
-      lidBox.translate(0, (sh + 0.04) / 2, -0.006);
-      lid.add(new THREE.Mesh(lidBox, body));
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), liquid(screenTex));
-      scr.position.set(0, (sh + 0.04) / 2, 0.0015);
-      lid.add(scr);
-      const baseGeo = new RoundedBoxGeometry(sw + 0.06, 0.014, sh * 0.8, 2, 0.006);
-      baseGeo.translate(0, -0.007, (sh * 0.8) / 2);
-      const base = new THREE.Mesh(baseGeo, edge);
-      const laptop = new THREE.Group();
-      laptop.add(base, lid);
-      laptop.position.set(-0.04, -0.17, -0.1);
-      group.add(laptop);
-      disposables.push(lidBox, baseGeo, scr.geometry, scr.material as THREE.Material);
+      const lap = buildLaptop(liquid(screenTex), mats);
+      lap.laptop.position.set(-0.04, -0.2, -0.16);
+      lap.laptop.scale.setScalar(0.93);
+      group.add(lap.laptop);
+      disposables.push({ dispose: lap.dispose });
+      sheens.push(lap.sheen);
+      const lid = lap.lid;
       let phone: THREE.Group | undefined;
       if (phoneTex) {
         disposables.push(phoneTex);
-        phone = new THREE.Group();
         const pw = 0.17;
         const ph = pw * (1688 / 780);
-        const pb = new RoundedBoxGeometry(pw + 0.012, ph + 0.012, 0.014, 3, 0.02);
-        phone.add(new THREE.Mesh(pb, body));
-        const ps = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), liquid(phoneTex));
-        ps.position.z = 0.0075;
-        phone.add(ps);
+        const ph3 = buildPhone(liquid(phoneTex), mats, pw, ph);
+        phone = ph3.phone;
         phone.position.set(0.38, -0.08, 0.16);
         group.add(phone);
-        disposables.push(pb, ps.geometry, ps.material as THREE.Material);
+        disposables.push({ dispose: ph3.dispose });
+        sheens.push(ph3.sheen);
       }
       items.push({ el, group, dir, kind: "laptop", lid, phone, top: 0, w: 0, h: 0, left: 0 });
     } else {
@@ -245,11 +239,23 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
           it.phone.rotation.set(0.05, -0.35 * it.dir + t * 1.1, -0.04);
           it.phone.position.y = -0.08 + t * 0.08;
         }
+        // glass reflections slide as the devices turn
+        for (const sh of sheens) sh.uShift.value = t * 0.6 + it.group.rotation.y * 0.4;
       } else {
         it.group.rotation.set(t * 0.35, (t < 0 ? -t * 0.85 : -t * 0.45) * it.dir, t * 0.05 * it.dir);
       }
     }
     if (!any) return;
+    if (!envReady) {
+      // studio reflections for the aluminium and glass (built once, on first use)
+      const pm = new THREE.PMREMGenerator(renderer);
+      const envTex = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+      scene.environmentIntensity = 0.55;
+      pm.dispose();
+      disposables.push(envTex);
+      envReady = true;
+    }
     const wave = Math.min(1, motion.speed * 2.2);
     for (const u of liquids) {
       u.uWave.value = wave;
