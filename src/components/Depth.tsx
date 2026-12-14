@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export type DepthPreset = "flip" | "swing" | "fan" | "hinge";
+export type DepthPreset = "flip" | "swing" | "fan" | "hinge" | "turn" | "plane";
 
 type Props = {
   children: React.ReactNode;
@@ -16,6 +16,8 @@ type Props = {
   className?: string;
   /** Px of scroll between one piece and the next. */
   step?: number;
+  /** Each piece starts when it reaches the screen itself (instead of all following this wrapper). */
+  own?: boolean;
 };
 
 /**
@@ -24,10 +26,14 @@ type Props = {
  * - swing: pieces swing in around their left edge like opening doors
  * - fan: cards come out of depth fanned around the middle one and close into a row
  * - hinge: cards fold down from their top edge like a deck being laid out
+ * - turn: (through the whole pass) a panel arrives turned to its side, faces you square in the
+ *   middle of the screen, then turns the other way as it leaves (side flips for .is-flip rows)
+ * - plane: (through the whole pass) a band lies back like a floor, stands up in the middle of
+ *   the screen and tips slightly forward as it leaves
  * Each piece's start pose is set only when JS runs and motion is allowed, so the server
  * render and reduced motion show everything flat and still. Transform and opacity only.
  */
-export default function Depth({ children, items, preset, className, step = 70 }: Props) {
+export default function Depth({ children, items, preset, className, step = 70, own: ownAll = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,8 +47,27 @@ export default function Depth({ children, items, preset, className, step = 70 }:
       const m = small ? 0.6 : 1;
       const mid = (els.length - 1) / 2;
       els.forEach((el, i) => {
+        if (preset === "turn" || preset === "plane") {
+          const base = { transformPerspective: small ? 800 : 1300 };
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
+          });
+          if (preset === "turn") {
+            const dir = el.closest(".is-flip") ? -1 : 1;
+            tl.fromTo(el, { ...base, rotateY: 34 * dir * m, rotateX: 8 * m, z: -240 * m, opacity: 0.35, transformOrigin: "50% 50%" },
+              { rotateY: 0, rotateX: 0, z: 0, opacity: 1, duration: 0.45 })
+              .to(el, { rotateY: 0, duration: 0.15 })
+              .to(el, { rotateY: -18 * dir * m, rotateX: -6 * m, z: -160 * m, opacity: 0.6, duration: 0.4 });
+          } else {
+            tl.fromTo(el, { ...base, rotateX: 58 * m, z: -180 * m, opacity: 0.3, transformOrigin: "50% 100%" },
+              { rotateX: 0, z: 0, opacity: 1, duration: 0.5 })
+              .to(el, { rotateX: -16 * m, z: -80 * m, opacity: 0.7, duration: 0.5 });
+          }
+          return;
+        }
         // On phones cards sit in one column: each one gets its own window as it arrives.
-        const own = small && (preset === "fan" || preset === "hinge");
+        const own = ownAll || (small && (preset === "fan" || preset === "hinge"));
         const shift = own ? 0 : i * step * m;
         const from: gsap.TweenVars = { opacity: 0, transformPerspective: small ? 800 : 1200 };
         if (preset === "flip") Object.assign(from, { rotateX: -92, y: 30 * m, z: -120 * m, transformOrigin: "50% 100%" });

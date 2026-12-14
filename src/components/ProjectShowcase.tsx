@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import Depth from "./Depth";
 import Reveal from "./Reveal";
 import ProjectLinks from "./ProjectLinks";
 import SectionLabel from "./editorial/SectionLabel";
@@ -59,13 +60,13 @@ export default function ProjectShowcase() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionLabel label="Featured projects" tag="Selected work" />
         <div className="ps-top">
-          <Reveal className="ps-head-wrap">
+          <Depth preset="flip" items=".ps-head > span" className="ps-head-wrap" step={80}>
             <h2 id="projects-title" className="ps-head">
               <span>Selected Work</span>
               <span>That Showcases</span>
               <span className="text-orange">My Skills.</span>
             </h2>
-          </Reveal>
+          </Depth>
           <Reveal delay={0.1}>
             <Link href="/projects" className="btn btn-ghost">
               View All Projects <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -73,6 +74,8 @@ export default function ProjectShowcase() {
           </Reveal>
         </div>
 
+        <Depth preset="turn" items=".ps-visual">
+        <Depth preset="flip" items=".ps-name" own>
         <ol className="ps-list" aria-label="Featured projects">
           {projects.map((p, i) => (
             <li key={p.slug} className={`ps-item ${i % 2 === 1 ? "is-flip" : ""}`}>
@@ -84,19 +87,19 @@ export default function ProjectShowcase() {
                     {[p.role, p.projectType].filter(Boolean).join(" · ")}
                   </span>
                 </div>
-                <Reveal y={40} className="ps-name-wrap">
+                <div className="ps-name-wrap">
                   <h3 id={`ps-${p.slug}`} className="ps-name" style={{ "--len": Math.max(...p.name.split(" ").map((w) => w.length)), "--full": p.name.length } as React.CSSProperties}>
                     <Link href={`/projects/${p.slug}`} className="hover:text-orange">
                       {p.name}
                     </Link>
                   </h3>
-                </Reveal>
+                </div>
                 <div className="ps-row">
-                  <Reveal y={70} className="ps-visual">
+                  <div className="ps-visual">
                     <Link href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="block">
                       <Preview p={p} />
                     </Link>
-                  </Reveal>
+                  </div>
                   <Reveal delay={0.12} className="ps-info">
                     <p className="ps-summary">{p.summary}</p>
                     <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
@@ -123,6 +126,8 @@ export default function ProjectShowcase() {
             </li>
           ))}
         </ol>
+        </Depth>
+        </Depth>
       </div>
     </section>
   );

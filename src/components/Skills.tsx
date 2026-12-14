@@ -4,7 +4,7 @@ import {
   SiExpress, SiGit, SiGithub, SiHtml5, SiJavascript, SiMongodb, SiMongoose,
   SiNextdotjs, SiNodedotjs, SiReact, SiTailwindcss,
 } from "react-icons/si";
-import Reveal from "./Reveal";
+import Depth from "./Depth";
 import SkillsStrip from "./SkillsStrip";
 import SectionLabel from "./editorial/SectionLabel";
 
@@ -56,18 +56,19 @@ export default function Skills() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionLabel label="My skills" tag={`${all.length} technologies`} />
         <div className="skl-top">
-          <Reveal className="skl-head-wrap">
+          <Depth preset="flip" items=".skl-head > span" className="skl-head-wrap" step={90}>
             <h2 id="skills-title" className="skl-head">
               <span>Technologies</span>
               <span className="text-orange">I Work With.</span>
             </h2>
-          </Reveal>
+          </Depth>
         </div>
 
+        <Depth preset="swing" items=".skl-row" own>
         <ol className="skl-groups" aria-label="Skills by area">
           {groups.map((g, i) => (
             <li key={g.title} className="skl-group">
-              <Reveal delay={0.06 * i} y={40} className="skl-row">
+              <div className="skl-row">
                 <span className="skl-idx">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="skl-title">{g.title}</h3>
                 <ul className="skl-list" aria-label={g.title}>
@@ -78,12 +79,17 @@ export default function Skills() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
             </li>
           ))}
         </ol>
+        </Depth>
       </div>
-      <SkillsStrip names={all} />
+      <Depth preset="plane" items=".skl-plane">
+        <div className="skl-plane">
+          <SkillsStrip names={all} />
+        </div>
+      </Depth>
     </section>
   );
 }
