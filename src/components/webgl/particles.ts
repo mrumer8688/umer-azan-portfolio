@@ -14,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger);
  * Particles sit mostly toward the edges, so text in the middle stays clear.
  */
 export type ParticleOpts = { count: number; dpr: number };
+/** Extra scenes drawn into the same canvas after the particles (one WebGL context for the site). */
+export type Layer = (renderer: THREE.WebGLRenderer, time: number) => void;
 
 const ORANGE = new THREE.Color("#F36B18");
 const CREAM = new THREE.Color("#E8D7C3");
@@ -70,6 +72,8 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
   renderer.setPixelRatio(opts.dpr);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000, 0);
+  renderer.autoClear = false;
+  const layers = new Set<Layer>();
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -185,12 +189,14 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     camera.position.z = -progress * DEPTH + 6;
     camera.rotation.z = progress * Math.PI * 0.35;
     camera.position.x = Math.sin(progress * Math.PI * 2) * 2;
+    renderer.clear();
     renderer.render(scene, camera);
+    layers.forEach((l) => l(renderer, time));
   };
   gsap.ticker.add(tick);
   host.dataset.ready = "1";
 
-  return () => {
+  const dispose = () => {
     gsap.ticker.remove(tick);
     st.kill();
     ScrollTrigger.removeEventListener("refresh", measure);
@@ -200,5 +206,13 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     mat.dispose();
     renderer.dispose();
     renderer.domElement.remove();
+  };
+  return {
+    renderer,
+    dispose,
+    addLayer: (l: Layer) => {
+      layers.add(l);
+      return () => layers.delete(l);
+    },
   };
 }

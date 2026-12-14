@@ -27,8 +27,14 @@ export default function WebGLStage() {
     let dispose: (() => void) | undefined;
     let cancelled = false;
     const start = () =>
-      import("./webgl/particles").then(({ startParticles }) => {
-        if (!cancelled) dispose = startParticles(host, { count, dpr });
+      Promise.all([import("./webgl/particles"), import("./webgl/hero")]).then(([{ startParticles }, { startHero }]) => {
+        if (cancelled) return;
+        const stage = startParticles(host, { count, dpr });
+        const stopHero = startHero(stage.addLayer, dpr);
+        dispose = () => {
+          stopHero();
+          stage.dispose();
+        };
       });
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     const kick = () => (w.requestIdleCallback ? w.requestIdleCallback(start, { timeout: 2000 }) : window.setTimeout(start, 600));

@@ -1278,3 +1278,6 @@ html.js-motion .fold-text-piece {
 .webgl-stage { opacity: 0; transition: opacity 1.2s ease; }
 .webgl-stage[data-ready="1"] { opacity: 1; }
 .webgl-stage canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* WebGL hero: the 3D letters take over from the HTML ones (which stay for layout) */
+html.webgl-hero .hero-letters:not(.hero-letters-ghost) .hero-word { color: transparent; transition: color 0.6s ease; }
