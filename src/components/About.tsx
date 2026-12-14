@@ -1,14 +1,10 @@
 import { Fragment } from "react";
-import { ArrowUpRight, Bot, CodeXml, Layers } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import AboutCards from "./AboutCards";
 import Reveal from "./Reveal";
 import SectionLabel from "./editorial/SectionLabel";
 import { education, experience, focusAreas, site } from "@/data/site";
 
-const cards = [
-  { n: "01", icon: CodeXml, title: "Front-End Focus", text: "Interfaces built with HTML5, CSS3, JavaScript, React.js, Next.js and Tailwind CSS." },
-  { n: "02", icon: Layers, title: "MERN Stack", text: "Full-stack web applications with MongoDB, Mongoose, Express.js, React.js and Node.js.", hot: true },
-  { n: "03", icon: Bot, title: "AI-Assisted Development", text: "Prompt engineering and agentic AI development as part of how I build for the web." },
-];
 
 /** Keeps each word whole, so FRONT-END never breaks at the hyphen. */
 function Whole({ text }: { text: string }) {
@@ -86,23 +82,7 @@ export default function About() {
             </ul>
           </Reveal>
 
-          <div className="about-cards">
-            {cards.map((c, i) => (
-              <Reveal key={c.n} delay={0.12 * i} y={60} className={`about-card-slot slot-${i + 1}`}>
-                <article className={`about-card ${c.hot ? "is-hot" : ""}`}>
-                  <div className="flex items-start justify-between gap-4">
-                    <c.icon className="about-card-icon h-8 w-8" strokeWidth={1.8} aria-hidden />
-                    {/* Decorative number drawn as CSS content, so it is not read out */}
-                    <span aria-hidden data-n={c.n} className="deco-num about-card-num" />
-                  </div>
-                  <h3 className="about-card-title">
-                    <Whole text={c.title} />
-                  </h3>
-                  <p className="about-card-text">{c.text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <AboutCards />
         </div>
       </div>
     </section>

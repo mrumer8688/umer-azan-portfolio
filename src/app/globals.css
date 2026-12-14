@@ -1240,3 +1240,27 @@ html.js-motion .fold-text-piece {
   .hero-stats { margin-top: 3rem; gap: 3rem; }
   .hero-strip { margin-top: 1.5rem; }
 }
+
+/* About cards: bigger, full row on wide screens, with an animated top bar (see AboutCards.tsx) */
+.about-card { min-height: 21rem; padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: 1.25rem; overflow: hidden; will-change: transform; }
+.about-card-bar { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--color-orange); transform-origin: left; }
+.about-card.is-hot .about-card-bar { background: var(--color-bg); }
+.about-card-icon { width: 2.75rem; height: 2.75rem; }
+.about-card-num { font-size: 4.5rem; }
+.about-card-title { padding-top: 3.5rem; font-size: min(clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem), 100cqi / 6); }
+.about-card-text { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.65; }
+@media (min-width: 640px) {
+  .about-card-slot.slot-3 .about-card { min-height: 19rem; }
+}
+@media (min-width: 1024px) {
+  .about-cards { gap: 1.75rem; }
+  .about-card-slot.slot-3 .about-card { min-height: 21rem; }
+}
+@media (min-width: 1280px) {
+  /* Facts sit in one row above; the cards get the full width */
+  .about-bottom { grid-template-columns: 1fr; gap: 4rem; }
+  .about-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2.5rem; }
+  .about-fact { grid-template-columns: 1fr; gap: 0.4rem; }
+  .about-card { min-height: 25rem; }
+  .about-card-slot.slot-3 .about-card { min-height: 25rem; }
+}
