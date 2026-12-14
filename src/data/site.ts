@@ -86,6 +86,8 @@ export type Project = {
   verified: boolean;
   /** Honest scope note shown under Key Features (e.g. what is front-end only). */
   notes?: string;
+  /** Real screenshots of the running app, used in the home page showcase. Empty/absent = a typographic cover. */
+  shots?: string[];
 };
 
 // Only details confirmed by Umer or verified from source code. Empty fields are hidden.
@@ -134,6 +136,8 @@ export const projects: Project[] = [
       "All data is built into the app. The contact, test-drive and newsletter forms show a confirmation message but do not send data, and Community Pulse posts are sample content stored in the page only.",
     role: "Front-End Developer",
     projectType: "Solo project",
+    // Captured Dec 14 2026 from a build of the public repo (home page and the section below it).
+    shots: ["/images/projects/apex-velocity-hero.webp", "/images/projects/apex-velocity-experience.webp"],
   },
   {
     slug: "rankify",

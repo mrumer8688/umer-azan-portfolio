@@ -1,6 +1,6 @@
-import ProjectsGallery from "./ProjectsGallery";
+import ProjectShowcase from "./ProjectShowcase";
 
-/** Featured projects: pinned horizontal gallery on desktop, swipe carousel elsewhere. */
+/** Featured projects: one large editorial showcase per project. */
 export default function Projects() {
-  return <ProjectsGallery />;
+  return <ProjectShowcase />;
 }
