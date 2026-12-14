@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import SiteBackground from "@/components/SiteBackground";
+import WebGLStage from "@/components/WebGLStage";
 import ScrollEffects from "@/components/ScrollEffects";
 import { site } from "@/data/site";
 
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteBackground />
+        <WebGLStage />
         <ScrollEffects />
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

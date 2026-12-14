@@ -1273,3 +1273,8 @@ html.js-motion .fold-text-piece {
 /* Skills strip: runs on its own, pauses on hover, can be dragged sideways (SkillsStrip.tsx) */
 .skl-strip { cursor: grab; touch-action: pan-y; }
 .skl-strip.is-dragging { cursor: grabbing; }
+
+/* WebGL particle layer: fades in once Three.js has started */
+.webgl-stage { opacity: 0; transition: opacity 1.2s ease; }
+.webgl-stage[data-ready="1"] { opacity: 1; }
+.webgl-stage canvas { display: block; width: 100% !important; height: 100% !important; }
