@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Journey from "@/components/Journey";
 import Navbar from "@/components/Navbar";
+import Scene3D from "@/components/Scene3D";
 import Projects from "@/components/Projects";
 import ResumeContact from "@/components/ResumeContact";
 import Services from "@/components/Services";
@@ -24,6 +25,7 @@ export default function Home() {
         <ResumeContact />
       </main>
       <Footer />
+      <Scene3D />
     </>
   );
 }
