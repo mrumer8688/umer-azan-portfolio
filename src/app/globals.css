@@ -1264,3 +1264,7 @@ html.js-motion .fold-text-piece {
   .about-card { min-height: 25rem; }
   .about-card-slot.slot-3 .about-card { min-height: 25rem; }
 }
+
+/* Skills strip: runs on its own, pauses on hover, can be dragged sideways (SkillsStrip.tsx) */
+.skl-strip { cursor: grab; touch-action: pan-y; }
+.skl-strip.is-dragging { cursor: grabbing; }
