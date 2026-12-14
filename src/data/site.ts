@@ -215,3 +215,15 @@ export function getNavLinks(): NavLink[] {
   if (site.resumeUrl) links.splice(at("contact"), 0, { id: "resume", label: "Resume" });
   return links;
 }
+
+/**
+ * Contact details confirmed by Umer on Dec 14 2026 (Phase 6B). Used by the footer for now; the Contact
+ * section keeps using `site.email` / `site.socials` until it is updated with his approval.
+ * GitHub is the account that hosts the verified Apex Velocity repository. No Upwork URL yet.
+ */
+export const verifiedLinks = {
+  email: "mr.umer8688@gmail.com",
+  linkedin: "https://www.linkedin.com/in/umerazan8688",
+  github: "https://github.com/mrumer8688",
+  upwork: null as string | null,
+};

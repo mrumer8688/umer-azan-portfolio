@@ -1,62 +1,77 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Heart, Mail } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { site } from "@/data/site";
+import { ArrowRight, Mail } from "lucide-react";
+import { FaGithub, FaLinkedinIn, FaUpwork } from "react-icons/fa6";
+import FooterWordmark from "./footer/FooterWordmark";
+import BackToTop from "./footer/BackToTop";
+import { verifiedLinks } from "@/data/site";
 
-/** Footer built to the Phase 6 reference: nav, "Let's build something great" call to action over the
- *  mountain artwork, four information columns and a bottom bar. */
+/** Footer built to the Phase 6B reference, in the site's Anton + Manrope system. */
 const nav = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
   { id: "services", label: "Services" },
+  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "experience", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];
-const quick = nav.slice(0, 3);
-// Service names as given in the approved footer design.
-const services = ["Front-End Development", "UI Implementation", "Performance Optimization"];
-
-function Brand() {
-  return (
-    <span className="ft-brand">
-      Umer<span className="text-orange">.dev</span>
-    </span>
-  );
-}
 
 export default function Footer({ onHome = true }: { onHome?: boolean }) {
-  const year = new Date().getFullYear();
   const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
-  const gh = site.socials.find((s) => s.id === "github")?.url ?? null;
-  const li = site.socials.find((s) => s.id === "linkedin")?.url ?? null;
-  // Only real links. Email falls back to the contact form until an address is set.
-  const connect = [
-    gh && { label: "GitHub", href: gh, icon: FaGithub, external: true },
-    li && { label: "LinkedIn", href: li, icon: FaLinkedinIn, external: true },
-    site.email
-      ? { label: "Email", href: `mailto:${site.email}`, icon: Mail, external: false }
-      : { label: "Send a message", href: href("contact"), icon: Mail, external: false },
-  ].filter(Boolean) as { label: string; href: string; icon: typeof Mail; external: boolean }[];
+  // Only verified links; Upwork appears once its URL is added.
+  const social = [
+    { label: "LinkedIn", url: verifiedLinks.linkedin, icon: FaLinkedinIn },
+    { label: "GitHub", url: verifiedLinks.github, icon: FaGithub },
+    { label: "Upwork", url: verifiedLinks.upwork, icon: FaUpwork },
+  ].filter((s): s is { label: string; url: string; icon: typeof FaGithub } => Boolean(s.url));
 
   return (
-    <footer className="ft-ed">
-      <div className="ft-frame">
-        <div aria-hidden className="ft-glow" />
-        <div aria-hidden className="ft-art">
-          <Image src="/images/footer-sky.webp" alt="" fill sizes="(min-width: 1200px) 62vw, 100vw" className="object-cover object-left-top" />
-          <span className="ft-letter">U</span>
-          <Image src="/images/footer-mountain.webp" alt="" fill sizes="(min-width: 1200px) 62vw, 100vw" className="object-cover object-left-top" />
+    <footer className="fx-ed">
+      <div className="fx-frame">
+        <div aria-hidden className="fx-glow" />
+        <img aria-hidden src="/images/footer-ridge.webp" alt="" loading="lazy" decoding="async" className="fx-band" />
+        <span aria-hidden className="fx-rule fx-rule-mid" />
+
+        <div className="fx-label">
+          <p className="eyebrow">Let&rsquo;s connect</p>
+          <span aria-hidden className="fx-label-rule" />
         </div>
 
-        <div className="ft-top">
-          <Link href="/#home" aria-label="Umer.dev home" className="ft-logo">
-            <Brand />
-          </Link>
-          <nav aria-label="Footer">
-            <ul className="ft-nav">
+        <h2 className="fx-head">
+          <span>Have a project?</span>
+          <span className="text-orange">Let&rsquo;s build it together.</span>
+        </h2>
+        <span aria-hidden className="fx-vrule" />
+
+        <div className="fx-cta">
+          <p className="fx-copy">
+            I&rsquo;m open to new opportunities, collaborations and interesting projects. If you have an idea or a product in
+            mind, let&rsquo;s talk.
+          </p>
+          <div className="fx-actions">
+            <a href={href("contact")} className="fx-btn">
+              Get in Touch <ArrowRight className="h-5 w-5" aria-hidden />
+            </a>
+            <a href={`mailto:${verifiedLinks.email}`} className="fx-mail" aria-label={`Email ${verifiedLinks.email}`} title={verifiedLinks.email}>
+              <Mail className="h-6 w-6" aria-hidden />
+            </a>
+          </div>
+        </div>
+
+        <div className="fx-info">
+          <div className="fx-brand">
+            <Link href="/#home" className="fx-logo" aria-label="Umer.dev home">
+              Umer.dev
+            </Link>
+            <span aria-hidden className="fx-slash" />
+            <p className="fx-tagline">
+              Full-Stack Developer
+              <br />
+              MERN <span className="fx-dot" aria-hidden>•</span> React <span className="fx-dot" aria-hidden>•</span> Next.js
+            </p>
+          </div>
+          <nav aria-label="Footer" className="fx-col">
+            <p className="fx-col-head">Navigation</p>
+            <ul className="fx-nav">
               {nav.map((l) => (
                 <li key={l.id}>
                   <a href={href(l.id)}>{l.label}</a>
@@ -64,64 +79,31 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
               ))}
             </ul>
           </nav>
-        </div>
-
-        <div className="ft-cta">
-          <div className="ft-label">
-            <p className="ct-eyebrow"><span className="text-orange">/</span> Ready to build?</p>
-            <span aria-hidden className="ct-label-rule" />
-          </div>
-          <h2 className="ft-head">
-            <span>Let&rsquo;s Build</span>
-            <span>Something</span>
-            <span className="ft-great text-orange">Great</span>
-          </h2>
-          <p className="ft-desc">From idea to deployment — I help turn your vision into modern, scalable and real-world web solutions.</p>
-          <a href={href("contact")} className="ft-btn">
-            Get in Touch <ArrowUpRight className="h-5 w-5" aria-hidden />
-          </a>
-        </div>
-
-        <div className="ft-info">
-          <div className="ft-col ft-col-brand">
-            <Brand />
-            <p>Front-End Developer<br />&amp; UI Implementer</p>
-          </div>
-          <div className="ft-col">
-            <p className="ft-col-head">Quick Links</p>
-            <ul>
-              {quick.map((l) => (
-                <li key={l.id}><a href={href(l.id)}>{l.label}</a></li>
-              ))}
-            </ul>
-          </div>
-          <div className="ft-col">
-            <p className="ft-col-head">Services</p>
-            <ul>
-              {services.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="ft-col ft-col-connect">
-            <p className="ft-col-head">Let&rsquo;s Connect</p>
-            <ul className="ft-icons">
-              {connect.map((c) => (
-                <li key={c.label}>
-                  <a href={c.href} aria-label={c.label} title={c.label} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    <c.icon className="h-6 w-6" aria-hidden />
+          <div className="fx-col">
+            <p className="fx-col-head">Social</p>
+            <ul className="fx-social">
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label}>
+                    <s.icon className="h-6 w-6" aria-hidden />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
+          <div className="fx-col fx-col-avail">
+            <p className="fx-col-head">Availability</p>
+            <p className="fx-avail">
+              <span aria-hidden className="fx-live" /> Available for Work
+            </p>
+          </div>
         </div>
 
-        <div className="ft-bottom">
-          <p>© {year} Umer.dev. All rights reserved.</p>
-          <p className="ft-built">
-            Built with <Heart className="h-4 w-4 fill-orange text-orange" aria-hidden /><span className="sr-only">love</span> React &amp; Next.js
-          </p>
+        <FooterWordmark />
+
+        <div className="fx-bottom">
+          <p>© {new Date().getFullYear()} Umer Azan. All rights reserved.</p>
+          <BackToTop />
         </div>
       </div>
     </footer>
