@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import glyphs from "./anton-glyphs.json";
 import type { Layer } from "./particles";
+import { liquidMaterial, motion } from "./motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,6 +65,7 @@ export function startHero(addLayer: (l: Layer) => () => void, dprCap: number) {
   });
 
   // Base layout: each letter's place relative to the hero visual, measured from the HTML letters.
+  let heroEnd = Infinity;
   const measure = () => {
     const v = visual.getBoundingClientRect();
     for (const L of letters) {
@@ -96,11 +98,35 @@ export function startHero(addLayer: (l: Layer) => () => void, dprCap: number) {
     onUpdate: (self) => (p = self.progress),
     onRefresh: (self) => {
       p = self.progress;
+      // after the pin (or the hero's own height) the hero scrolls fully away
+      heroEnd = self.end + root.offsetHeight;
       measure();
     },
   });
   measure();
   let shown = p;
+
+  // The portrait keeps a still camera (it must stay on its HTML box while the camera flies).
+  const pScene = new THREE.Scene();
+  const pCam = new THREE.PerspectiveCamera(35, 1, 1, 20000);
+
+  // Portrait as a liquid image in front of the letters (same box and fade as the HTML portrait).
+  const portraitEl = root.querySelector<HTMLElement>(".hero-portrait");
+  const portraitImg = portraitEl?.querySelector("img");
+  let liquidAmt = 0;
+  let lastQ = "";
+  let portrait: { mesh: THREE.Mesh; u: ReturnType<typeof liquidMaterial>["uniforms"]; mat: THREE.ShaderMaterial } | null = null;
+  if (portraitEl && portraitImg) {
+    new THREE.TextureLoader().loadAsync(portraitImg.currentSrc || portraitImg.src).then((t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      const wide = window.innerWidth >= 1024;
+      const { mat, uniforms } = liquidMaterial(t, wide ? [0.1, 0.42] : [0.0, 0.28]);
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+      mat.depthTest = false;
+      pScene.add(mesh);
+      portrait = { mesh, u: uniforms, mat };
+    });
+  }
 
   // Hand over from the HTML letters to the 3D ones.
   document.documentElement.classList.add("webgl-hero");
@@ -113,7 +139,8 @@ export function startHero(addLayer: (l: Layer) => () => void, dprCap: number) {
     // the outline copy over the portrait matches the letters only at rest: fade it as they scatter
     const go = String(Math.max(0, 1 - shown / 0.25).toFixed(3));
     ghost.forEach((g) => (g.style.opacity = go));
-    if (shown >= 0.995) return; // hero has gone: nothing to draw
+    // hero has gone: nothing to draw (checked without a layout read)
+    if (window.scrollY > heroEnd) return;
     if (fadeIn < 1) {
       fadeIn = Math.min(1, fadeIn + 0.04);
       front.opacity = side.opacity = fadeIn;
@@ -142,7 +169,31 @@ export function startHero(addLayer: (l: Layer) => () => void, dprCap: number) {
       L.mesh.rotation.set(SPIN[L.i] * k * 0.6, SPIN[L.i] * k, SPIN[L.i] * k * 0.25);
       L.mesh.scale.setScalar(L.s);
     }
-    renderer.render(scene, camera);
+    if (portrait && portraitEl) {
+      const r = portraitEl.getBoundingClientRect();
+      // the image is drawn object-contain / bottom inside a square box
+      portrait.mesh.position.set(r.left + r.width / 2 - vw / 2, vh / 2 - (r.top + r.height / 2), 0);
+      portrait.mesh.scale.set(r.width, r.height, 1);
+      portrait.u.uWave.value = Math.min(1, motion.speed * 2.2);
+      portrait.u.uTime.value = motion.time;
+      // The sharp HTML portrait shows at rest; the liquid copy takes over only while scrolling
+      // (crossfaded, same box), so the costly full-size shader runs only when it is visible.
+      liquidAmt = Math.min(1, motion.speed * 6);
+      const q = (Math.round(liquidAmt * 20) / 20).toFixed(2);
+      if (q !== lastQ && portraitImg) {
+        lastQ = q;
+        portraitImg.style.opacity = String(1 - Number(q));
+      }
+      portrait.u.uOpacity.value = liquidAmt;
+    }
+    if (shown < 0.995) renderer.render(scene, camera);
+    if (portrait && liquidAmt > 0.01) {
+      pCam.aspect = vw / vh;
+      pCam.position.set(0, 0, d);
+      pCam.updateProjectionMatrix();
+      pCam.lookAt(0, 0, 0);
+      renderer.render(pScene, pCam);
+    }
   };
   const remove = addLayer(layer);
 
@@ -151,6 +202,12 @@ export function startHero(addLayer: (l: Layer) => () => void, dprCap: number) {
     st.kill();
     ghost.forEach((g) => (g.style.opacity = ""));
     document.documentElement.classList.remove("webgl-hero");
+    if (portraitImg) portraitImg.style.opacity = "";
+    if (portrait) {
+      portrait.mesh.geometry.dispose();
+      portrait.mat.dispose();
+      portrait.u.map.value.dispose();
+    }
     Object.values(geoms).forEach((g) => g.dispose());
     front.dispose();
     side.dispose();

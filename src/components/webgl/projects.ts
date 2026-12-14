@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Layer } from "./particles";
+import { liquidMaterial, motion } from "./motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -121,6 +122,14 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
   const edge = new THREE.MeshStandardMaterial({ color: 0x2a211b, roughness: 0.5, metalness: 0.5 });
   const disposables: { dispose: () => void }[] = [body, edge];
 
+  const liquids: ReturnType<typeof liquidMaterial>["uniforms"][] = [];
+  const liquid = (t: THREE.Texture) => {
+    const { mat, uniforms } = liquidMaterial(t);
+    mat.transparent = false;
+    liquids.push(uniforms);
+    disposables.push(mat);
+    return mat;
+  };
   const items: Item[] = [];
   for (const el of visuals) {
     const stage = el.querySelector<HTMLElement>(".ps-stage");
@@ -140,7 +149,7 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
       const lidBox = new RoundedBoxGeometry(sw + 0.03, sh + 0.04, 0.012, 2, 0.008);
       lidBox.translate(0, (sh + 0.04) / 2, -0.006);
       lid.add(new THREE.Mesh(lidBox, body));
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), liquid(screenTex));
       scr.position.set(0, (sh + 0.04) / 2, 0.0015);
       lid.add(scr);
       const baseGeo = new RoundedBoxGeometry(sw + 0.06, 0.014, sh * 0.8, 2, 0.006);
@@ -159,7 +168,7 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
         const ph = pw * (1688 / 780);
         const pb = new RoundedBoxGeometry(pw + 0.012, ph + 0.012, 0.014, 3, 0.02);
         phone.add(new THREE.Mesh(pb, body));
-        const ps = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false }));
+        const ps = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), liquid(phoneTex));
         ps.position.z = 0.0075;
         phone.add(ps);
         phone.position.set(0.38, -0.08, 0.16);
@@ -175,7 +184,7 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
       const slabGeo = new RoundedBoxGeometry(1, ar, 0.05, 3, 0.025);
       const sideMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.55), roughness: 0.6 });
       const slab = new THREE.Mesh(slabGeo, sideMat);
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.985, ar * 0.98), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.985, ar * 0.98), liquid(t));
       face.position.z = 0.0255;
       group.add(slab, face);
       disposables.push(slabGeo, sideMat, face.geometry, face.material as THREE.Material);
@@ -241,6 +250,11 @@ export async function startProjects(addLayer: (l: Layer) => () => void) {
       }
     }
     if (!any) return;
+    const wave = Math.min(1, motion.speed * 2.2);
+    for (const u of liquids) {
+      u.uWave.value = wave;
+      u.uTime.value = motion.time;
+    }
     camera.position.set(0, 0, vh / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     camera.lookAt(0, 0, 0);
     renderer.clearDepth();

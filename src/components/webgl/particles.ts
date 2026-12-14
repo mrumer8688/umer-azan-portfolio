@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+import { motion } from "./motion";
 
 /**
  * Site-wide WebGL layer (Phase A): a field of warm light particles behind the page.
@@ -234,6 +235,8 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     smoothSpeed += (speed - smoothSpeed) * 0.08;
     speed *= 0.92;
     uniforms.uSpeed.value = smoothSpeed;
+    motion.speed = smoothSpeed;
+    motion.time = time;
     seamUniforms.uAmt.value += (seamTarget - seamUniforms.uAmt.value) * 0.15;
     seamUniforms.uTime.value = time;
     seamUniforms.uAspect.value = window.innerWidth / window.innerHeight;
