@@ -1,12 +1,21 @@
 import Link from "next/link";
 
+/**
+ * "UA | UMER AZAN" logo (stacked lockup): cream U, orange A, an orange divider, then the full name
+ * stacked in Anton. Built from live text so it stays crisp at any size and uses the site's fonts.
+ */
 export default function Logo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/#home" aria-label="Umer.dev home" className={`group inline-flex min-h-11 items-center gap-1.5 ${className}`}>
-      <span aria-hidden className="text-[1.35rem] font-extrabold italic tracking-[-0.18em] text-brand transition-transform group-hover:-skew-x-6">
-        //
+    <Link href="/#home" aria-label="Umer Azan, home" className={`ua-logo group ${className}`}>
+      <span aria-hidden className="ua-logo-mark">
+        <span className="text-cream">U</span>
+        <span className="text-orange">A</span>
       </span>
-      <span className="font-display text-[1.5rem] leading-none tracking-[0.02em] text-white">Umer.dev</span>
+      <span aria-hidden className="ua-logo-rule" />
+      <span aria-hidden className="ua-logo-name">
+        <span>Umer</span>
+        <span>Azan</span>
+      </span>
     </Link>
   );
 }

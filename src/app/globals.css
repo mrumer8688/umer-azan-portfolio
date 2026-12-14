@@ -1221,3 +1221,13 @@ html.js-motion .fold-text-piece {
   .fo-col { padding-left: clamp(2.5rem, 6vw, 6.5rem); padding-top: 1.5rem; }
   .fo-head { font-size: min(5rem, 100cqi / 5.4); }
 }
+
+/* ---------- Logo: UA | UMER AZAN (stacked lockup) ---------- */
+.ua-logo { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-family: var(--font-display); text-transform: uppercase; color: var(--color-cream); }
+.ua-logo-mark { display: inline-flex; font-size: 2.35rem; line-height: 0.86; letter-spacing: 0.005em; padding-top: 0.04em; transition: transform 0.3s var(--ease-out); }
+.ua-logo-rule { align-self: stretch; width: 2px; margin-block: 0.45rem; background: var(--color-orange); transition: transform 0.3s var(--ease-out); }
+.ua-logo-name { display: grid; font-size: 1.07rem; line-height: 0.98; letter-spacing: 0.04em; }
+.ua-logo:hover .ua-logo-mark { transform: translateX(-2px); }
+.ua-logo:hover .ua-logo-rule { transform: scaleY(1.12); }
+.ua-logo:hover .ua-logo-name > span:last-child { color: var(--color-orange); }
+.ua-logo-name > span { transition: color 0.25s; }
