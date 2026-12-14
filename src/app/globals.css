@@ -714,3 +714,107 @@ html.js-motion .fold-text-piece {
   .hero-cta { max-width: 100%; }
 }
 
+
+/* ---------- Editorial About ---------- */
+.about-top {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.about-head-wrap { container-type: inline-size; }
+/* Oversized three-line heading. Longest line is DEVELOPER (9 letters, about 3.9em in Anton),
+   so the size is capped by the column width and never clips. */
+.about-head {
+  font-size: min(11.5rem, 100cqi / 4.15);
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+  color: var(--color-cream);
+}
+.about-head span { display: block; }
+.about-lead {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--color-cream);
+  text-wrap: balance;
+}
+.about-intro { max-width: 34rem; }
+.about-bottom {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(3.5rem, 7vw, 6.5rem);
+}
+.about-facts { border-top: 1px solid var(--color-line-warm); }
+.about-fact {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-line-warm);
+}
+.about-fact dt {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  padding-top: 0.2rem;
+}
+.about-fact dd { font-size: 0.975rem; color: var(--color-cream); }
+.about-cards { display: grid; gap: 1.25rem; }
+.about-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 17rem;
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+  border: 1px solid var(--color-line-warm);
+  border-radius: 1rem;
+  background: rgba(20, 16, 13, 0.7);
+  container-type: inline-size;
+  transition: transform 0.35s var(--ease-out), border-color 0.35s;
+}
+.about-card:hover { transform: translateY(-4px); border-color: rgba(243, 107, 24, 0.7); }
+.about-card-icon { color: var(--color-orange); }
+.about-card-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 0.8;
+  color: rgba(232, 215, 195, 0.14);
+}
+.about-card-title {
+  margin-top: auto;
+  padding-top: 2.5rem;
+  font-size: min(var(--fs-h3), 100cqi / 6);
+  line-height: 1.02;
+  color: var(--color-cream);
+}
+.about-card-text { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.6; color: var(--color-muted); }
+/* Middle card in solid orange, with dark text for contrast */
+.about-card.is-hot { background: var(--color-orange); border-color: var(--color-orange); }
+.about-card.is-hot .about-card-icon,
+.about-card.is-hot .about-card-title,
+.about-card.is-hot .about-card-text { color: var(--color-bg); }
+.about-card.is-hot .about-card-num { color: rgba(11, 8, 7, 0.22); }
+
+@media (min-width: 640px) {
+  .about-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-card-slot.slot-2 { margin-top: 3rem; }
+  .about-card-slot.slot-3 { grid-column: 1 / -1; width: calc(50% - 0.625rem); margin-top: 0; }
+  .about-card-slot.slot-3 .about-card { min-height: 15rem; }
+}
+@media (min-width: 1024px) {
+  /* Asymmetric: heading takes the wide left side, intro sits low on the right */
+  .about-top { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; gap: 4rem; }
+  .about-intro { padding-bottom: 0.75rem; }
+  .about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .about-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-card-slot.slot-2 { margin-top: 4rem; }
+  .about-card-slot.slot-3 { grid-column: auto; width: auto; margin-top: 2rem; }
+  .about-card-slot.slot-3 .about-card { min-height: 17rem; }
+}
+@media (min-width: 1280px) {
+  .about-bottom { grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr); gap: 4.5rem; align-items: start; }
+  .about-facts { display: block; }
+}
