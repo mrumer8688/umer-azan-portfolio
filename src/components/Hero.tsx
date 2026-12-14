@@ -81,7 +81,7 @@ export default function Hero() {
       aria-labelledby="hero-title"
       // Entrances start partly visible, so the main content paints (and counts for LCP) immediately.
       style={{ "--enter-o": "0.35" } as React.CSSProperties}
-      className="hero-ed relative isolate overflow-hidden pt-[72px]"
+      className="hero-ed relative isolate overflow-hidden pt-[80px]"
     >
       {/* Warm cinematic key light behind the portrait */}
       <div aria-hidden className="absolute inset-0 -z-20">
@@ -135,7 +135,7 @@ export default function Hero() {
             I design and build fast, responsive and user-focused web applications.
           </p>
 
-          <div className="enter-up mt-7" style={d(0.36)}>
+          <div className="enter-up mt-9" style={d(0.36)}>
             <a href="#projects" className="btn btn-primary">
               View Projects <ArrowUpRight className="h-4 w-4" aria-hidden />
             </a>

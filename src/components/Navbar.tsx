@@ -161,9 +161,9 @@ export default function Navbar({ onHome = true }: { onHome?: boolean }) {
         scrolled || open ? "border-b border-white/[0.06] bg-black/75 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <nav aria-label="Main" className="mx-auto flex h-[80px] max-w-7xl items-center justify-between gap-10 px-5 sm:px-8">
         <Logo />
-        <ul ref={listRef} className="relative hidden items-center gap-1 lg:flex">
+        <ul ref={listRef} className="relative ml-auto hidden items-center gap-2 lg:flex">
           {navLinks.map((l) => {
             const isActive = onHome && active === l.id;
             return (

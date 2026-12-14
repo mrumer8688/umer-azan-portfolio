@@ -43,7 +43,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 92px;
   overflow-x: clip; /* no sideways panning from off-screen reveal offsets */
   background: #0b0807; /* near-black brown */
 }
@@ -652,7 +652,7 @@ html.js-motion .fold-text-piece {
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 30rem) minmax(0, 1fr) 2.5rem;
-    min-height: clamp(620px, calc(100svh - 72px - 110px), 900px);
+    min-height: clamp(620px, calc(100svh - 80px - 120px), 900px);
   }
   .hero-visual {
     position: absolute;
@@ -663,7 +663,7 @@ html.js-motion .fold-text-piece {
   }
   /* Sizes come from the visual's own width (cqi), so they are set on its children */
   .hero-visual > * {
-    --pad: 1rem;
+    --pad: 2rem;
     --F: min(100cqi / 3.2, (100svh - 250px) / 2.1, 17rem);
     --k: 2.95;
     --hc: 2.5;
@@ -1222,12 +1222,21 @@ html.js-motion .fold-text-piece {
   .fo-head { font-size: min(5rem, 100cqi / 5.4); }
 }
 
-/* ---------- Logo: UA | UMER AZAN (stacked lockup) ---------- */
-.ua-logo { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-family: var(--font-display); text-transform: uppercase; color: var(--color-cream); }
-.ua-logo-mark { display: inline-flex; font-size: 2.35rem; line-height: 0.86; letter-spacing: 0.005em; padding-top: 0.04em; transition: transform 0.3s var(--ease-out); }
-.ua-logo-rule { align-self: stretch; width: 2px; margin-block: 0.45rem; background: var(--color-orange); transition: transform 0.3s var(--ease-out); }
-.ua-logo-name { display: grid; font-size: 1.07rem; line-height: 0.98; letter-spacing: 0.04em; }
-.ua-logo:hover .ua-logo-mark { transform: translateX(-2px); }
-.ua-logo:hover .ua-logo-rule { transform: scaleY(1.12); }
-.ua-logo:hover .ua-logo-name > span:last-child { color: var(--color-orange); }
-.ua-logo-name > span { transition: color 0.25s; }
+/* ---------- Logo: UA icon + "Umer Azan" on one line ---------- */
+.ua-logo { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; flex-shrink: 0; }
+.ua-icon { width: 2.375rem; height: 2.375rem; flex-shrink: 0; transition: transform 0.35s var(--ease-out); }
+.ua-logo-name { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1; white-space: nowrap; color: var(--color-cream); }
+.ua-logo:hover .ua-icon { transform: rotate(-6deg) scale(1.05); }
+
+/* ---------- Breathing room: more space around and between sections ---------- */
+.band { padding-block: clamp(5.5rem, 10vw, 9rem); }
+/* Hero: a little more air between the role, heading, text, button and stats */
+.hero-title { margin-top: 2.5rem; }
+.hero-desc { margin-top: 1.75rem; }
+.hero-stats { margin-top: 2.75rem; }
+.hero-strip { margin-top: 3.5rem; }
+@media (min-width: 1024px) {
+  .hero-copy { padding-block: 2.5rem; }
+  .hero-stats { margin-top: 3rem; gap: 3rem; }
+  .hero-strip { margin-top: 1.5rem; }
+}
