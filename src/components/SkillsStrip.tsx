@@ -45,7 +45,7 @@ export default function SkillsStrip({ names }: { names: string[] }) {
 
   return (
     <div ref={ref} aria-hidden className="pointer-events-none mt-14 select-none overflow-hidden sm:mt-16">
-      <div className="space-y-1 whitespace-nowrap text-[clamp(1.9rem,4.6vw,4.2rem)] font-extrabold leading-[1.15] tracking-tight">
+      <div className="space-y-1 whitespace-nowrap text-[clamp(1.9rem,4.6vw,4.2rem)] font-display uppercase leading-[1.1] tracking-[0.02em]">
         <div data-row="a" className="flex w-max will-change-transform">
           {row.map((n, i) => (
             <Item key={"a" + i} n={n} i={i} outline={i % 2 === 1} />

@@ -4,6 +4,7 @@ import { ArrowUpRight, AppWindow, CodeXml, ServerCog } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { prefillSubject } from "@/lib/prefill";
+import Words from "./editorial/Words";
 
 const services = [
   {
@@ -54,8 +55,8 @@ export default function Services() {
                     <ArrowUpRight className="h-4.5 w-4.5" />
                   </span>
                 </div>
-                <h3 className="mt-auto pt-10 text-xl font-semibold leading-tight text-white">
-                  {s.title}<span className="sr-only">: start a project enquiry</span>
+                <h3 className="t-h3 mt-auto pt-10 text-white">
+                  <Words text={s.title} /><span className="sr-only">: start a project enquiry</span>
                 </h3>
                 <p className={`mt-3 text-[15px] leading-relaxed ${s.hot ? "text-white" : "text-muted"}`}>{s.text}</p>
               </a>

@@ -11,7 +11,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         <ProjectThumb project={project} />
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-semibold text-white">
+        <h3 className="t-h3 text-white">
           <Link href={`/projects/${project.slug}`} className="inline-flex min-h-11 items-center gap-1.5 hover:text-brand">
             {project.name} <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
           </Link>

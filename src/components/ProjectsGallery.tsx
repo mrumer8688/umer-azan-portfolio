@@ -250,7 +250,7 @@ export default function ProjectsGallery() {
                     <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-brand">
                       Project {pad(i + 1)} / {pad(projects.length)}
                     </p>
-                    <h3 className="mt-2 text-2xl font-bold text-white">
+                    <h3 className="t-h3 mt-2 text-white">
                       <Link href={`/projects/${p.slug}`} className="inline-flex min-h-11 items-center gap-2 hover:text-brand">
                         {p.name} <ArrowUpRight className="h-5 w-5" aria-hidden />
                       </Link>

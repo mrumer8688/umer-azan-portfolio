@@ -17,7 +17,7 @@ export default function FoldHeading({ title, highlight, delayHighlight = true }:
         stagger={0.09}
         fontSize="inherit"
         fontWeight="inherit"
-        color="#ffffff"
+        color="var(--color-cream)"
         style={inherit}
       />
       {/* Deliberate break: the highlighted words always start their own line, so no word is stranded. */}
@@ -32,7 +32,7 @@ export default function FoldHeading({ title, highlight, delayHighlight = true }:
         stagger={0.05}
         fontSize="inherit"
         fontWeight="inherit"
-        color="#ff7a1a"
+        color="var(--color-orange)"
         className="fold-glow"
         style={inherit}
       />

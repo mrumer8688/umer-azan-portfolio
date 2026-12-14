@@ -33,7 +33,7 @@ export default function ProjectThumb({ project, priority = false, large = false,
       <div aria-hidden className="absolute -bottom-10 left-1/2 h-32 w-2/3 -translate-x-1/2 rounded-full bg-brand/30 blur-3xl transition duration-700 group-hover:bg-brand/50" />
       <div className="absolute inset-0 grid place-items-center">
         <span
-          className={`font-extrabold tracking-tight text-white/90 transition duration-700 group-hover:scale-105 ${
+          className={`font-display uppercase tracking-[0.01em] text-white/90 transition duration-700 group-hover:scale-105 ${
             titleClass ?? (large ? "text-[clamp(2.5rem,7vw,5rem)]" : "text-[clamp(1.6rem,3vw,2.1rem)]")
           }`}
         >

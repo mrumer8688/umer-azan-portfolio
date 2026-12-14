@@ -3,7 +3,7 @@
 @theme static {
   /* Type families */
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-baskerville), Baskerville, Georgia, serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
 
   /* Editorial palette */
   --color-bg: #0b0807;
@@ -30,9 +30,10 @@
   --section-y: clamp(5rem, 10vw, 10rem);
   --fs-label: 0.75rem;
   --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-  --fs-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  --fs-h2: clamp(2.25rem, 1rem + 6vw, 7.5rem);
-  --fs-h1: clamp(2.5rem, 1rem + 6.6vw, 8rem);
+  --fs-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --fs-h2: clamp(2.75rem, 1.4rem + 4.4vw, 5.5rem);
+  --fs-h1: clamp(3.25rem, 1.5rem + 7vw, 9rem);
   --fs-giant: clamp(10rem, 4rem + 26vw, 32.5rem);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -52,6 +53,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.6;
+  font-synthesis-weight: none; /* Anton has one weight: never fake a bold */
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -59,12 +61,22 @@ body {
   background: var(--color-orange);
   color: #0b0807;
 }
-/* Display headings: Libre Baskerville. */
-h1, h2, .font-display {
+/* Display type: Anton (one weight; no synthetic bold or italic, so it never smears).
+   Headings are uppercase; body copy stays in Manrope. */
+h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
 }
+h1, h2, h3, h4 { text-transform: uppercase; }
+/* Responsive type scale (reusable tokens) */
+.t-h1 { font-size: var(--fs-h1); line-height: 0.92; }
+.t-h2 { font-size: var(--fs-h2); line-height: 0.95; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.02; }
+.fit-wrap { container-type: inline-size; }
+.t-h2-fit { font-size: min(var(--fs-h2), 100cqi / (var(--len, 8) * 0.5)); }
+.t-h4 { font-size: var(--fs-h4); line-height: 1.08; letter-spacing: 0.02em; }
 :focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 3px;
@@ -80,8 +92,10 @@ h1, h2, .font-display {
 .big-type {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 0.82;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.9;
   color: var(--color-cream);
   user-select: none;
 }
@@ -183,7 +197,7 @@ h1, h2, .font-display {
   padding: 0 1.6rem;
   border-radius: 4px;
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8125rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -408,16 +422,16 @@ html.js-motion .fold-text-piece {
 .ed-heading {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: min(var(--fs-h2), calc(100cqi / (var(--len, 8) * 0.82)));
-  line-height: 0.92;
-  letter-spacing: 0;
+  font-size: min(var(--fs-h2), calc(100cqi / (var(--len, 8) * 0.48)));
+  line-height: 0.95;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
   color: var(--color-cream);
   overflow-wrap: anywhere;
 }
 .ed-heading .ed-accent { color: var(--color-orange); display: block; }
 .ed-heading .ed-line { display: block; }
-.ed-heading.is-h1 { font-size: min(var(--fs-h1), calc(100cqi / (var(--len, 8) * 0.82))); }
+.ed-heading.is-h1 { font-size: min(var(--fs-h1), calc(100cqi / (var(--len, 8) * 0.48))); }
 /* Huge decorative letters behind a section */
 .ed-giant {
   position: absolute;
@@ -468,7 +482,7 @@ html.js-motion .fold-text-piece {
   font-family: var(--font-display);
   font-weight: 400;
   /* Shrinks so long words such as DEVELOPMENT stay on one line in narrow cards */
-  font-size: min(var(--fs-h3), 100cqi / 9.6);
+  font-size: min(var(--fs-h3), 100cqi / 5.8);
   line-height: 1.1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -504,10 +518,10 @@ html.js-motion .fold-text-piece {
   display: block;
   font-family: var(--font-display);
   font-weight: 400;
-  /* Sized from the measured width of the words (UMER is about 3.4em wide) so they always fit */
-  font-size: calc(100cqi / 3.75);
-  line-height: 0.88;
-  letter-spacing: -0.02em;
+  /* Sized from the measured width of the words (Anton: UMER is about 2.1em wide) so they always fit */
+  font-size: min(100cqi / 2.3, 42vw, 13rem);
+  line-height: 0.93;
+  letter-spacing: 0.005em;
   color: var(--color-cream);
   white-space: nowrap;
   will-change: transform;
@@ -525,7 +539,7 @@ html.js-motion .fold-text-piece {
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
-.hero-portrait img { filter: contrast(1.05) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55)); }
+
 .hero-copy { margin-top: -1.5rem; container-type: inline-size; }
 .hero-role {
   border-left: 2px solid var(--color-orange);
@@ -551,8 +565,8 @@ html.js-motion .fold-text-piece {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: min(3.4rem, 100cqi / 8.4);
-  line-height: 0.96;
+  font-size: min(4rem, 100cqi / 5);
+  line-height: 0.95;
   letter-spacing: 0;
   text-transform: uppercase;
   color: var(--color-cream);
@@ -623,6 +637,13 @@ html.js-motion .fold-text-piece {
 .hero-cta svg { transition: transform 0.3s var(--ease-out); }
 .hero-cta:hover svg { transform: translate(3px, -3px); color: var(--color-orange); }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Tablet: name on the left, portrait to the right, so the letters stay readable */
+  .hero-letters { align-items: flex-start; }
+  .hero-word-a, .hero-word-b { align-self: flex-start; }
+  .hero-word { font-size: min(100cqi / 2.3, 34vw, 15rem); }
+  .hero-portrait { left: 68%; height: 80%; }
+}
 @media (min-width: 640px) {
   .hero-strip { grid-template-columns: repeat(4, 1fr); }
   .hero-strip a { border: 0 !important; }
@@ -652,10 +673,10 @@ html.js-motion .fold-text-piece {
     margin: 0;
   }
   .hero-letters { align-items: flex-end; justify-content: flex-start; padding-top: 1.5rem; }
-  .hero-word { font-size: min(100cqi / 3.6, 37svh, 22rem); }
+  .hero-word { font-size: min(100cqi / 2.3, 27svh, 17rem); }
   .hero-portrait { left: 54%; height: 78%; }
   .hero-copy { grid-column: 1; align-self: center; margin: 0; padding-block: 1.5rem; container-type: inline-size; }
-  .hero-title { font-size: min(clamp(2.75rem, 4.1vw, 4.4rem), 100cqi / 8.4); }
+  .hero-title { font-size: min(clamp(2.75rem, 5vw, 5.5rem), 100cqi / 5); }
   .hero-divider { margin: 1.4rem 0; }
   .hero-stats {
     position: absolute;

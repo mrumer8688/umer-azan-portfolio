@@ -45,7 +45,7 @@ export default function ScrollTimeline({ children, className }: { children: Reac
           tl.fromTo(
             li.querySelector("[data-tl-dot]"),
             { scale: 0.5, backgroundColor: "rgba(255,255,255,0.18)", boxShadow: "0 0 0 0px rgba(255,106,0,0)" },
-            { scale: 1, backgroundColor: "#ff6a00", boxShadow: "0 0 0 5px rgba(255,106,0,0.18)", duration: 40 },
+            { scale: 1, backgroundColor: "#f36b18", boxShadow: "0 0 0 5px rgba(243,107,24,0.18)", duration: 40 },
             at(),
           ).fromTo(
             li.querySelector("[data-tl-body]"),

@@ -2,6 +2,7 @@ import { ArrowUpRight, Bot, CodeXml, Layers } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { focusAreas } from "@/data/site";
+import Words from "./editorial/Words";
 
 const cards = [
   { n: "01", icon: CodeXml, title: "Front-End Focus", text: "Interfaces built with HTML5, CSS3, JavaScript, React.js, Next.js and Tailwind CSS." },
@@ -42,12 +43,12 @@ export default function About() {
                 <span
                   aria-hidden
                   data-n={c.n}
-                  className={`deco-num absolute right-4 top-2 text-[3.6rem] font-extrabold leading-none tracking-tight ${
+                  className={`deco-num font-display absolute right-4 top-2 text-[4rem] leading-none ${
                     c.hot ? "text-black/20" : "text-white/[0.07]"
                   }`}
                 />
                 <c.icon className={`h-9 w-9 ${c.hot ? "text-black/80" : "text-brand"}`} strokeWidth={1.8} aria-hidden />
-                <h3 className="mt-auto pt-10 text-xl font-semibold leading-tight text-white">{c.title}</h3>
+                <h3 className="t-h3 mt-auto pt-10 text-white"><Words text={c.title} /></h3>
                 <p className={`mt-3 text-[15px] leading-relaxed ${c.hot ? "text-white" : "text-muted"}`}>{c.text}</p>
               </article>
             </Reveal>

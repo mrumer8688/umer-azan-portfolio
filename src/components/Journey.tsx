@@ -22,7 +22,7 @@ function Head({
         <p className="eyebrow">{label}</p>
         <h2
           id={id}
-          className="mt-1 text-[1.75rem] font-medium text-white sm:text-[1.7rem]"
+          className="t-h3 mt-1 text-white"
         >
           {title}
         </h2>
@@ -68,7 +68,7 @@ export default function Journey() {
                     />
                     <div data-tl-body>
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h3 className="text-lg font-semibold text-white">
+                        <h3 className="t-h4 text-white">
                           {e.role}
                         </h3>
                         {e.current && (
@@ -152,7 +152,7 @@ export default function Journey() {
                       className="absolute -left-[35px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand shadow-[0_0_0_5px_rgba(255,106,0,0.18)]"
                     />
                     <div data-tl-body>
-                      <h3 className="text-lg font-semibold text-white">
+                      <h3 className="t-h4 text-white">
                         {ed.degree}
                       </h3>
                       <p className="mt-0.5 font-medium text-brand-2">

@@ -6,7 +6,7 @@ export default function Logo({ className = "" }: { className?: string }) {
       <span aria-hidden className="text-[1.35rem] font-extrabold italic tracking-[-0.18em] text-brand transition-transform group-hover:-skew-x-6">
         //
       </span>
-      <span className="text-[1.3rem] font-semibold tracking-tight text-white">Umer.dev</span>
+      <span className="font-display text-[1.5rem] leading-none tracking-[0.02em] text-white">Umer.dev</span>
     </Link>
   );
 }
