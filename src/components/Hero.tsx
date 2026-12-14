@@ -11,7 +11,6 @@ import { experienceStat } from "@/lib/experience";
 gsap.registerPlugin(ScrollTrigger);
 
 // Editorial hero (reference: "Umer.dev Portfolio: Modern Web Experiences").
-const focus = ["Web Development", "UI Implementation", "Performance Optimization", "Real-World Projects"];
 const strip = [
   { href: "#projects", label: "Featured Projects" },
   { href: "#services", label: "Services" },
@@ -102,7 +101,7 @@ export default function Hero() {
                 alt="Portrait of Umer Azan, Front-End Developer"
                 fill
                 priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
+                sizes="(min-width: 1024px) 60vw, 120vw"
                 className="object-contain object-bottom"
               />
             </div>
@@ -118,14 +117,7 @@ export default function Hero() {
               <br />
               &amp; UI Implementer
             </p>
-            <ul className="hero-focus" aria-label="Focus areas">
-              {focus.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
           </div>
-
-          <span aria-hidden className="hero-divider enter-fade" style={d(0.1)} />
 
           <h1 id="hero-title" className="hero-title">
             <span className="hero-line"><span className="enter-up block" style={d(0.05)}>Building</span></span>
@@ -143,36 +135,37 @@ export default function Hero() {
               View Projects <ArrowUpRight className="h-4 w-4" aria-hidden />
             </a>
           </div>
+
+          {/* Real stats only: project count from the data, experience from the start date */}
+          <dl className="hero-stats enter-fade" style={d(0.5)}>
+            <div>
+              <dt className="sr-only">Featured projects</dt>
+              <dd data-count={projects.length} data-pad={2}>{String(projects.length).padStart(2, "0")}</dd>
+              <dd aria-hidden>Featured Projects</dd>
+            </div>
+            <div>
+              <dt className="sr-only" suppressHydrationWarning>{exp.label}</dt>
+              <dd
+                suppressHydrationWarning
+                data-count={parseInt(exp.value, 10)}
+                data-suffix={exp.value.replace(/^\d+/, "")}
+              >
+                {exp.value}
+              </dd>
+              <dd aria-hidden suppressHydrationWarning>{exp.label}</dd>
+            </div>
+          </dl>
         </div>
 
-        {/* Real stats only: project count from the data, experience from the start date */}
-        <dl className="hero-stats enter-fade" style={d(0.5)}>
-          <div>
-            <dt className="sr-only">Featured projects</dt>
-            <dd data-count={projects.length} data-pad={2}>{String(projects.length).padStart(2, "0")}</dd>
-            <dd aria-hidden>Featured Projects</dd>
-          </div>
-          <div>
-            <dt className="sr-only" suppressHydrationWarning>{exp.label}</dt>
-            <dd
-              suppressHydrationWarning
-              data-count={parseInt(exp.value, 10)}
-              data-suffix={exp.value.replace(/^\d+/, "")}
-            >
-              {exp.value}
-            </dd>
-            <dd aria-hidden suppressHydrationWarning>{exp.label}</dd>
-          </div>
-        </dl>
 
         {/* Vertical label on the right edge */}
         <div data-s="side" aria-hidden className="hero-side enter-fade" style={d(0.4)}>
           <span className="hero-side-rule" />
-          <span className="hero-side-text">Portfolio / {new Date().getFullYear()}</span>
+          <span className="hero-side-text">Portfolio</span>
         </div>
       </div>
 
-      {/* Bottom: bordered section strip and closing line */}
+      {/* Bottom: bordered section strip */}
       <div className="relative z-20 mx-auto max-w-7xl px-5 pb-10 sm:px-8">
         <nav aria-label="Highlights" className="hero-strip enter-up" style={d(0.45)}>
           {strip.map((s) => (
@@ -181,15 +174,6 @@ export default function Hero() {
             </a>
           ))}
         </nav>
-        <a href="#contact" className="hero-cta enter-fade" style={d(0.55)}>
-          <span>
-            Let&apos;s work
-            <br />
-            together
-          </span>
-          <span aria-hidden className="hero-cta-rule" />
-          <ArrowUpRight aria-hidden className="h-5 w-5 shrink-0" />
-        </a>
       </div>
     </section>
   );
