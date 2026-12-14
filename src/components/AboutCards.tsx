@@ -54,7 +54,15 @@ export default function AboutCards() {
             scrub: 0.7,
           },
         });
-        tl.fromTo(card, { y: 110, rotate: (i - 1) * 4 || -2, scale: 0.9, opacity: 0.15 }, { y: 0, rotate: 0, scale: 1, opacity: 1 }, 0)
+        // 3D fan: cards come out of depth turned toward the middle and close into a row.
+        const side = wide ? i - 1 : i % 2 ? 1 : -1;
+        const m = wide ? 1 : 0.6;
+        tl.fromTo(
+          card,
+          { y: 120 * m, z: -320 * m, rotateY: side * 32 * m || -10 * m, rotateX: 18 * m, opacity: 0.1, transformPerspective: wide ? 1200 : 800, transformOrigin: "50% 100%" },
+          { y: 0, z: 0, rotateY: 0, rotateX: 0, opacity: 1 },
+          0,
+        )
           .fromTo(slot.querySelector(".about-card-bar"), { scaleX: 0 }, { scaleX: 1 }, 0.35)
           .fromTo(slot.querySelector(".about-card-icon"), { scale: 0.4, rotate: -25, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1 }, 0.3)
           .fromTo(slot.querySelector(".about-card-num"), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.4);

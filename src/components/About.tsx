@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { ArrowUpRight } from "lucide-react";
 import AboutCards from "./AboutCards";
+import Depth from "./Depth";
 import Reveal from "./Reveal";
 import SectionLabel from "./editorial/SectionLabel";
 import { education, experience, focusAreas, site } from "@/data/site";
@@ -37,13 +38,13 @@ export default function About() {
         <SectionLabel label="About me" tag="Who I am" />
 
         <div className="about-top">
-          <Reveal className="about-head-wrap">
+          <Depth preset="flip" items=".about-head > span" className="about-head-wrap" step={90}>
             <h2 id="about-title" className="about-head">
               <span>Developer</span>
               <span>With</span>
               <span className="text-orange">Purpose.</span>
             </h2>
-          </Reveal>
+          </Depth>
 
           <Reveal delay={0.1} className="about-intro">
             <p className="about-lead">
@@ -65,6 +66,7 @@ export default function About() {
 
         <div className="about-bottom">
           <Reveal className="about-side">
+            <Depth preset="swing" items=".about-fact" step={45}>
             <dl className="about-facts">
               {facts.map((f) => (
                 <div key={f.k} className="about-fact">
@@ -73,6 +75,7 @@ export default function About() {
                 </div>
               ))}
             </dl>
+            </Depth>
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Focus areas">
               {focusAreas.map((f) => (
                 <li key={f} className="chip">

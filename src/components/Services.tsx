@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import { ArrowUpRight, AppWindow, CodeXml, ServerCog } from "lucide-react";
+import Depth from "./Depth";
 import Reveal from "./Reveal";
 import SectionLabel from "./editorial/SectionLabel";
 import { prefillSubject } from "@/lib/prefill";
@@ -47,21 +48,21 @@ export default function Services() {
         <SectionLabel label="Services" tag="What I do" />
 
         <div className="svc-top">
-          <Reveal className="svc-head-wrap">
+          <Depth preset="flip" items=".svc-head > span" className="svc-head-wrap" step={90}>
             <h2 id="services-title" className="svc-head">
               <span>What I Can Do</span>
               <span className="text-orange">For You.</span>
             </h2>
-          </Reveal>
+          </Depth>
           <Reveal delay={0.1} className="svc-intro">
             <p>Front-End and full-stack web development with React.js, Next.js and the MERN stack.</p>
           </Reveal>
         </div>
 
+        <Depth preset="hinge" items=".svc-card" step={110}>
         <ol className="svc-grid" aria-label="Services">
           {services.map((s, i) => (
             <li key={s.title} className={`svc-slot svc-slot-${i + 1}`}>
-              <Reveal delay={0.1 * i} y={60} className="h-full">
                 <a
                   href="#contact"
                   onClick={() => prefillSubject(`${s.title} enquiry`)}
@@ -87,10 +88,10 @@ export default function Services() {
                     </ul>
                   </div>
                 </a>
-              </Reveal>
             </li>
           ))}
         </ol>
+        </Depth>
       </div>
     </section>
   );
