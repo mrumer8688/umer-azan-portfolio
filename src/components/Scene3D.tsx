@@ -121,6 +121,9 @@ export default function Scene3D() {
           onUpdate: (self) => apply(self.scroll()),
         });
 
+        // Every section has made its triggers by now: put them in page order and measure once.
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
         measure();
         apply(window.scrollY);
 

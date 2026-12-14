@@ -54,7 +54,7 @@ export default function Hero() {
           defaults: { ease: "none" },
           // Desktop: the hero holds still for a short while (pinned) so the camera push plays in view.
           scrollTrigger: pin
-            ? { trigger: root, start: "top top", end: "+=85%", pin: true, anticipatePin: 1, scrub: 0.6 }
+            ? { trigger: root, start: "top top", end: "+=85%", pin: true, anticipatePin: 1, scrub: 0.6, refreshPriority: 100 }
             : { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
         });
         const m = desktop ? 1.35 : 0.6;

@@ -43,13 +43,13 @@ function Whole({ text }: { text: string }) {
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="band svc-ed">
+    <section id="services" aria-labelledby="services-title" className="band svc-ed" data-scene>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionLabel label="Services" tag="What I do" />
 
         <div className="svc-top">
-          <Depth preset="flip" items=".svc-head > span" className="svc-head-wrap" step={90}>
-            <h2 id="services-title" className="svc-head">
+          <Depth sceneHead preset="flip" items=".svc-head > span" className="svc-head-wrap" step={90}>
+            <h2 id="services-title" data-scene-head className="svc-head">
               <span>What I Can Do</span>
               <span className="text-orange">For You.</span>
             </h2>

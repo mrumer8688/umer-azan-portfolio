@@ -33,13 +33,13 @@ export default function About() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="band alt about-ed">
+    <section id="about" aria-labelledby="about-title" className="band alt about-ed" data-scene>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionLabel label="About me" tag="Who I am" />
 
         <div className="about-top">
-          <Depth preset="flip" items=".about-head > span" className="about-head-wrap" step={90}>
-            <h2 id="about-title" className="about-head">
+          <Depth sceneHead preset="flip" items=".about-head > span" className="about-head-wrap" step={90}>
+            <h2 id="about-title" data-scene-head className="about-head">
               <span>Developer</span>
               <span>With</span>
               <span className="text-orange">Purpose.</span>

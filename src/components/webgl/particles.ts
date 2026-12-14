@@ -26,6 +26,7 @@ const vert = /* glsl */ `
   uniform float uMorph;     // 0..3, cycles cloud -> ring -> wave -> cloud
   uniform float uSpeed;     // smoothed scroll speed, 0..1
   uniform float uPx;        // device pixel ratio
+  uniform float uBurst;     // 0..1 near a section boundary: the field opens outward
   attribute vec3 aRing;
   attribute vec3 aWave;
   attribute float aSeed;
@@ -41,6 +42,8 @@ const vert = /* glsl */ `
     // slow drift so the field is never frozen
     p.x += sin(uTime * 0.25 + aSeed * 6.2831) * 0.35;
     p.y += cos(uTime * 0.2 + aSeed * 12.566) * 0.35;
+    // crossing into a new section: the field bursts outward from the centre, then regathers
+    p.xy *= 1.0 + uBurst * (0.35 + aSeed * 0.5);
     // scroll speed stretches depth
     p.z *= 1.0 + uSpeed * 0.6;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
@@ -48,7 +51,7 @@ const vert = /* glsl */ `
     float size = mix(1.2, 4.2, pow(fract(aSeed * 13.7), 2.0)) * (1.0 + uSpeed * 0.8);
     gl_PointSize = size * uPx * (85.0 / -mv.z);
     float fade = smoothstep(-70.0, -25.0, mv.z) * (1.0 - smoothstep(-6.0, -1.5, mv.z));
-    vAlpha = fade * (0.6 + uSpeed * 0.4);
+    vAlpha = fade * (0.6 + uSpeed * 0.4 + uBurst * 0.5);
     vSeed = aSeed;
   }
 `;
@@ -117,6 +120,7 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     uTime: { value: 0 },
     uMorph: { value: 0 },
     uSpeed: { value: 0 },
+    uBurst: { value: 0 },
     uPx: { value: opts.dpr },
     uColA: { value: ORANGE.clone() },
     uColB: { value: CREAM.clone() },
@@ -132,6 +136,37 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
   const points = new THREE.Points(geo, mat);
   points.frustumCulled = false;
   scene.add(points);
+
+  // Section seam: a band of warm light that rides the boundary between two sections as it
+  // crosses the screen (with a slow ripple), so each section hands over with a wave of light.
+  const seamUniforms = { uY: { value: -1 }, uAmt: { value: 0 }, uTime: { value: 0 }, uAspect: { value: 1 } };
+  const seamMat = new THREE.ShaderMaterial({
+    uniforms: seamUniforms,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: `
+      uniform float uY; uniform float uAmt; uniform float uTime; uniform float uAspect;
+      varying vec2 vUv;
+      void main(){
+        float x = vUv.x * uAspect;
+        float y = uY + sin(x * 5.0 + uTime * 1.3) * 0.012 + sin(x * 13.0 - uTime * 2.1) * 0.006;
+        float d = abs(vUv.y - y);
+        float core = exp(-pow(d * 90.0, 2.0));
+        float halo = exp(-pow(d * 9.0, 2.0)) * 0.35;
+        float edge = smoothstep(0.0, 0.25, vUv.x) * smoothstep(1.0, 0.75, vUv.x) * 0.6 + 0.4;
+        vec3 col = mix(vec3(0.953, 0.42, 0.094), vec3(1.0, 0.8, 0.6), core * 0.6);
+        gl_FragColor = vec4(col, (core * 0.55 + halo) * uAmt * edge);
+      }`,
+  });
+  const seam = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), seamMat);
+  seam.frustumCulled = false;
+  const seamScene = new THREE.Scene();
+  seamScene.add(seam);
+  const seamCam = new THREE.Camera();
+  let seamTarget = 0;
 
   // Section map: each top-level block of the page gets a formation and a colour mood.
   const moods = [ORANGE, CREAM, ORANGE, STONE, ORANGE, CREAM, ORANGE, ORANGE];
@@ -163,6 +198,20 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
       // hold each formation, then blend to the next over the last 40% of the section
       targetMorph = k + Math.max(0, (f - 0.6) / 0.4);
       colTarget.copy(moods[k % moods.length]);
+      // nearest section boundary to the middle of the screen
+      const vh = window.innerHeight;
+      let best = Infinity;
+      let bestY = 0;
+      for (let i = 1; i < marks.length; i++) {
+        const sy = marks[i].start - self.scroll();
+        const dd = Math.abs(sy - vh / 2);
+        if (dd < best) {
+          best = dd;
+          bestY = sy;
+        }
+      }
+      seamTarget = Math.max(0, 1 - best / (vh * 0.55));
+      seamUniforms.uY.value = 1 - bestY / vh;
     },
   });
 
@@ -185,12 +234,18 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     smoothSpeed += (speed - smoothSpeed) * 0.08;
     speed *= 0.92;
     uniforms.uSpeed.value = smoothSpeed;
+    seamUniforms.uAmt.value += (seamTarget - seamUniforms.uAmt.value) * 0.15;
+    seamUniforms.uTime.value = time;
+    seamUniforms.uAspect.value = window.innerWidth / window.innerHeight;
+    const burst = Math.pow(seamUniforms.uAmt.value, 2.0);
+    uniforms.uBurst.value = burst;
     (uniforms.uColA.value as THREE.Color).lerp(colTarget, 0.04);
     camera.position.z = -progress * DEPTH + 6;
     camera.rotation.z = progress * Math.PI * 0.35;
     camera.position.x = Math.sin(progress * Math.PI * 2) * 2;
     renderer.clear();
     renderer.render(scene, camera);
+    if (seamUniforms.uAmt.value > 0.01) renderer.render(seamScene, seamCam);
     layers.forEach((l) => l(renderer, time));
   };
   gsap.ticker.add(tick);
@@ -204,6 +259,8 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     window.removeEventListener("resize", onResize);
     geo.dispose();
     mat.dispose();
+    seam.geometry.dispose();
+    seamMat.dispose();
     renderer.dispose();
     renderer.domElement.remove();
   };

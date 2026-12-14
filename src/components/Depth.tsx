@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sceneOf } from "@/lib/scene";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,6 +19,8 @@ type Props = {
   step?: number;
   /** Each piece starts when it reaches the screen itself (instead of all following this wrapper). */
   own?: boolean;
+  /** A film-scene heading: on large screens the scene plays it instead (see SceneDirector). */
+  sceneHead?: boolean;
 };
 
 /**
@@ -33,7 +36,7 @@ type Props = {
  * Each piece's start pose is set only when JS runs and motion is allowed, so the server
  * render and reduced motion show everything flat and still. Transform and opacity only.
  */
-export default function Depth({ children, items, preset, className, step = 70, own: ownAll = false }: Props) {
+export default function Depth({ children, items, preset, className, step = 70, own: ownAll = false, sceneHead = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -43,6 +46,8 @@ export default function Depth({ children, items, preset, className, step = 70, o
     mm.add({ motion: "(prefers-reduced-motion: no-preference)", small: "(max-width: 767px)" }, (ctx) => {
       const { motion, small } = ctx.conditions as { motion: boolean; small: boolean };
       if (!motion) return;
+      const pinned = sceneOf(root);
+      if (sceneHead && pinned) return;
       const els = gsap.utils.toArray<HTMLElement>(items, root);
       const m = small ? 0.6 : 1;
       const mid = (els.length - 1) / 2;
@@ -51,7 +56,7 @@ export default function Depth({ children, items, preset, className, step = 70, o
           const base = { transformPerspective: small ? 800 : 1300 };
           const tl = gsap.timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6, pinnedContainer: pinned },
           });
           if (preset === "turn") {
             const dir = el.closest(".is-flip") ? -1 : 1;
@@ -89,12 +94,13 @@ export default function Depth({ children, items, preset, className, step = 70, o
             start: `top+=${shift} 95%`,
             end: `top+=${shift} ${preset === "flip" ? 62 : 52}%`,
             scrub: 0.6,
+            pinnedContainer: pinned,
           },
         });
       });
     });
     return () => mm.revert();
-  }, [items, preset, step]);
+  }, [items, preset, step, ownAll, sceneHead]);
 
   return (
     <div ref={ref} data-depth={preset} className={className}>

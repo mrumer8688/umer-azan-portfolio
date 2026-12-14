@@ -52,12 +52,12 @@ const all = groups.flatMap((g) => g.skills.map((s) => s.name));
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="band alt skl-ed overflow-hidden">
+    <section id="skills" aria-labelledby="skills-title" className="band alt skl-ed overflow-hidden" data-scene>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionLabel label="My skills" tag={`${all.length} technologies`} />
         <div className="skl-top">
-          <Depth preset="flip" items=".skl-head > span" className="skl-head-wrap" step={90}>
-            <h2 id="skills-title" className="skl-head">
+          <Depth sceneHead preset="flip" items=".skl-head > span" className="skl-head-wrap" step={90}>
+            <h2 id="skills-title" data-scene-head className="skl-head">
               <span>Technologies</span>
               <span className="text-orange">I Work With.</span>
             </h2>

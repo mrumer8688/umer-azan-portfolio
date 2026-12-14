@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sceneOf } from "@/lib/scene";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,7 +45,7 @@ export default function Reveal({ y = 40, delay = 0, children, className, role, "
           y: 0,
           opacity: 1,
           ease: "none",
-          scrollTrigger: { trigger: el, start: `top+=${shift} 94%`, end: `top+=${shift} 68%`, scrub: 0.6 },
+          scrollTrigger: { trigger: el, start: `top+=${shift} 94%`, end: `top+=${shift} 68%`, scrub: 0.6, pinnedContainer: sceneOf(el) },
         },
       );
     });

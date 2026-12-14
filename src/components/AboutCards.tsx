@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sceneOf } from "@/lib/scene";
 import { Bot, CodeXml, Layers } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -52,6 +53,7 @@ export default function AboutCards() {
             start: wide ? `top+=${i * 50} 92%` : "top 95%",
             end: wide ? `top+=${i * 50} 45%` : "top 60%",
             scrub: 0.7,
+            pinnedContainer: sceneOf(root),
           },
         });
         // 3D fan: cards come out of depth turned toward the middle and close into a row.
