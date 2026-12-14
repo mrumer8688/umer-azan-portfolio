@@ -138,9 +138,10 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
   points.frustumCulled = false;
   scene.add(points);
 
-  // Section seam: a band of warm light that rides the boundary between two sections as it
-  // crosses the screen (with a slow ripple), so each section hands over with a wave of light.
-  const seamUniforms = { uY: { value: -1 }, uAmt: { value: 0 }, uTime: { value: 0 }, uAspect: { value: 1 } };
+  // Section portal: as the boundary between two sections passes the middle of the screen, a
+  // ring of warm light opens around it, grows past the edges of the screen and fades, like the
+  // camera flying through a gateway into the next section. Reverses on the way up.
+  const seamUniforms = { uY: { value: -1 }, uAmt: { value: 0 }, uTime: { value: 0 }, uAspect: { value: 1 }, uR: { value: 0 } };
   const seamMat = new THREE.ShaderMaterial({
     uniforms: seamUniforms,
     transparent: true,
@@ -149,17 +150,21 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     blending: THREE.AdditiveBlending,
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `
-      uniform float uY; uniform float uAmt; uniform float uTime; uniform float uAspect;
+      uniform float uY; uniform float uAmt; uniform float uTime; uniform float uAspect; uniform float uR;
       varying vec2 vUv;
       void main(){
-        float x = vUv.x * uAspect;
-        float y = uY + sin(x * 5.0 + uTime * 1.3) * 0.012 + sin(x * 13.0 - uTime * 2.1) * 0.006;
-        float d = abs(vUv.y - y);
-        float core = exp(-pow(d * 90.0, 2.0));
-        float halo = exp(-pow(d * 9.0, 2.0)) * 0.35;
-        float edge = smoothstep(0.0, 0.25, vUv.x) * smoothstep(1.0, 0.75, vUv.x) * 0.6 + 0.4;
-        vec3 col = mix(vec3(0.953, 0.42, 0.094), vec3(1.0, 0.8, 0.6), core * 0.6);
-        gl_FragColor = vec4(col, (core * 0.55 + halo) * uAmt * edge);
+        vec2 p = vec2((vUv.x - 0.5) * uAspect, vUv.y - uY);
+        float r = length(p);
+        float a = atan(p.y, p.x);
+        // thin bright rim + soft glow, broken into slowly turning arcs
+        float d = abs(r - uR);
+        float rim = exp(-pow(d * 140.0, 2.0));
+        float glow = exp(-pow(d * 14.0, 2.0)) * 0.3;
+        float arcs = 0.55 + 0.45 * smoothstep(-0.2, 0.6, sin(a * 3.0 + uTime * 0.6 + uR * 4.0));
+        // a faint inner light that fills the opening
+        float inner = (1.0 - smoothstep(0.0, uR + 0.001, r)) * 0.06;
+        vec3 col = mix(vec3(0.953, 0.42, 0.094), vec3(1.0, 0.82, 0.62), rim * 0.7);
+        gl_FragColor = vec4(col, ((rim * 0.9 + glow) * arcs + inner) * uAmt);
       }`,
   });
   const seam = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), seamMat);
@@ -168,6 +173,7 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
   seamScene.add(seam);
   const seamCam = new THREE.Camera();
   let seamTarget = 0;
+  let seamRTarget = 0;
 
   // Section map: each top-level block of the page gets a formation and a colour mood.
   const moods = [ORANGE, CREAM, ORANGE, STONE, ORANGE, CREAM, ORANGE, ORANGE];
@@ -213,6 +219,9 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
       }
       seamTarget = Math.max(0, 1 - best / (vh * 0.55));
       seamUniforms.uY.value = 1 - bestY / vh;
+      // -1 while the boundary is still below the middle, +1 once it has passed above it
+      const tt = Math.max(-1, Math.min(1, (vh / 2 - bestY) / (vh * 0.55)));
+      seamRTarget = 0.02 + ((tt + 1) / 2) ** 1.6 * 1.25;
     },
   });
 
@@ -238,6 +247,7 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     motion.speed = smoothSpeed;
     motion.time = time;
     seamUniforms.uAmt.value += (seamTarget - seamUniforms.uAmt.value) * 0.15;
+    seamUniforms.uR.value += (seamRTarget - seamUniforms.uR.value) * 0.18;
     seamUniforms.uTime.value = time;
     seamUniforms.uAspect.value = window.innerWidth / window.innerHeight;
     const burst = Math.pow(seamUniforms.uAmt.value, 2.0);
