@@ -503,13 +503,17 @@ html.js-motion .fold-text-piece {
    measured Anton widths (UMER 2.11em, AZAN 1.88em) and the head's place in the photo (head spans
    36.8%-69.7% of the image width, top 42% of its height). The portrait sits just right of AZAN,
    overlapping it slightly, with the head level with the AZAN line, so the whole name stays readable. */
+/* Name layout: AZAN starts under the "ER" of UMER (UM = 1.24em in Anton), so the two lines are staggered
+   and the name spans 3.16 letter sizes. The portrait stands in front, its head centred at --hc letter
+   sizes from the left (head = 37-69% of the photo width, top 42% of its height). */
 .hero-visual {
-  --pad: 0.5rem;
-  --F: calc((100vw - 2.5rem) / 2.6);
-  --k: 2.9; /* portrait height = k x letter size */
-  --hx: 1.72; /* where the head starts, in letter sizes from the left (AZAN ends at 1.88) */
+  --pad: 0.25rem;
+  --F: calc((100vw - 2.5rem) / 3.2);
+  --k: 3.9; /* portrait height = k x letter size */
+  --hc: 2.3; /* head centre, in letter sizes from the left */
+  --pt: 0.55; /* portrait top, in letter sizes from the top */
   position: relative;
-  height: calc(var(--pad) + var(--F) * 0.93 + var(--F) * var(--k) * 0.9);
+  height: calc(var(--pad) + var(--F) * var(--pt) + var(--F) * var(--k) * 0.92);
 }
 .hero-letters {
   position: absolute;
@@ -534,12 +538,19 @@ html.js-motion .fold-text-piece {
   white-space: nowrap;
   will-change: transform;
 }
+.hero-word-b { margin-left: calc(var(--F) * 1.24); }
+/* Outline copy of the name drawn over the portrait: letters hidden behind the photo still read */
+.hero-letters-ghost { z-index: 2; }
+.hero-letters-ghost .hero-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 215, 195, 0.42);
+}
 
 .hero-portrait {
   position: absolute;
   z-index: 1;
-  left: calc(var(--F) * (var(--hx) - 0.368 * var(--k)));
-  top: calc(var(--pad) + var(--F) * 0.93);
+  left: calc(var(--F) * (var(--hc) - 0.53 * var(--k)));
+  top: calc(var(--pad) + var(--F) * var(--pt));
   height: calc(var(--F) * var(--k));
   aspect-ratio: 1 / 1;
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
@@ -619,7 +630,7 @@ html.js-motion .fold-text-piece {
 .hero-strip a:hover { color: var(--color-orange); background: rgba(243, 107, 24, 0.05); }
 
 @media (min-width: 640px) and (max-width: 1023px) {
-  .hero-visual { --F: min((100vw - 4rem) / 2.6, 15rem); --k: 2.7; --hx: 1.85; }
+  .hero-visual { --F: min((100vw - 4rem) / 3.2, 13rem); --k: 3.5; --hc: 2.45; }
 }
 @media (min-width: 640px) {
   .hero-strip { grid-template-columns: repeat(4, 1fr); }
@@ -645,19 +656,19 @@ html.js-motion .fold-text-piece {
   }
   .hero-visual {
     position: absolute;
-    inset: 0 3.75rem 0 max(37%, 25.5rem); /* never over the text column on small laptops */
+    inset: 0 3.75rem 0 max(33%, 27rem); /* never over the text column on small laptops */
     height: auto;
     margin: 0;
     container-type: inline-size;
-    --pad: 1.5rem;
-    /* Bigger name, centred in the hero: UMER above the middle line, AZAN below it */
-    --F: min(100cqi / 2.85, (100svh - 250px) / 1.9, 17rem);
-    --k: 2.3;
-    --hx: 1.9;
   }
-  .hero-letters { justify-content: center; padding-top: 0; }
-  /* Head level with AZAN (which starts at the middle line); the lower body fades out under the strip */
-  .hero-portrait { top: calc(50% - var(--F) * 0.12); }
+  /* Sizes come from the visual's own width (cqi), so they are set on its children */
+  .hero-visual > * {
+    --pad: 1rem;
+    --F: min(100cqi / 3.2, (100svh - 250px) / 2.1, 17rem);
+    --k: 2.95;
+    --hc: 2.5;
+    --pt: 0.45;
+  }
   .hero-copy { grid-column: 1; align-self: center; margin: 0; padding-block: 1.5rem; container-type: inline-size; }
   .hero-title { font-size: min(clamp(2.75rem, 5vw, 5.5rem), 100cqi / 5); }
   .hero-stats { margin-top: 2.25rem; gap: 2.5rem; }

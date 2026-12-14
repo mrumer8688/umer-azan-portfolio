@@ -41,8 +41,9 @@ export default function Hero() {
           scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
         });
         tl.to(q("[data-s=intro]"), { y: desktop ? -80 : -30, opacity: 0.2 }, 0)
-          .to(q("[data-s=big-a]"), { x: desktop ? -120 : -40 }, 0)
-          .to(q("[data-s=big-b]"), { x: desktop ? 120 : 40 }, 0)
+          .to(q("[data-s=big-a]"), { x: desktop ? 60 : 20 }, 0)
+          // AZAN starts under "ER" and slides back under UMER as you scroll (reverses on the way up)
+          .to(q("[data-s=big-b]"), { x: (_i: number, el: HTMLElement) => -el.offsetWidth * 0.55 }, 0)
           .to(q("[data-s=portrait]"), { y: desktop ? 90 : 40, scale: 0.96 }, 0)
           .to(q("[data-s=key]"), { yPercent: 18, opacity: 0.4 }, 0)
           .to(q("[data-s=side]"), { y: desktop ? -60 : 0, opacity: 0.3 }, 0);
@@ -105,6 +106,10 @@ export default function Hero() {
                 className="object-contain object-bottom"
               />
             </div>
+          </div>
+          <div aria-hidden className="hero-letters hero-letters-ghost enter-fade" style={d(0.05)}>
+            <span data-s="big-a" className="hero-word hero-word-a">UMER</span>
+            <span data-s="big-b" className="hero-word hero-word-b">AZAN</span>
           </div>
         </div>
 
