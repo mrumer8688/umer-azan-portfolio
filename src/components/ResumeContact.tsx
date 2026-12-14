@@ -1,23 +1,17 @@
-import Image from "next/image";
-import { Download, ExternalLink, FileText, Handshake, Mail, MapPin } from "lucide-react";
+import { Download, ExternalLink, FileText } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { MdOutlineMail } from "react-icons/md";
 import ContactForm from "./ContactForm";
 import Reveal from "./Reveal";
-import { site } from "@/data/site";
+import { site, verifiedLinks } from "@/data/site";
 
-/** Resume (shown only once a CV is set) and the Contact section, built to the Phase 6 reference. */
+/** Resume (shown only once a CV is set) and the Contact section, built to the Phase 6 Contact reference. */
 export default function ResumeContact() {
-  const gh = site.socials.find((s) => s.id === "github")?.url ?? null;
-  const li = site.socials.find((s) => s.id === "linkedin")?.url ?? null;
-  const contacts = [
-    { icon: Mail, label: "Email", value: site.email, href: site.email ? `mailto:${site.email}` : null },
-    { icon: FaGithub, label: "GitHub", value: gh?.replace(/^https?:\/\/(www\.)?/, ""), href: gh },
-    { icon: FaLinkedinIn, label: "LinkedIn", value: li?.replace(/^https?:\/\/(www\.)?/, ""), href: li },
-  ].filter((c) => c.href && c.value) as { icon: typeof Mail; label: string; value: string; href: string }[];
-  // Always-true details from the site data and the existing contact copy.
-  const facts = [
-    { icon: MapPin, label: "Based in", value: site.location },
-    { icon: Handshake, label: "Availability", value: "Open to new opportunities and collaborations" },
+  // Only the three verified links, shown as icon buttons (no addresses or usernames on screen).
+  const links = [
+    { label: "Send me an email", href: `mailto:${verifiedLinks.email}`, icon: MdOutlineMail, external: false },
+    { label: "LinkedIn profile (opens in a new tab)", href: verifiedLinks.linkedin, icon: FaLinkedinIn, external: true },
+    { label: "GitHub profile (opens in a new tab)", href: verifiedLinks.github, icon: FaGithub, external: true },
   ];
   const hasResume = Boolean(site.resumeUrl);
 
@@ -76,52 +70,41 @@ export default function ResumeContact() {
         </div>
       )}
 
-      <section id="contact" aria-labelledby="contact-title" className="ct-ed scroll-mt-24">
-        <div className="ct-frame">
-          {/* Background: warm light and the architectural artwork from the approved reference */}
-          <div aria-hidden className="ct-glow" />
-          <div aria-hidden className="ct-streak" />
-          <div aria-hidden className="ct-art">
-            <Image src="/images/contact-architecture.webp" alt="" fill sizes="(min-width: 1200px) 46vw, 100vw" className="object-cover object-left-top" />
-            <span className="ct-letter ct-letter-u">U</span>
-            <span className="ct-letter ct-letter-m">M</span>
+      <section id="contact" aria-labelledby="contact-title" className="band cx-ed scroll-mt-24">
+        <div className="cx-wrap">
+          <div className="cx-intro">
+            <p className="cx-label">
+              <span className="cx-num">04</span>
+              <span aria-hidden className="cx-dash" />
+              Contact
+            </p>
+            <h2 id="contact-title" className="cx-head">
+              <span>Let&rsquo;s</span>
+              <span className="text-orange">Connect.</span>
+            </h2>
+            <p className="cx-copy">
+              Have a project, idea or opportunity in mind? Let&rsquo;s talk and build something great together.
+            </p>
+            <ul className="cx-icons" aria-label="Contact links">
+              {links.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    aria-label={l.label}
+                    {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="cx-icon"
+                  >
+                    <l.icon aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="ct-label">
-            <p className="ct-eyebrow"><span className="text-orange">/</span> Contact</p>
-            <span aria-hidden className="ct-label-rule" />
-          </div>
-          <p className="ct-tag">Have a project in mind?</p>
-
-          <h2 id="contact-title" className="ct-head">
-            <span>Let&rsquo;s Work</span>
-            <span className="text-orange">Together</span>
-          </h2>
-
-          <p className="ct-desc">Have a project in mind? Let&rsquo;s build something meaningful, modern and impactful together.</p>
-
-          <ul className="ct-details" aria-label="Contact details">
-            {contacts.map((c) => (
-              <li key={c.label}>
-                <c.icon className="ct-icon" aria-hidden />
-                <a href={c.href} target={c.label === "Email" ? undefined : "_blank"} rel="noopener noreferrer">
-                  <span className="sr-only">{c.label}: </span>
-                  {c.value}
-                </a>
-              </li>
-            ))}
-            {facts.map((f) => (
-              <li key={f.label}>
-                <f.icon className="ct-icon" aria-hidden />
-                <span>
-                  <span className="sr-only">{f.label}: </span>
-                  {f.value}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="ct-panel">
+          <div className="cx-panel">
+            <span aria-hidden className="cx-stripe cx-stripe-1" />
+            <span aria-hidden className="cx-stripe cx-stripe-2" />
+            <h3 className="cx-panel-head">Send a Message</h3>
             <ContactForm />
           </div>
         </div>

@@ -15,18 +15,6 @@ const anton = localFont({
   fallback: ["Impact", "Haettenschweiler", "Arial Narrow", "sans-serif"],
   adjustFontFallback: "Arial",
 });
-// DM Serif Display: high-contrast serif used only in the Contact and Footer compositions (Phase 6 references).
-const serif = localFont({
-  src: [
-    { path: "./fonts/dm-serif-display-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/dm-serif-display-latin-400-italic.woff2", weight: "400", style: "italic" },
-  ],
-  display: "swap",
-  variable: "--font-serif-display",
-  fallback: ["Georgia", "Times New Roman", "serif"],
-  adjustFontFallback: "Times New Roman",
-  preload: false,
-});
 const manrope = localFont({
   src: [{ path: "./fonts/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
   display: "swap",
@@ -68,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     sameAs: site.socials.map((s) => s.url).filter(Boolean),
   };
   return (
-    <html lang="en" className={`${manrope.variable} ${anton.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${anton.variable}`} suppressHydrationWarning>
       <head>
         {/* Progressive enhancement: entrance animations may hide content only when JS runs.
             If the app has not started within 6s, the class is removed and everything shows. */}
