@@ -54,7 +54,7 @@ export default function StyleGuide() {
     <main id="main" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
       <header className="relative isolate overflow-hidden py-20 sm:py-28">
         <GiantLetters text={"DS"} faint className="right-[-2%] top-6" />
-        <p className="eyebrow">Umer.dev · Phase 2</p>
+        <p className="eyebrow">Umer Azan · Style guide</p>
         <EditorialHeading as="h1" lead="Design" accent="System" className="mt-6" />
         <IntroLine className="mt-8">
           Colours, type, spacing and the reusable pieces every redesigned section is built from.

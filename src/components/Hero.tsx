@@ -10,7 +10,7 @@ import { experienceStat } from "@/lib/experience";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Editorial hero (reference: "Umer.dev Portfolio: Modern Web Experiences").
+// Editorial hero (reference: "Portfolio: Modern Web Experiences").
 const strip = [
   { href: "#projects", label: "Featured Projects" },
   { href: "#services", label: "Services" },

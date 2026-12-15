@@ -11,7 +11,7 @@ export type Social = {
 };
 
 export const site = {
-  brand: "Umer.dev",
+  brand: "Umer Azan",
   name: "Umer Azan",
   firstName: "Umer",
   role: "Front-End Developer",

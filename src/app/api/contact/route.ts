@@ -42,14 +42,14 @@ async function post(url: string, init: RequestInit) {
 
 function sendWithResend(data: ContactInput, key: string, to: string) {
   const base = process.env.RESEND_API_BASE || "https://api.resend.com";
-  const from = process.env.CONTACT_FROM_EMAIL || "Umer.dev Contact <onboarding@resend.dev>";
+  const from = process.env.CONTACT_FROM_EMAIL || "Umer Azan Contact <onboarding@resend.dev>";
   return post(`${base}/emails`, {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from,
       to: [to],
       reply_to: data.email,
-      subject: `[Umer.dev] ${data.subject}`,
+      subject: `[Umer Azan] ${data.subject}`,
       text: `From: ${data.name} <${data.email}>\n\n${data.message}`,
       html: `<p><strong>From:</strong> ${esc(data.name)} &lt;${esc(data.email)}&gt;</p><p><strong>Subject:</strong> ${esc(
         data.subject
@@ -62,7 +62,7 @@ function sendWithFormspree(data: ContactInput, formId: string) {
   const base = process.env.FORMSPREE_API_BASE || "https://formspree.io";
   return post(`${base}/f/${encodeURIComponent(formId)}`, {
     headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({ name: data.name, email: data.email, _replyto: data.email, _subject: `[Umer.dev] ${data.subject}`, message: data.message }),
+    body: JSON.stringify({ name: data.name, email: data.email, _replyto: data.email, _subject: `[Umer Azan] ${data.subject}`, message: data.message }),
   });
 }
 
