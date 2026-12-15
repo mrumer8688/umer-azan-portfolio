@@ -152,9 +152,12 @@ export default function Hero() {
 
           <h1 id="hero-title" className="hero-title">
             <span className="hero-line"><span className="enter-up block" style={d(0.05)}>Building</span></span>
-            <span className="hero-line"><span className="enter-up block" style={d(0.12)}>Modern</span></span>
-            <span className="hero-line text-orange"><span className="enter-up block" style={d(0.19)}>Web</span></span>
-            <span className="hero-line text-orange"><span className="enter-up block" style={d(0.26)}>Experiences</span></span>
+            <span className="hero-line">
+              <span className="enter-up block whitespace-nowrap" style={d(0.12)}>
+                Modern <span className="text-orange">Web</span>
+              </span>
+            </span>
+            <span className="hero-line text-orange"><span className="enter-up block" style={d(0.19)}>Experiences</span></span>
           </h1>
 
           <p className="enter-up hero-desc" style={d(0.3)}>
