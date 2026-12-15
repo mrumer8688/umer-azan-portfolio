@@ -17,6 +17,12 @@ export const site = {
   role: "Front-End Developer",
   location: "Bahawalpur, Pakistan",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://umer.dev",
+  /**
+   * Formspree form id (https://formspree.io/f/<id>), set up by Umer and delivering to his Gmail.
+   * The contact form posts straight to Formspree from the browser, so it works on any host,
+   * static export included. Public by design (it is visible in any Formspree form's HTML).
+   */
+  formspreeId: "xrpkkavq" as string | null,
   description:
     "Umer Azan is a Front-End Developer at Enigmatix in Bahawalpur, Pakistan, building modern, responsive, user-friendly web applications with React.js, Next.js and the MERN stack.",
   intro:

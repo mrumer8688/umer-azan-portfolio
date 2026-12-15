@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { site } from "@/data/site";
 import { validateContact, type ContactInput } from "@/lib/contact";
 
 /**
@@ -97,7 +98,7 @@ export async function POST(req: Request) {
 
   const resendKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  const formspreeId = process.env.FORMSPREE_FORM_ID;
+  const formspreeId = process.env.FORMSPREE_FORM_ID || site.formspreeId || undefined;
   if (!(resendKey && to) && !formspreeId) {
     console.error("[contact] No email provider configured (RESEND_API_KEY + CONTACT_TO_EMAIL, or FORMSPREE_FORM_ID).");
     return fail(503, "not_configured", "The contact form isn't connected yet.");

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, CircleAlert, CircleCheck, Layers, LoaderCircle, Mail, MessageCircle, User } from "lucide-react";
 import { validateContact, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { PREFILL_EVENT } from "@/lib/prefill";
+import { site } from "@/data/site";
 
 /** Project types offered in the form. The chosen type becomes the message subject, so the API is unchanged. */
 export const PROJECT_TYPES = [
@@ -94,18 +95,46 @@ export default function ContactForm() {
     setStatus({ kind: "sending" });
     try {
       let res: Response;
+      const subject = subjectFor(form, service);
+      const bot = honeypot.current?.value || "";
       try {
-        res = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: form.name,
-            email: form.email,
-            subject: subjectFor(form, service),
-            message: form.message,
-            company: honeypot.current?.value || "",
-          }),
-        });
+        if (site.formspreeId) {
+          // Direct to Formspree (works on static hosts too). A filled honeypot means a bot:
+          // pretend success and send nothing.
+          if (bot) res = new Response(JSON.stringify({ ok: true }), { status: 200 });
+          else {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 12_000);
+            try {
+              const fs = await fetch(`https://formspree.io/f/${encodeURIComponent(site.formspreeId)}`, {
+                method: "POST",
+                headers: { Accept: "application/json", "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  name: form.name.trim(),
+                  email: form.email.trim(),
+                  _replyto: form.email.trim(),
+                  _subject: `[Umer Azan] ${subject}`,
+                  "project type": subject,
+                  message: form.message.trim(),
+                }),
+                signal: ctrl.signal,
+              });
+              const ok = fs.ok;
+              res = new Response(
+                JSON.stringify(ok ? { ok: true } : { ok: false, code: fs.status === 429 ? "rate_limited" : "provider_error" }),
+                { status: ok ? 200 : fs.status },
+              );
+            } finally {
+              clearTimeout(timer);
+            }
+          }
+        } else {
+          res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: form.name, email: form.email, subject, message: form.message, company: bot }),
+          });
+        }
       } catch {
         setStatus({ kind: "error", text: "Couldn't reach the server. Please check your connection and try again." });
         return;
