@@ -138,9 +138,10 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
   points.frustumCulled = false;
   scene.add(points);
 
-  // Section portal: as the boundary between two sections passes the middle of the screen, a
-  // ring of warm light opens around it, grows past the edges of the screen and fades, like the
-  // camera flying through a gateway into the next section. Reverses on the way up.
+  // Section horizon: as the boundary between two sections passes the middle of the screen, a
+  // crisp hairline of light draws outward from the centre along the boundary, with a soft
+  // anamorphic glow and two bright glints riding its tips, then dims. Restrained, like a
+  // product-film title cut. Reverses on the way up.
   const seamUniforms = { uY: { value: -1 }, uAmt: { value: 0 }, uTime: { value: 0 }, uAspect: { value: 1 }, uR: { value: 0 } };
   const seamMat = new THREE.ShaderMaterial({
     uniforms: seamUniforms,
@@ -153,18 +154,23 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
       uniform float uY; uniform float uAmt; uniform float uTime; uniform float uAspect; uniform float uR;
       varying vec2 vUv;
       void main(){
-        vec2 p = vec2((vUv.x - 0.5) * uAspect, vUv.y - uY);
-        float r = length(p);
-        float a = atan(p.y, p.x);
-        // thin bright rim + soft glow, broken into slowly turning arcs
-        float d = abs(r - uR);
-        float rim = exp(-pow(d * 140.0, 2.0));
-        float glow = exp(-pow(d * 14.0, 2.0)) * 0.3;
-        float arcs = 0.55 + 0.45 * smoothstep(-0.2, 0.6, sin(a * 3.0 + uTime * 0.6 + uR * 4.0));
-        // a faint inner light that fills the opening
-        float inner = (1.0 - smoothstep(0.0, uR + 0.001, r)) * 0.06;
-        vec3 col = mix(vec3(0.953, 0.42, 0.094), vec3(1.0, 0.82, 0.62), rim * 0.7);
-        gl_FragColor = vec4(col, ((rim * 0.9 + glow) * arcs + inner) * uAmt);
+        float x = abs(vUv.x - 0.5) * uAspect;   // distance from the centre, in screen heights
+        float y = vUv.y - uY;
+        float w = uR;                            // half length of the line
+        // line body: full inside the drawn length, soft taper at the tips
+        float body = 1.0 - smoothstep(w * 0.75, w + 0.002, x);
+        float line = exp(-pow(y * 900.0, 2.0)) * body;
+        // anamorphic glow: wide horizontally, very thin vertically
+        float glow = exp(-pow(y * 70.0, 2.0)) * body * 0.22 + exp(-pow(y * 22.0, 2.0)) * body * 0.05;
+        // glints at the tips
+        vec2 tip = vec2(x - w, y * 3.0);
+        float glint = exp(-dot(tip, tip) * 2600.0) * 1.2 + exp(-pow(tip.x * 18.0, 2.0) - pow(y * 600.0, 2.0)) * 0.35;
+        glint *= step(0.01, w);
+        vec3 warm = vec3(0.953, 0.42, 0.094);
+        vec3 cream = vec3(0.91, 0.843, 0.765);
+        vec3 col = warm * glow + mix(warm, cream, 0.75) * line * 0.9 + cream * glint;
+        float a = (line * 0.9 + glow + glint);
+        gl_FragColor = vec4(col / max(a, 1e-4), a * uAmt);
       }`,
   });
   const seam = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), seamMat);
@@ -221,7 +227,7 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
       seamUniforms.uY.value = 1 - bestY / vh;
       // -1 while the boundary is still below the middle, +1 once it has passed above it
       const tt = Math.max(-1, Math.min(1, (vh / 2 - bestY) / (vh * 0.55)));
-      seamRTarget = 0.02 + ((tt + 1) / 2) ** 1.6 * 1.25;
+      seamRTarget = Math.min(1, (tt + 1) / 1.3) ** 0.9 * (window.innerWidth / window.innerHeight) * 0.46;
     },
   });
 
@@ -250,7 +256,7 @@ export function startParticles(host: HTMLElement, opts: ParticleOpts) {
     seamUniforms.uR.value += (seamRTarget - seamUniforms.uR.value) * 0.18;
     seamUniforms.uTime.value = time;
     seamUniforms.uAspect.value = window.innerWidth / window.innerHeight;
-    const burst = Math.pow(seamUniforms.uAmt.value, 2.0);
+    const burst = Math.pow(seamUniforms.uAmt.value, 2.0) * 0.35;
     uniforms.uBurst.value = burst;
     (uniforms.uColA.value as THREE.Color).lerp(colTarget, 0.04);
     camera.position.z = -progress * DEPTH + 6;
