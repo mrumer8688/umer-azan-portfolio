@@ -286,7 +286,7 @@ h1, h2, h3, h4 { text-transform: uppercase; }
 
 /* ---------- Progressive enhancement ----------
    Content is hidden for its entrance animation only when JS is running (html.js-motion,
-   set by an inline script in layout.tsx). Without JS, or if JS fails to start, everything is visible. */
+   set by an inline script in layout.jsx). Without JS, or if JS fails to start, everything is visible. */
 html:not(.js-motion) [data-reveal],
 html:not(.js-motion) .fold-text-piece,
 html:not(.js-motion) .fold-text-slat:not([data-fold-slat="b"]) {
@@ -1246,7 +1246,7 @@ html.js-motion .fold-text-piece {
   .hero-strip { margin-top: 1.5rem; }
 }
 
-/* About cards: bigger, full row on wide screens, with an animated top bar (see AboutCards.tsx) */
+/* About cards: bigger, full row on wide screens, with an animated top bar (see AboutCards.jsx) */
 .about-card { min-height: 21rem; padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: 1.25rem; overflow: hidden; will-change: transform; }
 .about-card-bar { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--color-orange); transform-origin: left; }
 .about-card.is-hot .about-card-bar { background: var(--color-bg); }
@@ -1270,7 +1270,7 @@ html.js-motion .fold-text-piece {
   .about-card-slot.slot-3 .about-card { min-height: 25rem; }
 }
 
-/* Skills strip: runs on its own, pauses on hover, can be dragged sideways (SkillsStrip.tsx) */
+/* Skills strip: runs on its own, pauses on hover, can be dragged sideways (SkillsStrip.jsx) */
 .skl-strip { cursor: grab; touch-action: pan-y; }
 .skl-strip.is-dragging { cursor: grabbing; }
 

@@ -1,0 +1,76 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Site-wide scroll experience:
+ * - Lenis inertial smooth scrolling, synced with GSAP ScrollTrigger (skipped for reduced motion)
+ * - orange scroll-progress bar (GSAP, scrubbed to page progress)
+ * - cursor position for the reflective card glare
+ */
+export default function ScrollEffects() {
+  const barRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.classList.add("motion-ready");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lenis = null;
+    const tick = (time) => lenis?.raf(time * 1000);
+    if (!reduce) {
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -84 } });
+      lenis.on("scroll", ScrollTrigger.update);
+      window.__lenis = lenis;
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const onMove = (e) => {
+      const el = e.target?.closest?.(".card");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+
+    // Progress bar follows the whole page's scroll position, with a short smoothing lag.
+    const barTween = barRef.current
+      ? gsap.fromTo(
+          barRef.current,
+          { scaleX: 0 },
+          { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: reduce ? true : 0.3 } },
+        )
+      : null;
+
+    // Recalculate trigger positions once fonts and images settle.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    const t = window.setTimeout(refresh, 1200);
+
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("load", refresh);
+      window.clearTimeout(t);
+      gsap.ticker.remove(tick);
+      barTween?.scrollTrigger?.kill();
+      barTween?.kill();
+      lenis?.destroy();
+      delete window.__lenis;
+    };
+  }, []);
+
+  return (
+    <div
+      ref={barRef}
+      aria-hidden
+      style={{ transform: "scaleX(0)" }}
+      data-progress
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-brand"
+    />
+  );
+}
