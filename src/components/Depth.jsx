@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { sceneOf } from "@/lib/scene";
+import { HTRACK_MEDIA, inTrack, sceneOf } from "@/lib/scene";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,7 +27,7 @@ export default function Depth({ children, items, preset, className, step = 70, o
     const root = ref.current;
     if (!root) return;
     const mm = gsap.matchMedia();
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", small: "(max-width: 767px)" }, (ctx) => {
+    mm.add({ motion: "(prefers-reduced-motion: no-preference)", small: "(max-width: 767px)", htrack: HTRACK_MEDIA }, (ctx) => {
       const { motion, small } = ctx.conditions;
       if (!motion) return;
       const pinned = sceneOf(root);
@@ -36,6 +36,8 @@ export default function Depth({ children, items, preset, className, step = 70, o
       const m = small ? 0.6 : 1;
       const mid = (els.length - 1) / 2;
       els.forEach((el, i) => {
+        // pieces in the projects track are animated by the track as they slide in
+        if (inTrack(el)) return;
         if (preset === "turn" || preset === "plane") {
           const base = { transformPerspective: small ? 800 : 1300 };
           const tl = gsap.timeline({
