@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Logo from "./Logo";
 import ResumeButton from "./ResumeButton";
@@ -99,7 +99,8 @@ export default function Navbar({ onHome = true }) {
   useLayoutEffect(() => {
     const measure = () => {
       const a = listRef.current?.querySelector('a[aria-current="true"]');
-      setBar(a ? { x: a.offsetLeft + 14, w: a.offsetWidth - 28 } : null);
+      const pad = parseFloat(a ? getComputedStyle(a).paddingLeft : "0");
+      setBar(a ? { x: a.offsetLeft + pad, w: a.offsetWidth - pad * 2 } : null);
     };
     measure();
     window.addEventListener("resize", measure);
@@ -161,9 +162,9 @@ export default function Navbar({ onHome = true }) {
         scrolled || open ? "border-b border-white/[0.06] bg-black/75 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <nav aria-label="Main" className="mx-auto flex h-[80px] max-w-7xl items-center justify-between gap-10 px-5 sm:px-8">
+      <nav aria-label="Main" className="mx-auto flex h-[80px] max-w-7xl items-center justify-between gap-6 px-5 xl:gap-10 sm:px-8">
         <Logo />
-        <ul ref={listRef} className="relative ml-auto hidden items-center gap-2 lg:flex">
+        <ul ref={listRef} className="relative ml-auto hidden items-center gap-0.5 lg:flex xl:gap-1.5">
           {navLinks.map((l) => {
             const isActive = onHome && active === l.id;
             return (
@@ -171,7 +172,7 @@ export default function Navbar({ onHome = true }) {
                 <a
                   href={href(l.id)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative block px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${
+                  className={`relative block px-2.5 py-2 text-[0.9rem] font-medium transition-colors xl:px-3.5 ${
                     isActive ? "text-white" : "text-white/70 hover:text-white"
                   }`}
                 >
@@ -189,6 +190,9 @@ export default function Navbar({ onHome = true }) {
         </ul>
         <div className="flex items-center gap-3">
           <ResumeButton className="hidden !min-h-[40px] !px-4 !text-[0.85rem] sm:inline-flex" />
+          <a href={href("contact")} className="btn btn-primary nav-talk hidden sm:inline-flex">
+            Let&apos;s Talk <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
           <button
             ref={toggleRef}
             type="button"
@@ -230,6 +234,11 @@ export default function Navbar({ onHome = true }) {
                   </a>
                 </li>
               ))}
+              <li className="pt-6 sm:hidden">
+                <a href={href("contact")} onClick={() => setOpen(false)} className="btn btn-primary w-full">
+                  Let&apos;s Talk <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </a>
+              </li>
               {site.resumeUrl && (
                 <li className="pt-6" onClick={() => setOpen(false)}>
                   <ResumeButton variant="primary" className="w-full" />

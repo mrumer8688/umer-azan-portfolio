@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Depth from "./Depth";
 import Reveal from "./Reveal";
+import ProjectsTrack from "./ProjectsTrack";
 import ProjectLinks from "./ProjectLinks";
 import SectionLabel from "./editorial/SectionLabel";
 import { projects } from "@/data/site";
@@ -74,6 +75,7 @@ export default function ProjectShowcase() {
           </Reveal>
         </div>
 
+        <ProjectsTrack count={projects.length}>
         <Depth preset="turn" items=".ps-visual">
         <Depth preset="flip" items=".ps-name" own>
         <ol className="ps-list" aria-label="Featured projects">
@@ -128,6 +130,7 @@ export default function ProjectShowcase() {
         </ol>
         </Depth>
         </Depth>
+        </ProjectsTrack>
       </div>
     </section>
   );

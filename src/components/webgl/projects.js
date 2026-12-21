@@ -174,7 +174,9 @@ export async function startProjects(addLayer) {
   }
 
   // Take over from the CSS turn on these visuals, then measure their resting boxes.
+  // (not in the projects track: its timeline also drives the preview's --reveal and must live on)
   for (const it of items) {
+    if (document.documentElement.classList.contains("ps-h")) break;
     gsap.getTweensOf(it.el).forEach((tw) => {
       const parent = tw.parent;
       parent?.scrollTrigger?.kill();
@@ -183,6 +185,7 @@ export async function startProjects(addLayer) {
     });
     gsap.set(it.el, { clearProps: "transform,opacity" });
   }
+  const trackEl = document.querySelector("#projects .ps-track");
   const measure = () => {
     const y = window.scrollY;
     for (const it of items) {
@@ -205,20 +208,50 @@ export async function startProjects(addLayer) {
     const vh = window.innerHeight;
     const sy = window.scrollY;
     let any = false;
+    // Projects track (pinned row sliding right to left): boxes move sideways, so read them live
+    // (3 small boxes, only while the section is near), and turn by horizontal position.
+    const horiz = document.documentElement.classList.contains("ps-h");
+    const near = !horiz || (trackEl ? (() => { const r = trackEl.getBoundingClientRect(); return r.top < vh + 200 && r.bottom > -200; })() : false);
     for (const it of items) {
-      const top = it.top - sy;
-      const on = top < vh + 200 && top + it.h > -200;
+      let top = it.top - sy;
+      let th = 0;
+      if (horiz) {
+        if (!near) {
+          it.group.visible = false;
+          continue;
+        }
+        const r = it.el.getBoundingClientRect();
+        top = r.top;
+        it.left = r.left;
+        it.w = r.width;
+        it.h = r.height;
+        // -1 (entering, from the right) .. 0 (centred) .. 1 (leaving, to the left)
+        th = THREE.MathUtils.clamp((vw / 2 - (r.left + r.width / 2)) / vw, -1, 1);
+      }
+      const on = top < vh + 200 && top + it.h > -200 && it.left < vw + 200 && it.left + it.w > -200;
       it.group.visible = on;
       if (!on) continue;
       any = true;
       // -1 (entering, below) .. 0 (centre) .. 1 (leaving, above)
-      const t = THREE.MathUtils.clamp((vh / 2 - (top + it.h / 2)) / vh, -1, 1);
+      const t = horiz ? th : THREE.MathUtils.clamp((vh / 2 - (top + it.h / 2)) / vh, -1, 1);
       const s = it.w;
       it.group.scale.setScalar(s);
       it.group.position.set(it.left + it.w / 2 - vw / 2, vh / 2 - (top + it.h / 2), t < 0 ? t * 260 : -t * 200);
+      // projects track: the preview appears only after the project's details (CSS --reveal 0..1)
+      let rv = 1;
+      if (horiz) {
+        const raw = it.el.style.getPropertyValue("--reveal");
+        rv = raw === "" ? 1 : Math.max(0, Math.min(1, parseFloat(raw)));
+        if (rv < 0.01) {
+          it.group.visible = false;
+          continue;
+        }
+        it.group.scale.multiplyScalar(0.8 + 0.2 * rv);
+        it.group.position.z -= (1 - rv) * 280;
+      }
       if (it.kind === "laptop") {
         const turnIn = -t; // >0 while entering
-        it.group.rotation.set(0.22 + t * 0.25, (turnIn > 0 ? turnIn * 0.9 : turnIn * 0.5) * it.dir, 0);
+        it.group.rotation.set(0.22 + t * 0.25, (turnIn > 0 ? turnIn * 0.9 : turnIn * 0.5) * it.dir + (1 - rv) * 0.9 * it.dir, 0);
         // lid opens as it rises into view: closed (lying on the base) -> open
         const open = ease(THREE.MathUtils.clamp((0.75 - turnIn) / 0.65, 0, 1));
         it.lid.rotation.x = THREE.MathUtils.lerp(Math.PI / 2, -0.12, open);
@@ -229,7 +262,7 @@ export async function startProjects(addLayer) {
         // glass reflections slide as the devices turn
         for (const sh of sheens) sh.uShift.value = t * 0.6 + it.group.rotation.y * 0.4;
       } else {
-        it.group.rotation.set(t * 0.35, (t < 0 ? -t * 0.85 : -t * 0.45) * it.dir, t * 0.05 * it.dir);
+        it.group.rotation.set(t * 0.35, (t < 0 ? -t * 0.85 : -t * 0.45) * it.dir + (1 - rv) * 0.9 * it.dir, t * 0.05 * it.dir);
       }
     }
     if (!any) return;

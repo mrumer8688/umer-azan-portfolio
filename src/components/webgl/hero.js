@@ -4,6 +4,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import glyphs from "./anton-glyphs.json";
 import { liquidMaterial, motion } from "./motion";
+import { nameHover } from "@/lib/nameHover";
+import { HERO_MEDIA, HERO_PIN, TOTAL, flyPose, flyT } from "@/lib/heroFly";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,15 +13,11 @@ gsap.registerPlugin(ScrollTrigger);
  * Hero 3D scene (Phase B): UMER AZAN as real extruded Anton letters, lit by a warm key light.
  * At rest each 3D letter sits exactly where its HTML letter is (1 world unit = 1 CSS pixel), so the
  * layout, the portrait in front and the outline copy over the portrait all line up. Scrolling
- * through the (pinned) hero scatters the letters in depth, spins them, swings the light, and flies
- * the camera forward through them toward About. Scrolling up rebuilds the name.
+ * through the (pinned) hero sends the letters away one at a time on the shared fly path
+ * (lib/heroFly.ts, which the HTML letters follow too) while the light swings. Scrolling up
+ * brings them back.
  * The HTML letters stay in the page for layout and are only hidden while this scene is running.
  */
-
-const SCATTER_Z = [520, -260, 640, -180, -420, 380, -340, 700];
-const SCATTER_X = [-160, 60, 120, -40, -120, 40, 90, 200];
-const SCATTER_Y = [-120, 90, -160, 50, 130, -70, 110, -150];
-const SPIN = [0.9, -0.6, 1.2, -0.8, 0.7, -1.1, 0.6, -1.3];
 
 export function startHero(addLayer, dprCap) {
   const root = document.getElementById("home");
@@ -56,8 +54,18 @@ export function startHero(addLayer, dprCap) {
     return geo;
   };
 
+  const faces = [];
+  const sides = [];
+  const CREAM = new THREE.Color(0xe8d7c3);
+  const ORANGE = new THREE.Color(0xf36b18);
   const letters = els.map((el, i) => {
-    const mesh = new THREE.Mesh(geomFor(el.textContent ?? "A"), [front, side]);
+    // each letter has its own face material so hover can tint it on its own
+    const face = front.clone();
+    faces.push(face);
+    // and its own side material, so each letter can fade out on its own as it flies away
+    const sd = side.clone();
+    sides.push(sd);
+    const mesh = new THREE.Mesh(geomFor(el.textContent ?? "A"), [face, sd]);
     scene.add(mesh);
     return { mesh, el, i, bx: 0, by: 0, s: 1 };
   });
@@ -66,13 +74,26 @@ export function startHero(addLayer, dprCap) {
   let heroEnd = Infinity;
   const measure = () => {
     const v = visual.getBoundingClientRect();
+    // Read the resting layout: the scroll scene moves both the letters and their words (UMER
+    // drifts right, AZAN slides left). A refresh can happen anywhere on the page (the hero is
+    // then scrolled away with its words still moved), so clear those moves while measuring;
+    // otherwise the 3D letters would sit off their outline copy back at the top.
+    const moved = new Set();
     for (const L of letters) {
-      // read the untransformed box (the HTML letters are moved by the CSS scene while scrolling)
-      const el = L.el;
-      const prev = el.style.transform;
+      moved.add(L.el);
+      const w = L.el.closest(".hero-word");
+      if (w) moved.add(w);
+    }
+    const prev = new Map();
+    moved.forEach((el) => {
+      prev.set(el, el.style.transform);
       el.style.transform = "none";
-      const r = el.getBoundingClientRect();
-      el.style.transform = prev;
+    });
+    const rects = letters.map((L) => L.el.getBoundingClientRect());
+    moved.forEach((el) => (el.style.transform = prev.get(el) ?? ""));
+    for (const L of letters) {
+      const el = L.el;
+      const r = rects[L.i];
       const F = parseFloat(getComputedStyle(el).fontSize);
       const s = F / upm;
       const content = (asc - desc) * s;
@@ -87,12 +108,12 @@ export function startHero(addLayer, dprCap) {
 
   // Hero progress, tied to the same scroll range as the hero's own scene.
   let p = 0;
-  const pinned = window.innerWidth >= 1024 && window.innerHeight >= 700;
+  const pinned = window.matchMedia(HERO_MEDIA).matches;
   const st = ScrollTrigger.create({
     // The hero is the first block of the page, so its range is simply measured from the top
     // (a trigger on the pinned element itself would be offset by its own pin spacing).
     start: 0,
-    end: () => (pinned ? window.innerHeight * 0.85 : root.offsetHeight),
+    end: () => (pinned ? window.innerHeight * HERO_PIN : root.offsetHeight),
     onUpdate: (self) => (p = self.progress),
     onRefresh: (self) => {
       p = self.progress;
@@ -129,43 +150,55 @@ export function startHero(addLayer, dprCap) {
   // Hand over from the HTML letters to the 3D ones.
   document.documentElement.classList.add("webgl-hero");
   // (the words, not the layer: the layer's CSS entrance animation owns its opacity)
-  const ghost = root.querySelectorAll(".hero-letters-ghost .hero-word");
   let fadeIn = 0;
 
   const layer = (renderer) => {
     shown += (p - shown) * 0.12;
-    // the outline copy over the portrait matches the letters only at rest: fade it as they scatter
-    const go = String(Math.max(0, 1 - shown / 0.25).toFixed(3));
-    ghost.forEach((g) => (g.style.opacity = go));
     // hero has gone: nothing to draw (checked without a layout read)
     if (window.scrollY > heroEnd) return;
-    if (fadeIn < 1) {
-      fadeIn = Math.min(1, fadeIn + 0.04);
-      front.opacity = side.opacity = fadeIn;
-      front.transparent = side.transparent = fadeIn < 1;
-      front.needsUpdate = side.needsUpdate = true;
-    }
+    if (fadeIn < 1) fadeIn = Math.min(1, fadeIn + 0.04);
     const v = visual.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const d = camDist();
-    const e = gsap.parseEase("power3.in")(shown);
-    // camera flies forward through the letters as the hero ends
-    camera.position.set(0, 0, d - e * (d + 900));
+    camera.position.set(0, 0, d);
     camera.lookAt(0, 0, -10000);
     // warm key sits behind-right (orange edges and sides), swings across as you scroll
     key.position.set(vw * (0.55 - shown * 1.1), vh * 0.25, -200 + shown * 900);
     key.intensity = 1.6 + shown * 2.4;
-    const m = vw < 768 ? 0.5 : 1;
-    const k = gsap.parseEase("sine.inOut")(shown);
+    const u = shown * TOTAL;
+    let any = false;
     for (const L of letters) {
-      L.mesh.position.set(
-        v.left + L.bx - vw / 2 + SCATTER_X[L.i] * k * m,
-        vh / 2 - (v.top + L.by) - SCATTER_Y[L.i] * k * m,
-        SCATTER_Z[L.i] * k * m,
-      );
-      L.mesh.rotation.set(SPIN[L.i] * k * 0.6, SPIN[L.i] * k, SPIN[L.i] * k * 0.25);
+      const f = flyPose(L.i, flyT(L.i, u), vw);
+      L.mesh.visible = f.o > 0.005;
+      if (L.mesh.visible) any = true;
+      L.mesh.position.set(v.left + L.bx - vw / 2 + f.x, vh / 2 - (v.top + L.by) - f.y, f.z);
+      L.mesh.rotation.set(0, f.ry, -f.rz);
       L.mesh.scale.setScalar(L.s);
+      const fc = faces[L.i];
+      const sd = sides[L.i];
+      const op = f.o * fadeIn;
+      if (Math.abs(fc.opacity - op) > 0.002) {
+        fc.opacity = op;
+        sd.opacity = op;
+        const tr = op < 1;
+        if (fc.transparent !== tr) {
+          fc.transparent = sd.transparent = tr;
+          fc.needsUpdate = sd.needsUpdate = true;
+        }
+      }
+      // mouse hover: lift toward the viewer, flip once, warm to orange
+      const hv = nameHover[L.i];
+      if (hv.h > 0.001 || hv.flip > 0) {
+        L.mesh.position.y += hv.h * cap * L.s * 0.08;
+        L.mesh.position.z += hv.h * 80;
+        L.mesh.rotation.y += hv.flip * Math.PI * 2;
+        L.mesh.scale.multiplyScalar(1 + hv.h * 0.06);
+      }
+      if (hv.h > 0.001 || !fc.color.equals(CREAM)) {
+        fc.color.copy(CREAM).lerp(ORANGE, hv.h);
+        fc.emissive.copy(ORANGE).multiplyScalar(hv.h * 0.25);
+      }
     }
     if (portrait && portraitEl) {
       const r = portraitEl.getBoundingClientRect();
@@ -182,9 +215,10 @@ export function startHero(addLayer, dprCap) {
         lastQ = q;
         portraitImg.style.opacity = String(1 - Number(q));
       }
-      portrait.u.uOpacity.value = liquidAmt;
+      // follows the HTML portrait's own fade (it dims behind the copy on phones)
+      portrait.u.uOpacity.value = liquidAmt * (parseFloat(portraitEl.style.opacity || "1") || 0);
     }
-    if (shown < 0.995) renderer.render(scene, camera);
+    if (any) renderer.render(scene, camera);
     if (portrait && liquidAmt > 0.01) {
       pCam.aspect = vw / vh;
       pCam.position.set(0, 0, d);
@@ -198,7 +232,6 @@ export function startHero(addLayer, dprCap) {
   return () => {
     remove();
     st.kill();
-    ghost.forEach((g) => (g.style.opacity = ""));
     document.documentElement.classList.remove("webgl-hero");
     if (portraitImg) portraitImg.style.opacity = "";
     if (portrait) {
@@ -208,6 +241,8 @@ export function startHero(addLayer, dprCap) {
     }
     Object.values(geoms).forEach((g) => g.dispose());
     front.dispose();
+    faces.forEach((f) => f.dispose());
     side.dispose();
+    sides.forEach((m) => m.dispose());
   };
 }
