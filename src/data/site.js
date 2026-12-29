@@ -70,7 +70,7 @@ export const projects = [
     goal: "To give a logistics business one premium, trustworthy platform where customers can explore services, track shipments, request quotes and manage everything from a single portal.",
     tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "UI Design", "Vercel", "GitHub Pages"],
     verified: true,
-    image: "/images/projects/shipflow-cover.svg",
+    image: "https://mrumer8688.github.io/shipflow/assets/hero-slide-sea-v2.jpg",
     liveUrl: "https://shipflow-phi-two.vercel.app",
     repoUrl: "https://github.com/mrumer8688/shipflow",
     accent: "burgundy",
@@ -88,7 +88,7 @@ export const projects = [
       "Tracking, quote, contact forms and the Portal/Admin data are clearly labelled demo UI until backend integration. The next phase connects Supabase for real logins, database and APIs, followed by final testing and deployment. Reference stats, testimonial and contact details on the site are placeholders, not confirmed business facts.",
     role: "Front-End Developer / Project Lead — design direction, UX structure, front-end build direction and quality assurance",
     projectType: "Solo project (independently developed)",
-    shots: ["/images/projects/shipflow-cover.svg"],
+    shots: ["https://mrumer8688.github.io/shipflow/assets/hero-slide-sea-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-air-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-road-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-warehouse-v2.jpg"],
   },
   {
     slug: "apex-velocity",

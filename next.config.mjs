@@ -4,6 +4,9 @@ const isStatic = process.env.STATIC_EXPORT === "1";
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "mrumer8688.github.io", pathname: "/shipflow/assets/**" }],
+  },
   ...(isStatic
     ? { output: "export", trailingSlash: true, images: { unoptimized: true }, assetPrefix: process.env.ASSET_PREFIX || undefined }
     : {}),

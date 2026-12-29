@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
@@ -76,6 +77,24 @@ export default async function ProjectPage({ params }) {
           <Reveal delay={0.1} className="card group mt-10 overflow-hidden">
             <ProjectThumb project={project} priority large />
           </Reveal>
+
+          {project.shots && project.shots.length > 1 && (
+            <Reveal delay={0.12} className="mt-6 grid gap-6 sm:grid-cols-2">
+              {project.shots.slice(1).map((shot, i) => (
+                <div key={shot} className="card group overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={shot}
+                      alt={`${project.name} — ${["Air freight", "Road freight", "Warehousing"][i] ?? "project"} view`}
+                      fill
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+              ))}
+            </Reveal>
+          )}
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <Reveal className="card p-6 md:col-span-2">
