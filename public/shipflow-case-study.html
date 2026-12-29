@@ -49,14 +49,24 @@ h2{font-size:clamp(2.4rem,5.4vw,3.9rem);font-weight:800;margin:14px 0 18px}
 .gold{color:var(--gold-bright)}
 .light-sec .gold{color:var(--burgundy-600)}
 
-/* reveal animation — content is visible by default, always. JS arms
-   below-fold elements; when scrolled into view they play a rise-in
-   (heading first, cards one by one) and replay on re-entry. */
-@keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.reveal.play{animation:riseIn .55s cubic-bezier(.22,.8,.3,1) both}
+/* reveal animation — content is visible by default, always: nothing
+   is ever pre-hidden, so if JS or the animation does not run, every
+   section is simply there. JS watches below-fold elements and plays
+   a single gentle rise-in starting just before each one enters the
+   viewport (heading first, cards one by one), then removes the
+   animation class entirely so the element sits completely still —
+   it never replays, loops or shakes on scroll. */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal.play{animation:riseIn .5s cubic-bezier(.22,.8,.3,1) both}
 @media (prefers-reduced-motion:reduce){
   .reveal.play{animation:none}
   html{scroll-behavior:auto}
+}
+/* touch screens: no hover lifts/zooms — a finger scrolling over a card
+   must never trigger a transform that fights with the scroll */
+@media (hover:none){
+  .btn:hover,.step:hover,.link-card:hover{transform:none}
+  .photo:hover img,.screen-card:hover img,.wide-card:hover img,.feature-card:hover .fc-img img{transform:none}
 }
 @media print{.reveal{opacity:1 !important;transform:none !important;animation:none !important}}
 
@@ -92,7 +102,7 @@ nav.scrolled{background:rgba(43,6,13,.93);backdrop-filter:blur(10px);box-shadow:
 .hero p{max-width:560px;font-size:clamp(1rem,1.8vw,1.18rem);color:#f6ead6;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 40px}
 .mode-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:42px}
-.chip{padding:9px 18px;border-radius:999px;border:1px solid rgba(240,223,174,.5);background:rgba(43,6,13,.42);backdrop-filter:blur(6px);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:#f3e4cf;transition:all .4s;cursor:pointer;min-height:42px;display:inline-flex;align-items:center}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid rgba(240,223,174,.5);background:rgba(43,6,13,.42);backdrop-filter:blur(6px);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:#f3e4cf;transition:background .4s,color .4s,border-color .4s;cursor:pointer;min-height:42px;display:inline-flex;align-items:center}
 .chip.active{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--burgundy-950);border-color:transparent}
 .hero-stats{position:relative;z-index:2;border-top:1px solid rgba(240,223,174,.35);background:rgba(43,6,13,.52);backdrop-filter:blur(10px)}
 .hero-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -229,6 +239,12 @@ footer{background:var(--burgundy-950);color:#e8d5c3;padding:54px 0 calc(40px + m
   .nav-links{display:none}
 }
 @media (max-width:820px){
+  /* backdrop blur repaints on every scroll frame on phones and makes
+     bars/cards look like they jitter — use solid tints instead */
+  nav.scrolled,.hero-stats,.chip,.badge-float,.road{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-stats{background:rgba(43,6,13,.74)}
+  .chip{background:rgba(43,6,13,.62)}
+  .road{background:rgba(43,6,13,.74)}
   .split{grid-template-columns:1fr}
   .photo-tall{aspect-ratio:16/11}
   .feature-grid,.wide-grid,.link-grid,.roadmap{grid-template-columns:1fr}
@@ -687,37 +703,43 @@ footer{background:var(--burgundy-950);color:#e8d5c3;padding:54px 0 calc(40px + m
   });
   start();
 
-  /* scroll reveals: heading first, cards one by one, replay on re-entry */
-  var groups = {};
-  document.querySelectorAll(".reveal").forEach(function(el){
-    var parent = el.parentElement;
-    var key = parent ? (parent.className || "root") : "root";
-    groups[key] = groups[key] || [];
-    var idx = 0;
-    var sibs = parent ? parent.querySelectorAll(":scope > .reveal") : [];
-    sibs.forEach(function(s, i){ if (s === el) idx = i; });
-    el.style.animationDelay = Math.min(idx, 4) * 0.08 + "s";
-  });
+  /* scroll reveals: heading first, cards one by one — ONCE only.
+     Each element animates the first time it enters the viewport, then
+     its animation classes are removed for good, so scrolling up/down
+     past it again can never replay, loop or shake it. Elements already
+     on screen at load are never hidden or animated at all. */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduced){
-    /* arm only what starts below the fold — everything else is simply visible */
-    revealEls.forEach(function(el){
-      if (el.getBoundingClientRect().top > window.innerHeight * 0.92){
-        el.classList.add("armed");
-      }
-    });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.target.classList.contains("armed")) return;
-        if (e.isIntersecting){
-          e.target.classList.add("play");
-        } else if (e.boundingClientRect.top > 0){
-          /* reset below the viewport so scrolling down again replays it */
-          e.target.classList.remove("play");
-        }
+    try {
+      var settle = function(el){
+        el.classList.remove("play");
+        el.style.animationDelay = "";
+      };
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target); /* one shot — never observed again */
+          var el = e.target;
+          el.classList.add("play");
+          el.addEventListener("animationend", function(){ settle(el); }, {once:true});
+          /* safety net: even if animationend is missed, end up still+visible */
+          setTimeout(function(){ settle(el); }, 1600);
+        });
+      /* start just before entry, while still below the fold, so the
+         rise is already under way as the element scrolls into view */
+      }, {threshold: 0, rootMargin: "0px 0px 140px 0px"});
+      revealEls.forEach(function(el){
+        /* only watch what starts below the fold; on-screen content
+           is never hidden and never animated */
+        if (el.getBoundingClientRect().top <= window.innerHeight) return;
+        var parent = el.parentElement;
+        var idx = 0;
+        var sibs = parent ? parent.querySelectorAll(":scope > .reveal") : [];
+        sibs.forEach(function(s, i){ if (s === el) idx = i; });
+        el.style.animationDelay = Math.min(idx, 4) * 0.08 + "s";
+        io.observe(el);
       });
-    }, {threshold: 0.12, rootMargin: "0px 0px -6% 0px"});
-    revealEls.forEach(function(el){ io.observe(el); });
+    } catch (err) { /* observer failed: content stays visible, still */ }
   }
 })();
 </script>
