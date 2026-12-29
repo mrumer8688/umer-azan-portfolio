@@ -73,6 +73,7 @@ export const projects = [
     image: "https://mrumer8688.github.io/shipflow/assets/hero-slide-sea-v2.jpg",
     liveUrl: "https://shipflow-phi-two.vercel.app",
     repoUrl: "https://github.com/mrumer8688/shipflow",
+    caseStudyUrl: "/shipflow-case-study.html",
     accent: "burgundy",
     features: [
       "22 connected pages — Sea, Air, Road and Warehousing services, five Solutions pages, Pricing, Blog, FCL vs LCL, About, Contact, Careers and FAQ",
