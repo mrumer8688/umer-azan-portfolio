@@ -12,12 +12,12 @@ const pad = (n) => String(n).padStart(2, "0");
 /**
  * Each project gets its own look inside the same system:
  *  - Apex Velocity: dark stage with real screenshots of the running app.
- *  - FinTrack: solid orange panel with ring motif.
+ *  - ShipFlow: dark stage with its Burgundy + Gold cover artwork.
  *  - Rankify: cream panel with a rising-steps motif.
- * The FinTrack and Rankify panels are purely typographic: no invented screens or numbers.
+ * The Rankify panel is purely typographic: no invented screens or numbers.
  */
 const identity = {
-  fintrack: { theme: "is-orange", tagline: "Personal expense tracking" },
+  shipflow: { theme: "is-dark", tagline: "Global logistics platform" },
   "apex-velocity": { theme: "is-dark", tagline: "Automotive showcase web app" },
   rankify: { theme: "is-cream", tagline: "SEO management platform concept" },
 };

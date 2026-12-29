@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
  * HTML visual sits (1 world unit = 1 CSS pixel), so the vertical showcase layout stays the same:
  * - Apex Velocity: a laptop showing the real home page screenshot, and a phone showing the real
  *   mobile view of the same page (captured from a local build of the public repo).
- * - FinTrack and Rankify: their own typographic panels (no invented screens) as thick 3D slabs.
+ * - ShipFlow and Rankify: their own typographic panels (no invented screens) as thick 3D slabs.
  * Scroll drives everything: the laptop lid opens as it rises into view and the device turns to face
  * you, square in the middle of the screen; then it turns away as it leaves. Reverses on the way up.
  */
@@ -26,7 +26,7 @@ const tex = async (url) => {
   return t;
 };
 
-/** The FinTrack / Rankify panel, painted to a canvas from the page's own colours and fonts. */
+/** The ShipFlow / Rankify panel, painted to a canvas from the page's own colours and fonts. */
 function panelTexture(stage) {
   const W = 1280;
   const H = Math.round((W * 11) / 16);

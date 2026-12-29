@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 
 const accents = {
+  burgundy: "from-[#4a0e18] via-[#2a0810] to-[#12040a]",
   violet: "from-[#2a1450] via-[#140b26] to-[#070509]",
   silver: "from-[#3a3a3e] via-[#18181a] to-[#060606]",
   blue: "from-[#10265a] via-[#0a1430] to-[#05070d]",
