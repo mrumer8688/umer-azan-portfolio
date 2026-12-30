@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Depth from "./Depth";
 import Reveal from "./Reveal";
-import ProjectsTrack from "./ProjectsTrack";
+import ProjectDeck from "./ProjectDeck";
 import ProjectLinks from "./ProjectLinks";
 import SectionLabel from "./editorial/SectionLabel";
 import { projects } from "@/data/site";
@@ -11,47 +11,48 @@ import { projects } from "@/data/site";
 const pad = (n) => String(n).padStart(2, "0");
 
 /**
- * Each project gets its own look inside the same system:
- *  - Apex Velocity: dark stage with real screenshots of the running app.
- *  - ShipFlow: dark stage with its Burgundy + Gold cover artwork.
- *  - Rankify: cream panel with a rising-steps motif.
- * The Rankify panel is purely typographic: no invented screens or numbers.
+ * Each project is one large card with its own colour and artwork:
+ *  - ShipFlow: burgundy, its port photo and a real screenshot of its tracking page.
+ *  - Apex Velocity: graphite, a car from the app and a real screenshot of its home page.
+ *  - Rankify: cream, purely typographic (its intended scope). No invented screens or numbers.
  */
 const identity = {
-  shipflow: { theme: "is-dark", tagline: "Global logistics platform" },
-  "apex-velocity": { theme: "is-dark", tagline: "Automotive showcase web app" },
-  rankify: { theme: "is-cream", tagline: "SEO management platform concept" },
+  shipflow: {
+    theme: "is-burgundy",
+    tagline: "Global logistics platform",
+    meta: "Front-End Developer / Project Lead · Solo project",
+    photo: "/images/projects/shipflow-port.webp",
+    shot: "/images/projects/shipflow-tracking.webp",
+  },
+  "apex-velocity": {
+    theme: "is-graphite",
+    tagline: "Automotive showcase web app",
+    photo: "/images/projects/apex-velocity-car.webp",
+    shot: "/images/projects/apex-velocity-hero.webp",
+  },
+  rankify: { theme: "is-cream", tagline: "SEO management platform concept", meta: "Full-Stack Developer · Solo project · SaaS concept" },
 };
 
-function Preview({ p }) {
-  const id = identity[p.slug] ?? { theme: "is-dark", tagline: "" };
-  if (p.shots && p.shots.length > 0) {
+function Art({ p, id }) {
+  if (id.photo) {
     return (
-      <div className={`ps-stage ${id.theme}`}>
-        <div className="ps-frame ps-frame-main">
-          <span className="ps-bar" aria-hidden>
-            <i /> <i /> <i />
+      <>
+        <Image src={id.photo} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="pd-photo object-cover" />
+        {id.shot && (
+          <span className="pd-shot">
+            <Image src={id.shot} alt="" fill sizes="(min-width: 1024px) 26vw, 45vw" className="object-cover object-top" />
           </span>
-          <div className="relative aspect-[16/10]">
-            <Image src={p.shots[0]} alt={`${p.name} home page`} fill sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover object-top" />
-          </div>
-        </div>
-        {p.shots[1] && (
-          <div className="ps-frame ps-frame-sub">
-            <div className="relative aspect-[16/10]">
-              <Image src={p.shots[1]} alt={`${p.name}, performance figures and booking section`} fill loading="eager" sizes="(min-width: 1024px) 24vw, 45vw" className="object-cover object-top" />
-            </div>
-          </div>
         )}
-      </div>
+      </>
     );
   }
   return (
-    <div className={`ps-stage ${id.theme}`} aria-hidden>
-      <span className="ps-motif" />
-      <span className="ps-tagline">{p.name}</span>
-      <span className="ps-word">{id.tagline}</span>
-    </div>
+    <span className="pd-scope">
+      <span className="pd-scope-label">Intended scope</span>
+      {(p.plannedScope ?? []).slice(0, 6).map((x) => (
+        <span key={x} className="pd-scope-item">{x}</span>
+      ))}
+    </span>
   );
 }
 
@@ -75,62 +76,58 @@ export default function ProjectShowcase() {
           </Reveal>
         </div>
 
-        <ProjectsTrack count={projects.length}>
-        <Depth preset="turn" items=".ps-visual">
-        <Depth preset="flip" items=".ps-name" own>
-        <ol className="ps-list" aria-label="Featured projects">
-          {projects.map((p, i) => (
-            <li key={p.slug} className={`ps-item ${i % 2 === 1 ? "is-flip" : ""}`}>
-              <article aria-labelledby={`ps-${p.slug}`}>
-                <div className="ps-meta">
-                  <span className="text-orange">{pad(i + 1)}</span>
-                  <span aria-hidden className="ps-meta-rule" />
-                  <span>
-                    {[p.role, p.projectType].filter(Boolean).join(" · ")}
-                  </span>
-                </div>
-                <div className="ps-name-wrap">
-                  <h3 id={`ps-${p.slug}`} className="ps-name" style={{ "--len": Math.max(...p.name.split(" ").map((w) => w.length)), "--full": p.name.length }}>
-                    <Link href={p.caseStudyUrl ?? `/projects/${p.slug}`} className="hover:text-orange">
-                      {p.name}
-                    </Link>
-                  </h3>
-                </div>
-                <div className="ps-row">
-                  <div className="ps-visual" data-gl-mobile={p.slug === "apex-velocity" ? "/images/projects/apex-velocity-mobile.webp" : undefined}>
-                    <Link href={p.caseStudyUrl ?? `/projects/${p.slug}`} tabIndex={-1} aria-hidden className="block">
-                      <Preview p={p} />
-                    </Link>
+        <ProjectDeck count={projects.length}>
+          <ol className="pd-list" aria-label="Featured projects">
+            {projects.map((p, i) => {
+              const id = identity[p.slug] ?? { theme: "is-graphite", tagline: "" };
+              const href = p.caseStudyUrl ?? `/projects/${p.slug}`;
+              return (
+                <li key={p.slug} className={`pd-card ${id.theme}`} style={{ "--i": i }}>
+                  <div className="pd-tab" aria-hidden>
+                    <span className="pd-tab-name">{p.name}</span>
+                    <span className="pd-tab-tag">{pad(i + 1)} · {id.tagline}</span>
                   </div>
-                  <Reveal delay={0.12} className="ps-info">
-                    <p className="ps-summary">{p.summary}</p>
-                    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-                      {p.verified ? (
-                        p.tags.map((t) => (
-                          <li key={t} className="chip">
-                            {t}
-                          </li>
-                        ))
-                      ) : (
-                        <li className="chip border-dashed !text-cream/70">Tech stack pending verification</li>
-                      )}
-                    </ul>
-                    <div className="mt-8 flex flex-wrap gap-2.5">
-                      <ProjectLinks project={p} />
-                      <Link href={p.caseStudyUrl ?? `/projects/${p.slug}`} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
-                        Case Study <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                        <span className="sr-only">: {p.name}</span>
-                      </Link>
+                  <article aria-labelledby={`ps-${p.slug}`} className="pd-body">
+                    <div className="pd-text">
+                      <div>
+                        <div className="ps-meta">
+                          <span className="pd-num">{pad(i + 1)}</span>
+                          <span aria-hidden className="ps-meta-rule" />
+                          <span>{id.meta ?? [p.role, p.projectType].filter(Boolean).join(" · ")}</span>
+                        </div>
+                        <h3 id={`ps-${p.slug}`} className="pd-name" style={{ "--len": Math.max(...p.name.split(" ").map((w) => w.length)) }}>
+                          <Link href={href}>{p.name}</Link>
+                        </h3>
+                      </div>
+                      <div>
+                        <p className="pd-summary">{p.summary}</p>
+                        <ul className="pd-tags" aria-label="Technologies">
+                          {p.verified ? (
+                            p.tags.map((t) => (
+                              <li key={t} className="chip">{t}</li>
+                            ))
+                          ) : (
+                            <li className="chip border-dashed">Tech stack pending verification</li>
+                          )}
+                        </ul>
+                        <div className="pd-links">
+                          <ProjectLinks project={p} />
+                          <Link href={href} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
+                            Case Study <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                            <span className="sr-only">: {p.name}</span>
+                          </Link>
+                        </div>
+                      </div>
                     </div>
-                  </Reveal>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ol>
-        </Depth>
-        </Depth>
-        </ProjectsTrack>
+                    <Link href={href} tabIndex={-1} aria-hidden className="pd-art">
+                      <Art p={p} id={id} />
+                    </Link>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </ProjectDeck>
       </div>
     </section>
   );

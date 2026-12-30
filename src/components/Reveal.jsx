@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HTRACK_MEDIA, inTrack, sceneOf } from "@/lib/scene";
+import { CX_MEDIA, inContactScene, sceneOf } from "@/lib/scene";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,9 +21,9 @@ export default function Reveal({ y = 40, delay = 0, children, className, role, "
     const rise = Math.min(Math.abs(y), 36); // never a big jump, so text stays readable while moving
     const shift = Math.round(delay * 60); // px of scroll per unit of delay
     const mm = gsap.matchMedia();
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", htrack: HTRACK_MEDIA }, (ctx) => {
+    mm.add({ motion: "(prefers-reduced-motion: no-preference)", cx: CX_MEDIA }, (ctx) => {
       if (!ctx.conditions?.motion) return;
-      if (inTrack(el)) return; // played by the projects track
+      if (inContactScene(el)) return; // played by the contact scene
       gsap.fromTo(
         el,
         { y: rise, opacity: 0.12 },

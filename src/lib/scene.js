@@ -11,14 +11,8 @@ export const scenesActive = () => typeof window !== "undefined" && window.matchM
 export const sceneOf = (el) =>
   scenesActive() ? (el.closest("[data-scene]") ?? undefined) : undefined;
 
-/**
- * Projects track: with motion allowed and enough height, the projects sit side by side in a
- * pinned row that page scroll moves right to left, one project per step (see ProjectsTrack).
- * Scroll effects inside the track are then played by the track itself.
- */
-export const HTRACK_MEDIA = "(prefers-reduced-motion: no-preference) and (min-height: 600px)";
-export const inTrack = (el) =>
-  (typeof window !== "undefined" && window.matchMedia(HTRACK_MEDIA).matches && !!el.closest("[data-htrack]")) || inContactScene(el);
+/** Projects: a pinned stack of cards when motion is allowed and the screen has enough height (see ProjectDeck). */
+export const DECK_MEDIA = "(prefers-reduced-motion: no-preference) and (min-height: 600px)";
 
 /** Contact scene: on large screens the contact block holds still and plays content first, then the form. */
 export const CX_MEDIA = "(prefers-reduced-motion: no-preference) and (min-height: 560px)";
