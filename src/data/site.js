@@ -101,7 +101,7 @@ export const projects = [
     goal: "To give a luxury fashion brand one premium online store where Pakistani heritage and European elegance sit side by side, each with its own collections, while shopping stays simple and fast on any screen.",
     tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "UI Design", "E-Commerce"],
     verified: true,
-    image: "/images/projects/velmont-hero-cover.svg",
+    image: "/images/projects/velmont-poster.svg",
     liveUrl: "https://velmont-phi.vercel.app",
     repoUrl: "https://github.com/mrumer8688/velmont",
     caseStudyUrl: "/velmont-case-study.html",
@@ -119,7 +119,7 @@ export const projects = [
       "Checkout and online transaction are a clearly labelled demo — no real payment is taken and no orders are processed until a backend and payment gateway are connected. Product prices and reviews shown on the site are sample storefront content, not sales or customer results.",
     role: "Front-End Developer — design direction, UX structure, front-end build direction and quality assurance",
     projectType: "Solo project (independently developed)",
-    shots: ["/images/projects/velmont-hero-cover.svg", "/images/projects/velmont-european.svg", "/images/projects/velmont-emerald-lehenga.svg", "/images/projects/velmont-maroon-bridal.svg"],
+    shots: ["/images/projects/velmont-poster.svg", "/images/projects/velmont-european.svg", "/images/projects/velmont-emerald-lehenga.svg", "/images/projects/velmont-maroon-bridal.svg"],
   },
   {
     slug: "apex-velocity",

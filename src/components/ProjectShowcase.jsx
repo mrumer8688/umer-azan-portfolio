@@ -36,8 +36,8 @@ const identity = {
     theme: "is-navy",
     tagline: "Luxury fashion e-commerce",
     meta: "Front-End Developer · Solo project",
-    back: "/images/projects/velmont-european.svg",
-    shot: "/images/projects/velmont-cover.svg",
+    back: "/images/projects/velmont-poster.svg",
+    shot: "/images/projects/velmont-poster.svg",
   },
   rankify: { theme: "is-cream", tagline: "SEO management platform concept", meta: "Full-Stack Developer · Solo project · SaaS concept" },
 };

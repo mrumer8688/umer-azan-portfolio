@@ -27,8 +27,12 @@ export default function ProjectCard({ project }) {
             <li className="chip border-dashed !text-white/60">Tech stack pending verification</li>
           )}
         </ul>
-        <div className="mt-auto pt-5">
+        <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
           <ProjectLinks project={project} />
+          <Link href={project.caseStudyUrl ?? `/projects/${project.slug}`} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
+            Case Study <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            <span className="sr-only">: {project.name}</span>
+          </Link>
         </div>
       </div>
     </article>
