@@ -32,7 +32,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="band alt about-ed" data-scene>
+    <section id="about" aria-labelledby="about-title" className="band alt about-ed">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionLabel label="About me" tag="Who I am" />
 

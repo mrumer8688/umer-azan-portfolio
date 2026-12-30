@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { ArrowUpRight, AppWindow, CodeXml, ServerCog } from "lucide-react";
 import Depth from "./Depth";
+import CardDeck from "./CardDeck";
 import Reveal from "./Reveal";
 import SectionLabel from "./editorial/SectionLabel";
 import { prefillSubject } from "@/lib/prefill";
@@ -43,7 +44,7 @@ function Whole({ text }) {
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="band svc-ed" data-scene>
+    <section id="services" aria-labelledby="services-title" className="band svc-ed">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionLabel label="Services" tag="What I do" />
 
@@ -59,7 +60,7 @@ export default function Services() {
           </Reveal>
         </div>
 
-        <Depth preset="hinge" items=".svc-card" step={110}>
+        <CardDeck items=".svc-card" order={[0, 1, 2]} priority={70}>
         <ol className="svc-grid" aria-label="Services">
           {services.map((s, i) => (
             <li key={s.title} className={`svc-slot svc-slot-${i + 1}`}>
@@ -91,7 +92,7 @@ export default function Services() {
             </li>
           ))}
         </ol>
-        </Depth>
+        </CardDeck>
       </div>
     </section>
   );

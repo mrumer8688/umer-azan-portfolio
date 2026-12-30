@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
 import Depth from "./Depth";
 import ContactForm from "./ContactForm";
+import ContactScene from "./ContactScene";
 import Reveal from "./Reveal";
 import { site, verifiedLinks } from "@/data/site";
 
@@ -72,6 +73,7 @@ export default function ResumeContact() {
       )}
 
       <section id="contact" aria-labelledby="contact-title" className="band cx-ed scroll-mt-24">
+        <ContactScene>
         <div className="cx-wrap">
           <div className="cx-intro">
             <p className="cx-label">
@@ -115,6 +117,7 @@ export default function ResumeContact() {
           </div>
           </Depth>
         </div>
+        </ContactScene>
       </section>
     </>
   );

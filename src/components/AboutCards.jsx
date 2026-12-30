@@ -1,12 +1,9 @@
 "use client";
 
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { sceneOf } from "@/lib/scene";
+import { useCardDeck } from "./CardDeck";
 import { Bot, CodeXml, Layers } from "lucide-react";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const cards = [
   { n: "01", icon: CodeXml, title: "Front-End Focus", text: "Interfaces built with HTML5, CSS3, JavaScript, React.js, Next.js and Tailwind CSS." },
@@ -29,52 +26,24 @@ function Whole({ text }) {
 }
 
 /**
- * The three About cards, larger, with a scroll-driven entrance (GSAP scrub, reverses on the way up):
- * each card rises and straightens from a slight tilt in turn, its top bar draws across, and its icon
- * and number settle in. Transform and opacity only, so no layout shift; nothing moves with reduced motion.
+ * The three About cards, brought in one at a time by scroll (see CardDeck): each card rises
+ * fully into place, its top bar draws across, and its icon and number settle in. Transform and opacity only, so no layout shift; nothing moves with reduced motion.
  */
+// While each card comes in: its top bar draws across, its icon spins in and its number rises.
+const extras = (card, tl, at) => {
+  tl.fromTo(card.querySelector(".about-card-bar"), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, at + 0.35)
+    .fromTo(card.querySelector(".about-card-icon"), { scale: 0.4, rotate: -25, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.6 }, at + 0.3)
+    .fromTo(card.querySelector(".about-card-num"), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6 }, at + 0.4);
+};
+
 export default function AboutCards() {
   const ref = useRef(null);
 
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    const mm = gsap.matchMedia();
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 1024px)" }, (ctx) => {
-      const { motion, wide } = ctx.conditions;
-      if (!motion) return;
-      const slots = gsap.utils.toArray(".about-card-slot", root);
-      slots.forEach((slot, i) => {
-        const card = slot.querySelector(".about-card");
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: wide ? root : slot,
-            start: wide ? `top+=${i * 50} 92%` : "top 95%",
-            end: wide ? `top+=${i * 50} 45%` : "top 60%",
-            scrub: 0.7,
-            pinnedContainer: sceneOf(root),
-          },
-        });
-        // 3D fan: cards come out of depth turned toward the middle and close into a row.
-        const side = wide ? i - 1 : i % 2 ? 1 : -1;
-        const m = wide ? 1 : 0.6;
-        tl.fromTo(
-          card,
-          { y: 120 * m, z: -320 * m, rotateY: side * 32 * m || -10 * m, rotateX: 18 * m, opacity: 0.1, transformPerspective: wide ? 1200 : 800, transformOrigin: "50% 100%" },
-          { y: 0, z: 0, rotateY: 0, rotateX: 0, opacity: 1 },
-          0,
-        )
-          .fromTo(slot.querySelector(".about-card-bar"), { scaleX: 0 }, { scaleX: 1 }, 0.35)
-          .fromTo(slot.querySelector(".about-card-icon"), { scale: 0.4, rotate: -25, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1 }, 0.3)
-          .fromTo(slot.querySelector(".about-card-num"), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.4);
-      });
-    });
-    return () => mm.revert();
-  }, []);
+  useCardDeck(ref, ".about-card", extras, { priority: 80 });
 
   return (
-    <div ref={ref} className="about-cards">
+    <div ref={ref} style={{ display: "flow-root" }}>
+    <div className="about-cards">
       {cards.map((c, i) => (
         <div key={c.n} className={`about-card-slot slot-${i + 1}`}>
           <article className={`about-card ${c.hot ? "is-hot" : ""}`}>
@@ -91,6 +60,7 @@ export default function AboutCards() {
           </article>
         </div>
       ))}
+    </div>
     </div>
   );
 }
