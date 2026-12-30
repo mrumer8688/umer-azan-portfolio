@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5c1220"/>
+      <stop offset="0.55" stop-color="#380a14"/>
+      <stop offset="1" stop-color="#18040a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8862e"/>
+      <stop offset="0.5" stop-color="#e8c476"/>
+      <stop offset="1" stop-color="#c99a3f"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a1c2e"/>
+      <stop offset="1" stop-color="#20060d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1290" cy="215" r="120" fill="url(#gold)" opacity="0.9"/>
+  <circle cx="1290" cy="215" r="185" fill="none" stroke="#e8c476" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="1290" cy="215" r="255" fill="none" stroke="#e8c476" stroke-opacity="0.18" stroke-width="2"/>
+  <!-- port cranes -->
+  <g stroke="#e8c476" stroke-width="10" stroke-linecap="round" opacity="0.85">
+    <path d="M180 640 V300 M180 300 H560 M470 300 V430" fill="none"/>
+    <path d="M180 380 L380 300 M180 470 L330 300" fill="none" stroke-width="6"/>
+    <path d="M1330 640 V340 M980 340 H1330 M1060 340 V455" fill="none"/>
+    <path d="M1330 420 L1140 340" fill="none" stroke-width="6"/>
+  </g>
+  <rect x="425" y="430" width="90" height="46" fill="#8c2233" stroke="#e8c476" stroke-width="3"/>
+  <rect x="1015" y="455" width="90" height="46" fill="#6d1626" stroke="#e8c476" stroke-width="3"/>
+  <!-- container ship -->
+  <g>
+    <rect x="430" y="545" width="150" height="62" fill="#8c2233"/>
+    <rect x="585" y="545" width="150" height="62" fill="#c99a3f"/>
+    <rect x="740" y="545" width="150" height="62" fill="#5c1220"/>
+    <rect x="895" y="545" width="150" height="62" fill="#a52a3d"/>
+    <rect x="505" y="478" width="150" height="62" fill="#c99a3f"/>
+    <rect x="660" y="478" width="150" height="62" fill="#8c2233"/>
+    <rect x="815" y="478" width="150" height="62" fill="#e8c476"/>
+    <rect x="1080" y="470" width="95" height="137" fill="#f3e3c2"/>
+    <rect x="1095" y="492" width="65" height="16" fill="#380a14"/>
+    <rect x="1095" y="522" width="65" height="16" fill="#380a14"/>
+    <path d="M330 640 H1260 L1170 735 H450 Z" fill="#14040a"/>
+    <rect x="330" y="628" width="930" height="14" fill="url(#gold)"/>
+  </g>
+  <rect x="0" y="735" width="1600" height="265" fill="url(#sea)"/>
+  <g stroke="#e8c476" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round">
+    <path d="M120 800 h220 M520 845 h300 M1010 800 h260 M300 900 h180 M900 905 h340"/>
+  </g>
+  <!-- title -->
+  <text x="110" y="185" font-family="Arial, Helvetica, sans-serif" font-size="42" letter-spacing="14" fill="#e8c476">GLOBAL LOGISTICS PLATFORM</text>
+  <text x="104" y="320" font-family="Arial Narrow, Arial, sans-serif" font-weight="bold" font-style="italic" font-size="185" letter-spacing="2" fill="#ffffff">SHIP<tspan fill="#e8c476">FLOW</tspan></text>
+  <rect x="112" y="355" width="420" height="8" fill="url(#gold)"/>
+  <text x="110" y="935" font-family="Arial, Helvetica, sans-serif" font-size="40" letter-spacing="10" fill="#f3e3c2">SEA · AIR · ROAD · WAREHOUSING</text>
+</svg>

@@ -61,20 +61,35 @@ export const focusAreas = [
 // Only details confirmed by Umer or verified from source code. Empty fields are hidden.
 export const projects = [
   {
-    slug: "fintrack",
-    name: "FinTrack",
+    slug: "shipflow",
+    name: "ShipFlow",
     summary:
-      "A personal expense tracking application that helps users manage and organize their expenses.",
-    // Confirmed by Umer: purpose, role and project type. Source not published yet: tech stack pending verification.
-    tags: [],
-    verified: false,
-    image: null,
-    liveUrl: null,
-    repoUrl: null,
-    accent: "violet",
-    features: [],
-    role: "Full-Stack Developer",
+      "A global logistics platform covering Sea, Air and Road freight and Warehousing — a 22-page website with Customer Portal and Admin Dashboard UI in a premium Burgundy + Gold identity.",
+    overview:
+      "ShipFlow is a global logistics website and platform UI designed to make freight services, shipment tracking and quote requests clear and fast for customers. It combines a full-photo Sea/Air/Road/Warehousing hero slideshow, tall display typography and a balanced 50% dark / 50% light Burgundy + Gold theme with realistic, non-repeated imagery across every page. The build was directed section by section against reference layouts, with sitewide alignment, dead-click and responsive checks on mobile, tablet and desktop.",
+    goal: "To give a logistics business one premium, trustworthy platform where customers can explore services, track shipments, request quotes and manage everything from a single portal.",
+    tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "UI Design", "Vercel", "GitHub Pages"],
+    verified: true,
+    image: "https://mrumer8688.github.io/shipflow/assets/hero-slide-sea-v2.jpg",
+    liveUrl: "https://shipflow-phi-two.vercel.app",
+    repoUrl: "https://github.com/mrumer8688/shipflow",
+    caseStudyUrl: "/shipflow-case-study.html",
+    accent: "burgundy",
+    features: [
+      "22 connected pages — Sea, Air, Road and Warehousing services, five Solutions pages, Pricing, Blog, FCL vs LCL, About, Contact, Careers and FAQ",
+      "Full-photo hero slideshow for Sea, Air, Road and Warehousing with heading text that changes in sync with each image",
+      "Tracking experience and a guided six-step Get a Quote journey",
+      "Customer Portal UI — dashboard with graphs and analytics, shipments, quotes, invoices, documents, support chat, calendar, rate calculator, book pickup, rewards, insurance and carbon footprint",
+      "Admin Dashboard UI — live operations, shipments, quote requests, customers, messages, pickup bookings, claims and team management",
+      "Dark/light mode and Urdu/English language switch in the portal and admin",
+      "Scroll animations that replay on re-entry, with cards revealing one by one after each heading",
+      "Fully responsive on mobile, tablet and desktop, with realistic imagery and no repeated images anywhere on the site",
+    ],
+    notes:
+      "Tracking, quote, contact forms and the Portal/Admin data are clearly labelled demo UI until backend integration. The next phase connects Supabase for real logins, database and APIs, followed by final testing and deployment. Reference stats, testimonial and contact details on the site are placeholders, not confirmed business facts.",
+    role: "Front-End Developer / Project Lead — design direction, UX structure, front-end build direction and quality assurance",
     projectType: "Solo project (independently developed)",
+    shots: ["https://mrumer8688.github.io/shipflow/assets/hero-slide-sea-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-air-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-road-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-warehouse-v2.jpg"],
   },
   {
     slug: "apex-velocity",

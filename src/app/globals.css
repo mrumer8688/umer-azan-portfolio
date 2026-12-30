@@ -818,7 +818,8 @@ html.js-motion .fold-text-piece {
 }
 .svc-head span { display: block; }
 .svc-intro p { max-width: 24rem; font-size: var(--fs-body); line-height: 1.6; color: var(--color-muted); border-left: 2px solid var(--color-orange); padding-left: 1.25rem; }
-.svc-grid { display: grid; gap: 1.25rem; margin-top: clamp(3rem, 6vw, 5rem); }
+/* Equal rows: every service card is the same height, whatever its text length */
+.svc-grid { display: grid; grid-auto-rows: 1fr; gap: 1.25rem; margin-top: clamp(3rem, 6vw, 5rem); }
 .svc-card {
   position: relative;
   display: flex;
@@ -887,7 +888,6 @@ html.js-motion .fold-text-piece {
   .svc-intro { padding-bottom: 0.9rem; }
   .svc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .svc-slot-1 .svc-card { min-height: 36rem; }
-  .svc-slot-3 { margin-left: clamp(0rem, 6vw, 6rem); }
 }
 
 /* ---------- Editorial project showcases ---------- */

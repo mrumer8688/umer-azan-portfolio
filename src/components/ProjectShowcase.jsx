@@ -13,12 +13,12 @@ const pad = (n) => String(n).padStart(2, "0");
 /**
  * Each project gets its own look inside the same system:
  *  - Apex Velocity: dark stage with real screenshots of the running app.
- *  - FinTrack: solid orange panel with ring motif.
+ *  - ShipFlow: dark stage with its Burgundy + Gold cover artwork.
  *  - Rankify: cream panel with a rising-steps motif.
- * The FinTrack and Rankify panels are purely typographic: no invented screens or numbers.
+ * The Rankify panel is purely typographic: no invented screens or numbers.
  */
 const identity = {
-  fintrack: { theme: "is-orange", tagline: "Personal expense tracking" },
+  shipflow: { theme: "is-dark", tagline: "Global logistics platform" },
   "apex-velocity": { theme: "is-dark", tagline: "Automotive showcase web app" },
   rankify: { theme: "is-cream", tagline: "SEO management platform concept" },
 };
@@ -91,14 +91,14 @@ export default function ProjectShowcase() {
                 </div>
                 <div className="ps-name-wrap">
                   <h3 id={`ps-${p.slug}`} className="ps-name" style={{ "--len": Math.max(...p.name.split(" ").map((w) => w.length)), "--full": p.name.length }}>
-                    <Link href={`/projects/${p.slug}`} className="hover:text-orange">
+                    <Link href={p.caseStudyUrl ?? `/projects/${p.slug}`} className="hover:text-orange">
                       {p.name}
                     </Link>
                   </h3>
                 </div>
                 <div className="ps-row">
                   <div className="ps-visual" data-gl-mobile={p.slug === "apex-velocity" ? "/images/projects/apex-velocity-mobile.webp" : undefined}>
-                    <Link href={`/projects/${p.slug}`} tabIndex={-1} aria-hidden className="block">
+                    <Link href={p.caseStudyUrl ?? `/projects/${p.slug}`} tabIndex={-1} aria-hidden className="block">
                       <Preview p={p} />
                     </Link>
                   </div>
@@ -117,7 +117,7 @@ export default function ProjectShowcase() {
                     </ul>
                     <div className="mt-8 flex flex-wrap gap-2.5">
                       <ProjectLinks project={p} />
-                      <Link href={`/projects/${p.slug}`} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
+                      <Link href={p.caseStudyUrl ?? `/projects/${p.slug}`} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
                         Case Study <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                         <span className="sr-only">: {p.name}</span>
                       </Link>
