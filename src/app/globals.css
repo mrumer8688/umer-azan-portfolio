@@ -1460,3 +1460,14 @@ html.webgl-hero .hero-letters:not(.hero-letters-ghost) .hero-ch { color: transpa
   animation: hero-caret 0.9s steps(1) infinite;
 }
 @keyframes hero-caret { 50% { opacity: 0; } }
+
+/* VELMONT featured layout: single photo left, real detail right, no vibration */
+.pd-single{position:absolute;inset:0;display:block;overflow:hidden;border-radius:1rem}
+.pd-art img{animation:none!important;transform:none!important;transition:none!important}
+.pd-detail{margin-top:1rem;display:grid;gap:.45rem;font-size:.92rem;line-height:1.5;color:var(--soft)}
+.pd-detail li{list-style:none}
+@media(min-width:1024px){
+  .pd-card.is-velmont .pd-body{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  .pd-card.is-velmont .pd-art{order:-1;margin:1.25rem 0 1.25rem 1.25rem;border-radius:1rem;min-height:30rem}
+  .pd-card.is-velmont .pd-text{padding-left:2.25rem;padding-right:2.75rem}
+}

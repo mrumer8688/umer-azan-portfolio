@@ -95,7 +95,7 @@ export const projects = [
     slug: "velmont",
     name: "VELMONT",
     summary:
-      "A luxury fashion e-commerce website uniting Pakistani and European collections in one online store — “Two Traditions. One Elegance.” in an ivory, navy-black and amber identity with a gold V logo.",
+      "Luxury fashion e-commerce — Pakistani and European collections in one store. Two Traditions. One Elegance.",
     overview:
       "VELMONT is a complete luxury fashion online store website built around two separate collections — Pakistani and European — under one premium identity. It combines a full-photo six-slide hero (Pakistani Heritage, European Classics, Vintage Tradition, Royal Sherwani, plus Emerald Lehenga and Maroon Bridal Pakistani-culture slides), tall display typography, realistic non-repeated model photography and a full shopping experience with search, filters, wishlist, quick-view, USD/PKR toggle and cart. The build was directed section by section against reference layouts, with sitewide alignment, image-cropping and responsive checks on mobile, tablet and desktop.",
     goal: "To give a luxury fashion brand one premium online store where Pakistani heritage and European elegance sit side by side, each with its own collections, while shopping stays simple and fast on any screen.",

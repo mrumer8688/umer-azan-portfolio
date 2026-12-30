@@ -43,6 +43,13 @@ const identity = {
 };
 
 function Art({ p, id }) {
+  if (p.slug === "velmont") {
+    return (
+      <span className="pd-single">
+        <Image src="/images/projects/velmont-poster.svg" alt="VELMONT luxury fashion e-commerce" fill quality={90} sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover object-center" />
+      </span>
+    );
+  }
   if (id.shot) {
     return (
       <>
@@ -91,7 +98,7 @@ export default function ProjectShowcase() {
               const id = identity[p.slug] ?? { theme: "is-graphite", tagline: "" };
               const href = p.caseStudyUrl ?? `/projects/${p.slug}`;
               return (
-                <li key={p.slug} className={`pd-card ${id.theme}`} style={{ "--i": i }}>
+                <li key={p.slug} className={`pd-card ${id.theme} ${p.slug === "velmont" ? "is-velmont" : ""}`} style={{ "--i": i }}>
                   <div className="pd-tab" aria-hidden>
                     <span className="pd-tab-name">{p.name}</span>
                     <span className="pd-tab-tag">{pad(i + 1)} · {id.tagline}</span>
@@ -110,6 +117,13 @@ export default function ProjectShowcase() {
                       </div>
                       <div>
                         <p className="pd-summary">{p.summary}</p>
+                        {p.slug === "velmont" && (
+                          <ul className="pd-detail">
+                            <li>Pakistani + European collections · 191 pieces · 14 categories</li>
+                            <li>Shop, cart, wishlist, search &amp; filters · USD/PKR · Urdu · Dark mode</li>
+                            <li>Gift Cards, FAQ &amp; Contact · Demo checkout · Front-End Developer</li>
+                          </ul>
+                        )}
                         <ul className="pd-tags" aria-label="Technologies">
                           {p.verified ? (
                             p.tags.map((t) => (
