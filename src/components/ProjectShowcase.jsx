@@ -112,7 +112,7 @@ export default function ProjectShowcase() {
                           <span>{id.meta ?? [p.role, p.projectType].filter(Boolean).join(" · ")}</span>
                         </div>
                         <h3 id={`ps-${p.slug}`} className="pd-name" style={{ "--len": Math.max(...p.name.split(" ").map((w) => w.length)) }}>
-                          <Link href={href}>{p.name}</Link>
+                          <a href={href}>{p.name}</a>
                         </h3>
                       </div>
                       <div>
@@ -135,16 +135,16 @@ export default function ProjectShowcase() {
                         </ul>
                         <div className="pd-links">
                           <ProjectLinks project={p} />
-                          <Link href={href} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
+                          <a href={href} className="btn btn-ghost !min-h-[44px] sm:!min-h-[38px] !px-3.5 !text-[0.8rem]">
                             Case Study <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                             <span className="sr-only">: {p.name}</span>
-                          </Link>
+                          </a>
                         </div>
                       </div>
                     </div>
-                    <Link href={href} tabIndex={-1} aria-hidden className="pd-art">
+                    <a href={href} tabIndex={-1} aria-hidden className="pd-art">
                       <Art p={p} id={id} />
-                    </Link>
+                    </a>
                   </article>
                 </li>
               );
