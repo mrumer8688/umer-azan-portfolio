@@ -77,10 +77,7 @@ export default function ProjectDeck({ children, count }) {
         if (i === 0) return;
         const at = i * (RISE + HOLD) - RISE;
         tl.fromTo(card, { y: () => window.innerHeight }, { y: 0, duration: RISE, ease: "power2.out" }, at);
-        const back = card.querySelector(".pd-back");
-        if (back) tl.fromTo(back, { y: 90 }, { y: 0, duration: 0.6, ease: "power2.out" }, at + RISE * 0.45);
-        const shot = card.querySelector(".pd-shot");
-        if (shot) tl.fromTo(shot, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, at + RISE * 0.7);
+        // Cover images stay still (no vibration / re-animation on scroll).
         // every card already in the stack steps back once more
         for (let k = 0; k < i; k++) tl.to(cards[k], { scale: 1 - (i - k) * 0.035, duration: RISE, ease: "power1.inOut" }, at);
         const prev = cards[i - 1];
