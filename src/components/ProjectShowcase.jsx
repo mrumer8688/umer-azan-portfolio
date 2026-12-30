@@ -36,8 +36,8 @@ const identity = {
     theme: "is-navy",
     tagline: "Luxury fashion e-commerce",
     meta: "Front-End Developer · Solo project",
-    back: "/images/projects/velmont-poster.svg",
-    shot: "/images/projects/velmont-poster.svg",
+    back: "/images/projects/velmont-flatlay.svg",
+    shot: "/images/projects/velmont-flatlay.svg",
   },
   rankify: { theme: "is-cream", tagline: "SEO management platform concept", meta: "Full-Stack Developer · Solo project · SaaS concept" },
 };
@@ -46,7 +46,7 @@ function Art({ p, id }) {
   if (p.slug === "velmont") {
     return (
       <span className="pd-single">
-        <Image src="/images/projects/velmont-poster.svg" alt="VELMONT luxury fashion e-commerce" fill quality={90} sizes="(min-width: 1024px) 50vw, 90vw" className="object-cover object-center" />
+        <Image src="/images/projects/velmont-flatlay.svg" alt="VELMONT luxury fashion e-commerce" fill quality={90} sizes="(min-width: 1024px) 50vw, 90vw" className="object-contain object-center" />
       </span>
     );
   }
