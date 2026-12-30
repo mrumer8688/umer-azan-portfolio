@@ -77,8 +77,8 @@ export default function ProjectDeck({ children, count }) {
         if (i === 0) return;
         const at = i * (RISE + HOLD) - RISE;
         tl.fromTo(card, { y: () => window.innerHeight }, { y: 0, duration: RISE, ease: "power2.out" }, at);
-        const photo = card.querySelector(".pd-photo");
-        if (photo) tl.fromTo(photo, { scale: 1.18 }, { scale: 1, duration: RISE + HOLD * 0.5, ease: "power1.out" }, at);
+        const back = card.querySelector(".pd-back");
+        if (back) tl.fromTo(back, { y: 90 }, { y: 0, duration: 0.6, ease: "power2.out" }, at + RISE * 0.45);
         const shot = card.querySelector(".pd-shot");
         if (shot) tl.fromTo(shot, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, at + RISE * 0.7);
         // every card already in the stack steps back once more

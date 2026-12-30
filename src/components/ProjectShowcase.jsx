@@ -12,8 +12,9 @@ const pad = (n) => String(n).padStart(2, "0");
 
 /**
  * Each project is one large card with its own colour and artwork:
- *  - ShipFlow: burgundy, its port photo and a real screenshot of its tracking page.
- *  - Apex Velocity: graphite, a car from the app and a real screenshot of its home page.
+ *  - ShipFlow: burgundy, real screenshots of its tracking and sea freight pages.
+ *  - Apex Velocity: graphite, real screenshots of its home page and gallery.
+ *    (All captured at 2x from the public repos, so they stay sharp on high-density screens.)
  *  - Rankify: cream, purely typographic (its intended scope). No invented screens or numbers.
  */
 const identity = {
@@ -21,28 +22,28 @@ const identity = {
     theme: "is-burgundy",
     tagline: "Global logistics platform",
     meta: "Front-End Developer / Project Lead · Solo project",
-    photo: "/images/projects/shipflow-port.webp",
+    back: "/images/projects/shipflow-sea-freight.webp",
     shot: "/images/projects/shipflow-tracking.webp",
   },
   "apex-velocity": {
     theme: "is-graphite",
     tagline: "Automotive showcase web app",
-    photo: "/images/projects/apex-velocity-car.webp",
-    shot: "/images/projects/apex-velocity-hero.webp",
+    back: "/images/projects/apex-velocity-gallery.webp",
+    shot: "/images/projects/apex-velocity-home.webp",
   },
   rankify: { theme: "is-cream", tagline: "SEO management platform concept", meta: "Full-Stack Developer · Solo project · SaaS concept" },
 };
 
 function Art({ p, id }) {
-  if (id.photo) {
+  if (id.shot) {
     return (
       <>
-        <Image src={id.photo} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="pd-photo object-cover" />
-        {id.shot && (
-          <span className="pd-shot">
-            <Image src={id.shot} alt="" fill sizes="(min-width: 1024px) 26vw, 45vw" className="object-cover object-top" />
-          </span>
-        )}
+        <span className="pd-screen pd-back">
+          <Image src={id.back} alt="" fill quality={90} sizes="(min-width: 1024px) 45vw, 85vw" className="object-cover object-top" />
+        </span>
+        <span className="pd-screen pd-shot">
+          <Image src={id.shot} alt="" fill quality={90} sizes="(min-width: 1024px) 45vw, 85vw" className="object-cover object-top" />
+        </span>
       </>
     );
   }

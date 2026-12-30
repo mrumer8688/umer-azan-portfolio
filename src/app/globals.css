@@ -933,20 +933,25 @@ html.js-motion .fold-text-piece {
 .pd-links { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.25rem; }
 .is-cream .chip, .is-cream .btn-ghost { color: var(--color-bg); border-color: rgba(11, 8, 7, 0.4); background: transparent; }
 .pd-art { position: relative; display: block; overflow: hidden; min-height: 13rem; flex: 1 1 13rem; }
-.pd-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--card), transparent 35%); pointer-events: none; }
-.pd-shot {
-  position: absolute; z-index: 1; right: 1rem; bottom: 1rem; width: 44%; aspect-ratio: 16 / 10; overflow: hidden;
-  border-radius: 0.6rem; border: 1px solid rgba(232, 215, 195, 0.4); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+.pd-card:not(.is-cream) .pd-art { container: pd-art / size; background: radial-gradient(90% 80% at 75% 30%, var(--glow), transparent 75%); }
+.pd-card.is-burgundy { --glow: #8a2338; }
+.pd-card.is-graphite { --glow: #1f4a55; }
+/* Two whole screens, sized from the room there is: the second one looks out from behind the first */
+.pd-screen {
+  --w: min(90cqw, 100cqh * 1.02); position: absolute; width: var(--w); aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: 0.75rem; border: 1px solid rgba(232, 215, 195, 0.28); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
-/* Little room left for the artwork (small phones): no screenshot, scope as running text */
+.pd-back { right: 5cqw; top: 7cqh; width: calc(var(--w) * 0.86); }
+.pd-shot { left: calc((95cqw - var(--w)) / 2); bottom: 7cqh; }
+/* Little room left for the artwork (small phones): one screenshot, scope as running text */
 @container pd-art (max-height: 9rem) {
-  .pd-shot { display: none; }
+  .is-stack .pd-back { display: none; }
+  .is-stack .pd-shot { left: 6cqw; width: 88cqw; top: 0.9rem; bottom: auto; }
   .is-stack .pd-scope { flex-flow: row wrap; align-content: center; justify-content: flex-start; gap: 0 0.75rem; padding: 0.5rem 1.25rem; }
   .is-stack .pd-scope-label { width: 100%; margin: 0; font-size: 0.625rem; }
   .is-stack .pd-scope-item { font-size: 0.875rem; border: 0; padding: 0; }
 }
 .is-cream .pd-art { background: var(--color-orange); color: var(--color-bg); min-height: 0; }
-.is-cream .pd-art::after { display: none; }
 .pd-scope { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: clamp(1.25rem, 3vw, 2.75rem); container-type: size; min-height: 14rem; }
 .pd-scope-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.6em; }
 .pd-scope-item { font-family: var(--font-display); text-transform: uppercase; line-height: 1.12; font-size: min(8cqi, 12.5cqb); padding-block: 0.08em; border-top: 1px solid rgba(11, 8, 7, 0.3); }
@@ -955,9 +960,9 @@ html.js-motion .fold-text-piece {
   .pd-text { padding: clamp(1.5rem, 4.5svh, 2.75rem) 0 clamp(1.5rem, 4.5svh, 2.75rem) 2.75rem; }
   .pd-art { min-height: 30rem; }
   .is-cream .pd-art { margin-left: 2.5rem; }
-  .pd-art::after { background: linear-gradient(90deg, var(--card), transparent 32%); }
-  .pd-shot { right: 2rem; bottom: 2rem; width: min(46%, 21rem); }
   .is-stack .pd-art { min-height: 0; }
+  /* a set height, so the screens (sized from it) always have something to measure */
+  .pd:not(.is-stack) .pd-card:not(.is-cream) .pd-art { height: 30rem; align-self: center; }
 }
 
 .pd.is-stack {
