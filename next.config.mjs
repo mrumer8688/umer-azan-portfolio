@@ -5,6 +5,7 @@ const isStatic = process.env.STATIC_EXPORT === "1";
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    qualities: [75, 90],
     remotePatterns: [{ protocol: "https", hostname: "mrumer8688.github.io", pathname: "/shipflow/assets/**" }],
   },
   ...(isStatic
