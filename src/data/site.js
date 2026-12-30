@@ -92,6 +92,36 @@ export const projects = [
     shots: ["https://mrumer8688.github.io/shipflow/assets/hero-slide-sea-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-air-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-road-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-warehouse-v2.jpg"],
   },
   {
+    slug: "velmont",
+    name: "VELMONT",
+    summary:
+      "A luxury fashion e-commerce website uniting Pakistani and European collections in one online store — “Two Traditions. One Elegance.” in an ivory, navy-black and amber identity with a gold V logo.",
+    overview:
+      "VELMONT is a complete luxury fashion online store website built around two separate collections — Pakistani and European — under one premium identity. It combines a full-photo six-slide hero (Pakistani Heritage, European Classics, Vintage Tradition, Royal Sherwani, plus Emerald Lehenga and Maroon Bridal Pakistani-culture slides), tall display typography, realistic non-repeated model photography and a full shopping experience with search, filters, wishlist, quick-view, USD/PKR toggle and cart. The build was directed section by section against reference layouts, with sitewide alignment, image-cropping and responsive checks on mobile, tablet and desktop.",
+    goal: "To give a luxury fashion brand one premium online store where Pakistani heritage and European elegance sit side by side, each with its own collections, while shopping stays simple and fast on any screen.",
+    tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "UI Design", "E-Commerce"],
+    verified: true,
+    image: "/images/projects/velmont-cover.svg",
+    liveUrl: null,
+    repoUrl: null,
+    caseStudyUrl: "/velmont-case-study.html",
+    accent: "blue",
+    features: [
+      "Two separate collections in one store — Pakistani (Wedding, Prince Coat & Waistcoat, Party Wear, Kurta, Sherwani, Shalwar Kameez and more) and European (Women, Men, Dresses, Outerwear, Accessories, Sunglasses)",
+      "Full-photo hero slideshow with six slides and heading text that changes in sync with each image, including Emerald Lehenga and Maroon Bridal Pakistani-culture slides",
+      "Complete shop experience — search, category filters, wishlist, quick-view, USD/PKR currency toggle, cart and a clearly demo-labelled online checkout flow",
+      "Home sections for Best Sellers, Sale, New Arrivals, Why Choose Us, Customer Reviews, Journal, Style Gallery and Newsletter",
+      "Story, Lookbook and Runway pages with working Pakistani/European filters and lightbox views",
+      "Gift Cards, FAQ, Contact, Track Order and Size Guide, plus Urdu/English language switch with RTL and Dark/Light mode",
+      "Fully responsive on mobile, tablet and desktop, with realistic model photography, faces and full outfits visible, and no repeated images",
+    ],
+    notes:
+      "Checkout and online transaction are a clearly labelled demo — no real payment is taken and no orders are processed until a backend and payment gateway are connected. Product prices and reviews shown on the site are sample storefront content, not sales or customer results.",
+    role: "Front-End Developer — design direction, UX structure, front-end build direction and quality assurance",
+    projectType: "Solo project (independently developed)",
+    shots: ["/images/projects/velmont-cover.svg", "/images/projects/velmont-european.svg", "/images/projects/velmont-emerald-lehenga.svg", "/images/projects/velmont-maroon-bridal.svg"],
+  },
+  {
     slug: "apex-velocity",
     name: "Apex Velocity",
     summary:

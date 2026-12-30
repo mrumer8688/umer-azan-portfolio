@@ -15,6 +15,7 @@ const pad = (n) => String(n).padStart(2, "0");
  *  - ShipFlow: burgundy, real screenshots of its tracking and sea freight pages.
  *  - Apex Velocity: graphite, real screenshots of its home page and gallery.
  *    (All captured at 2x from the public repos, so they stay sharp on high-density screens.)
+ *  - VELMONT: navy-black/amber, real Pakistani and European collection imagery from the store.
  *  - Rankify: cream, purely typographic (its intended scope). No invented screens or numbers.
  */
 const identity = {
@@ -30,6 +31,13 @@ const identity = {
     tagline: "Automotive showcase web app",
     back: "/images/projects/apex-velocity-gallery.webp",
     shot: "/images/projects/apex-velocity-home.webp",
+  },
+  velmont: {
+    theme: "is-navy",
+    tagline: "Luxury fashion e-commerce",
+    meta: "Front-End Developer · Solo project",
+    back: "/images/projects/velmont-european.svg",
+    shot: "/images/projects/velmont-cover.svg",
   },
   rankify: { theme: "is-cream", tagline: "SEO management platform concept", meta: "Full-Stack Developer · Solo project · SaaS concept" },
 };

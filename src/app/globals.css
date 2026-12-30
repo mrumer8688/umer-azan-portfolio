@@ -911,6 +911,7 @@ html.js-motion .fold-text-piece {
   box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5);
 }
 .pd-card.is-burgundy { --card: #430e1a; }
+.pd-card.is-navy { --card: #0b1620; }
 .pd-card.is-cream { --card: var(--color-cream); --ink: var(--color-bg); --soft: rgba(11, 8, 7, 0.74); }
 .pd-tab {
   position: absolute; inset: 0 0 auto; height: var(--tab, 3.25rem); padding-inline: clamp(1.25rem, 3vw, 2.75rem);
@@ -936,6 +937,7 @@ html.js-motion .fold-text-piece {
 .pd-card:not(.is-cream) .pd-art { container: pd-art / size; background: radial-gradient(90% 80% at 75% 30%, var(--glow), transparent 75%); }
 .pd-card.is-burgundy { --glow: #8a2338; }
 .pd-card.is-graphite { --glow: #1f4a55; }
+.pd-card.is-navy { --glow: #8a5a12; }
 /* Two whole screens, sized from the room there is: the second one looks out from behind the first */
 .pd-screen {
   --w: min(90cqw, 100cqh * 1.02); position: absolute; width: var(--w); aspect-ratio: 16 / 10; overflow: hidden;
