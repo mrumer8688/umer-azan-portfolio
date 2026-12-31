@@ -1177,7 +1177,7 @@ html.js-motion .fold-text-piece {
   text-align: center; font-size: 0.95rem; color: var(--color-cream);
 }
 
-/* portfolio: closing word in dark chrome. This is the plain version (no WebGL2); chromeWord.js draws the live one over it. */
+/* portfolio: closing word in polished theme orange. This is the plain version (no WebGL2); chromeWord.js draws the live one over it. */
 .fo-mark {
   position: relative; container-type: inline-size;
   margin: clamp(1.5rem, 3vw, 2.5rem) auto 0; max-width: 112rem; width: calc(100% - 1.5rem);
@@ -1187,7 +1187,7 @@ html.js-motion .fold-text-piece {
   position: relative; display: block; margin: 0; height: 0.95em;
   font-family: var(--font-wordmark), "Helvetica Neue", Arial, sans-serif; font-weight: 700; white-space: nowrap; text-align: center;
   font-size: calc(100cqi / 4.06); line-height: 0.95; letter-spacing: 0.003em; font-kerning: none;
-  background-image: linear-gradient(180deg, #5c5758 10%, #333439 36%, #202126 60%, rgba(11, 8, 7, 0) 96%);
+  background-image: linear-gradient(180deg, #f36b18 10%, #c75110 40%, #6e2a09 66%, rgba(11, 8, 7, 0) 96%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   will-change: transform;
 }

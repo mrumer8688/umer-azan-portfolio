@@ -11,7 +11,7 @@ const WORD = "portfolio";
 
 /**
  * Closing "portfolio" wordmark. It arrives as before (particles gather, the word stands up as the footer
- * scrolls in). Once there it is dark chrome: a hairline rim with moving glints, and a liquid shape under
+ * scrolls in). Once there it is polished metal in the site's orange: a hairline rim with moving glints, and a liquid shape under
  * the pointer that empties the letters into outlines (see chromeWord.js). Phones have no pointer, so the
  * shape drifts across by itself and follows a finger. With reduced motion the word is still.
  * Decorative (the word repeats the page's purpose), so it is hidden from assistive tech.

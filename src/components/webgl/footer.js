@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  * PORTFOLIO from particles (WebGL Phase E). As the footer scrolls in, a cloud of warm particles
  * flies together and settles into the exact shape of the footer's portfolio word (sampled from the
  * word drawn in its own font). When it has formed, the real text fades in under it
- * (sharp dark chrome, see footer/chromeWord.js) and the particles dissolve. Scrolling up scatters it.
+ * (sharp polished orange, see footer/chromeWord.js) and the particles dissolve. Scrolling up scatters it.
  */
 export function startFooterWord(addLayer, budget) {
   const mark = document.querySelector("footer .fo-mark");

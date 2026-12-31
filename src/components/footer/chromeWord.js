@@ -1,7 +1,7 @@
 /**
- * Draws the closing "portfolio" word as dark chrome on its own small WebGL2 canvas:
- *  - fill: near-black metal, lighter at the top and to the right, sinking into the page at the bottom
- *  - rim: a hairline around every letter, with glints that travel as the light slowly turns
+ * Draws the closing "portfolio" word as polished metal in the site's orange on its own small WebGL2 canvas:
+ *  - fill: the theme orange, brighter at the top and to the right, sinking into the page at the bottom
+ *  - rim: a light orange hairline around every letter, with cream glints that travel as the light slowly turns
  *  - hover: a soft liquid shape follows the pointer and empties the letters into a double outline
  * All shapes come from one signed distance field of the word, so the lines stay sharp at any size.
  * Returns null when WebGL2 is missing; the CSS version of the word then stays as it is.
@@ -62,12 +62,12 @@ void main(){
   float y = (p.y - (uBase - 0.73 * uFont)) / (0.73 * uFont);   // 0 = top of the tall letters, 1 = baseline
 
   // metal
-  vec3 c = mix(vec3(0.365, 0.345, 0.345), vec3(0.200, 0.203, 0.226), smoothstep(0.0, 0.34, y));
-  c = mix(c, vec3(0.146, 0.150, 0.172), smoothstep(0.30, 0.62, y));
-  c = mix(c, vec3(0.046, 0.040, 0.044), smoothstep(0.58, 1.0, y));
-  c *= mix(0.62, 1.0, smoothstep(0.12, 0.62, x));
+  vec3 c = mix(vec3(0.953, 0.420, 0.094), vec3(0.780, 0.318, 0.062), smoothstep(0.0, 0.36, y));   // site orange #F36B18
+  c = mix(c, vec3(0.430, 0.165, 0.036), smoothstep(0.30, 0.66, y));
+  c = mix(c, vec3(0.070, 0.040, 0.026), smoothstep(0.58, 1.0, y));
+  c *= mix(0.72, 1.0, smoothstep(0.08, 0.6, x));
   float strip = (1.0 - smoothstep(-1.0, 1.0, liquid(p))) * step(t, bevel() + 1.0);
-  c += strip * 0.035 * (1.0 - smoothstep(0.55, 1.0, y));
+  c += vec3(1.0, 0.55, 0.25) * strip * 0.05 * (1.0 - smoothstep(0.55, 1.0, y));
 
   // light on the edge
   vec2 e = vec2(1.6, 0.0);
@@ -78,10 +78,10 @@ void main(){
   float w = clamp(uFont * 0.0032, 0.8, 1.4);
   float rim = 1.0 - smoothstep(w - aa, w + aa, s);
   float low = 1.0 - smoothstep(0.55, 1.12, y) * 0.86;
-  float base = mix(0.38, 0.62, smoothstep(0.1, 0.6, x));
-  vec3 line = mix(vec3(0.80, 0.81, 0.84) * base, vec3(1.0), glint) * low;
+  float base = mix(0.72, 0.98, smoothstep(0.1, 0.6, x));
+  vec3 line = mix(vec3(1.0, 0.60, 0.33) * base, vec3(1.0, 0.93, 0.85), glint) * low;
   c = mix(c, max(c, line), rim);
-  c += exp(-max(s, 0.0) / (w * 2.2)) * glint * 0.30 * low * (1.0 - rim);
+  c += vec3(1.0, 0.80, 0.62) * exp(-max(s, 0.0) / (w * 2.2)) * glint * 0.30 * low * (1.0 - rim);
 
   float fade = 1.0 - smoothstep(0.74, 1.0 + (uSize.y - uBase) / (0.73 * uFont), y);
   float al = cover * fade;
