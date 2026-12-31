@@ -2,14 +2,15 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "./motion";
+import { drawWord } from "../footer/chromeWord";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
  * PORTFOLIO from particles (WebGL Phase E). As the footer scrolls in, a cloud of warm particles
- * flies together and settles into the exact shape of the footer's PORTFOLIO word (sampled from the
- * word drawn in the page's own Anton font). When it has formed, the real text fades in under it
- * (so it stays sharp, with its light sweep) and the particles dissolve. Scrolling up scatters it.
+ * flies together and settles into the exact shape of the footer's portfolio word (sampled from the
+ * word drawn in its own font). When it has formed, the real text fades in under it
+ * (sharp polished orange, see footer/chromeWord.js) and the particles dissolve. Scrolling up scatters it.
  */
 export function startFooterWord(addLayer, budget) {
   const mark = document.querySelector("footer .fo-mark");
@@ -40,7 +41,7 @@ export function startFooterWord(addLayer, budget) {
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
         gl_PointSize = uSize * uPx * mix(2.2, 1.0, k);
-        vA = mix(0.35, 1.0, k) * (1.0 - smoothstep(0.9, 1.0, uP) * 0.85);
+        vA = mix(0.35, 1.0, k) * (1.0 - smoothstep(0.9, 1.0, uP));
         vShade = aShade;
       }`,
     fragmentShader: `
@@ -61,8 +62,6 @@ export function startFooterWord(addLayer, budget) {
     const r = word.getBoundingClientRect();
     word.style.transform = prev;
     box = { left: r.left, top: r.top + window.scrollY, w: r.width, h: r.height };
-    const cs = getComputedStyle(word);
-    const fs = parseFloat(cs.fontSize);
     const W = Math.ceil(r.width);
     const H = Math.ceil(r.height);
     if (W < 10 || H < 10) return;
@@ -70,16 +69,7 @@ export function startFooterWord(addLayer, budget) {
     c.width = W;
     c.height = H;
     const g = c.getContext("2d", { willReadFrequently: true });
-    g.fillStyle = "#fff";
-    g.font = `400 ${fs}px ${cs.fontFamily}`;
-    g.textAlign = "center";
-    g.textBaseline = "alphabetic";
-    // baseline: padding-top 0.06em + Anton ascent within line-height .86 (same maths as the hero)
-    const asc = 2409 / 2048;
-    const content = (2409 + 674) / 2048;
-    const base = 0.06 * fs + (0.86 * fs - content * fs) / 2 + asc * fs;
-    g.letterSpacing = `${0.01 * fs}px`;
-    g.fillText((word.firstChild?.textContent ?? "PORTFOLIO").trim().toUpperCase(), W / 2, base);
+    drawWord(g, word);
     const data = g.getImageData(0, 0, W, H).data;
     // fade with the word's own gradient: only the upper ~70% of the letters is solid
     const cand = [];
@@ -116,7 +106,7 @@ export function startFooterWord(addLayer, budget) {
     uniforms.uSize.value = Math.max(1.6, step * 0.9);
   };
   // fonts must be ready to sample the real letter shapes
-  document.fonts.ready.then(build);
+  document.fonts.load(`700 100px ${getComputedStyle(word).fontFamily}`, word.dataset.word).catch(() => {}).then(build);
   ScrollTrigger.addEventListener("refresh", build);
   document.documentElement.classList.add("webgl-footer");
 

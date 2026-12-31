@@ -14,8 +14,6 @@ const quickLinks = [
 ];
 // Same titles as the three cards in the Services section (keep the two in step).
 const serviceList = ["Front-End Development", "Web Application Development", "Full-Stack Development (MERN)"];
-// From package.json: next, react, tailwindcss.
-const builtWith = ["Next.js", "React", "Tailwind"];
 
 export default function Footer({ onHome = true }) {
   const href = (id) => (onHome ? `#${id}` : `/#${id}`);
@@ -65,22 +63,6 @@ export default function Footer({ onHome = true }) {
 
         <div className="fo-bottom">
           <p className="fo-copyright">© {new Date().getFullYear()} Umer Azan. All rights reserved.</p>
-          <p className="fo-brand">Umer.Azan</p>
-          <p className="fo-built">
-            Built with{" "}
-            {builtWith.map((t, i) => (
-              <span key={t}>
-                {i > 0 && (
-                  <span aria-hidden className="fo-x">
-                    {" "}
-                    ×{" "}
-                  </span>
-                )}
-                {i > 0 && <span className="sr-only">, </span>}
-                {t}
-              </span>
-            ))}
-          </p>
         </div>
       </div>
 
