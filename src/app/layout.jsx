@@ -21,6 +21,14 @@ const manrope = localFont({
   variable: "--font-manrope",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
+// Inter Tight Bold, only the letters of the closing "portfolio" word (2 KB), loaded when that word needs it.
+const wordmark = localFont({
+  src: [{ path: "./fonts/inter-tight-700-portfolio.woff2", weight: "700", style: "normal" }],
+  display: "swap",
+  preload: false,
+  variable: "--font-wordmark",
+  adjustFontFallback: false,
+});
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -56,7 +64,7 @@ export default function RootLayout({ children }) {
     sameAs: site.socials.map((s) => s.url).filter(Boolean),
   };
   return (
-    <html lang="en" className={`${manrope.variable} ${anton.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${anton.variable} ${wordmark.variable}`} suppressHydrationWarning>
       <head>
         {/* Progressive enhancement: entrance animations may hide content only when JS runs.
             If the app has not started within 6s, the class is removed and everything shows. */}
