@@ -12,30 +12,20 @@ const pad = (n) => String(n).padStart(2, "0");
 
 /**
  * Each project is a picture on a gallery wall with its text beside it:
- *  - ShipFlow, Apex Velocity: real screenshots, captured at 2x so they stay sharp.
+ *  - ShipFlow, Apex Velocity, Rankify: real screenshots, captured at 2x so they stay sharp.
  *  - VELMONT: its flat-lay artwork, shown whole.
- *  - Rankify: its intended scope as a printed sheet. No invented screens or numbers.
  */
 const identity = {
   shipflow: { meta: "Front-End Developer / Project Lead · Solo project", shot: "/images/projects/shipflow-sea-freight.webp" },
   velmont: { meta: "Front-End Developer · Solo project", shot: "/images/projects/velmont-flatlay.svg", ratio: "1600 / 1067" },
   "apex-velocity": { shot: "/images/projects/apex-velocity-home.webp" },
-  rankify: { meta: "Full-Stack Developer · Solo project · SaaS concept" },
+  rankify: { meta: "Full-Stack Developer · Solo project", shot: "/images/projects/rankify-home.webp" },
 };
 
-function Picture({ p, id }) {
+function Picture({ id }) {
   return (
-    <span className={`pg-frame ${id.shot ? "" : "has-scope"}`} style={{ "--ar": id.ratio }}>
-      {id.shot ? (
-        <Image src={id.shot} alt="" fill quality={90} sizes="(min-width: 1024px) 62vw, 92vw" className="object-cover object-top" />
-      ) : (
-        <span className="pg-scope">
-          <span className="pg-scope-label">Intended scope</span>
-          {(p.plannedScope ?? []).slice(0, 6).map((x) => (
-            <span key={x} className="pg-scope-item">{x}</span>
-          ))}
-        </span>
-      )}
+    <span className="pg-frame" style={{ "--ar": id.ratio }}>
+      <Image src={id.shot} alt="" fill quality={90} sizes="(min-width: 1024px) 62vw, 92vw" className="object-cover object-top" />
     </span>
   );
 }
@@ -70,7 +60,7 @@ export default function ProjectShowcase() {
               <li key={p.slug} data-i={i} className={`pg-item ${i % 2 ? "is-right" : ""}`}>
                 <div className="pg-in">
                   <a href={href} tabIndex={-1} aria-hidden className="pg-art">
-                    <Picture p={p} id={id} />
+                    <Picture id={id} />
                   </a>
                   <article aria-labelledby={`ps-${p.slug}`} className="pg-label">
                     <span className="pg-num">{pad(i + 1)}</span>
@@ -111,7 +101,7 @@ export default function ProjectShowcase() {
         {projects.map((p, i) => (
           <div key={p.slug} data-i={i} aria-hidden className={`pg-mirror ${i % 2 ? "is-right" : ""}`}>
             <div className="pg-in">
-              <Picture p={p} id={identity[p.slug] ?? {}} />
+              <Picture id={identity[p.slug] ?? {}} />
             </div>
           </div>
         ))}

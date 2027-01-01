@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }) {
   const hasLinks = Boolean(project.liveUrl || project.repoUrl);
   const pending = [
     !project.image && "screenshots",
-    project.features.length === 0 && !project.plannedScope?.length && "key features",
+    project.features.length === 0 && "key features",
     !project.role && "my role on the project",
   ].filter(Boolean);
   const jsonLd = {
@@ -85,10 +85,10 @@ export default async function ProjectPage({ params }) {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={shot}
-                      alt={`${project.name} — ${["Air freight", "Road freight", "Warehousing"][i] ?? "project"} view`}
+                      alt={`${project.name} — ${project.shotAlts?.[i] ?? `screen ${i + 2}`}`}
                       fill
                       sizes="(min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition duration-700 group-hover:scale-105"
+                      className="object-cover object-top transition duration-700 group-hover:scale-105"
                     />
                   </div>
                 </div>
@@ -104,19 +104,6 @@ export default async function ProjectPage({ params }) {
                 <p className="mt-3 leading-relaxed text-muted">
                   <span className="font-semibold text-white">Goal:</span> {project.goal}
                 </p>
-              )}
-              {project.plannedScope && project.plannedScope.length > 0 && project.features.length === 0 && (
-                <>
-                  <h2 className="mt-8 t-h4 text-white">Key Features</h2>
-                  <p className="mt-2 text-sm text-white/60">As a concept, {project.name} is designed around these areas:</p>
-                  <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key features (concept scope)">
-                    {project.plannedScope.map((s) => (
-                      <li key={s} className="chip !text-[0.8rem]">
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </>
               )}
               {project.features.length > 0 && (
                 <>

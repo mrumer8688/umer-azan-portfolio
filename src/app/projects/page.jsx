@@ -8,7 +8,7 @@ import { projects } from "@/data/site";
 
 export const metadata = {
   title: "Projects",
-  description: "Featured projects by Umer Azan: ShipFlow, Apex Velocity and Rankify.",
+  description: "Featured projects by Umer Azan: ShipFlow, VELMONT, Apex Velocity and Rankify.",
   alternates: { canonical: "/projects" },
 };
 

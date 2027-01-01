@@ -90,6 +90,7 @@ export const projects = [
     role: "Front-End Developer / Project Lead — design direction, UX structure, front-end build direction and quality assurance",
     projectType: "Solo project (independently developed)",
     shots: ["https://mrumer8688.github.io/shipflow/assets/hero-slide-sea-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-air-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-road-v2.jpg", "https://mrumer8688.github.io/shipflow/assets/hero-slide-warehouse-v2.jpg"],
+    shotAlts: ["Air freight view", "Road freight view", "Warehousing view"],
   },
   {
     slug: "velmont",
@@ -156,32 +157,36 @@ export const projects = [
     slug: "rankify",
     name: "Rankify",
     summary:
-      "An all-in-one SEO management platform concept that brings multiple SEO tools and workflows into one centralized application.",
+      "An SEO workspace that crawls a website, runs 52 documented checks, scores it and shows what to fix first. No sign-in needed.",
     overview:
-      "Rankify is an all-in-one SEO management platform concept designed to bring multiple search engine optimization tools and workflows into one centralized application. It aims to help users manage website SEO, perform SEO audits, research keywords, analyze backlinks, optimize website content and monitor search engine visibility through a unified dashboard.",
+      "Rankify is a full-stack SEO platform. Enter a website address and it runs a real crawl, checks the pages it finds, gives the site a score from 0 to 100 with a grade, and lists the issues in order of severity with a clear fix for each one. Every visitor gets a private guest workspace, so the tools work without creating an account.",
     goal: "To simplify SEO management by bringing different SEO activities together in one platform.",
-    // Confirmed by Umer (Dec 12): overview, goal, role, project type, SaaS concept.
-    // plannedScope = the concept's intended capabilities, NOT verified as implemented. Tags still awaiting confirmation.
-    plannedScope: [
-      "Website SEO management",
-      "SEO audits",
-      "Keyword research",
-      "Backlink analysis",
-      "Content optimization",
-      "Search visibility monitoring",
-      "Unified dashboard",
-    ],
-    // Source not published yet: tech stack pending verification.
-    tags: [],
-    verified: false,
-    image: null,
-    liveUrl: null,
+    // Checked Jan 1 2027 against the source (private repo) and the live site. Only tools that work live are listed as features.
+    // Role and project type confirmed by Umer.
+    tags: ["Next.js", "React.js", "JavaScript", "Tailwind CSS", "Turso (SQLite)", "GSAP"],
+    verified: true,
+    image: "/images/projects/rankify-home.webp",
+    liveUrl: "https://rankify-delta.vercel.app",
     repoUrl: null,
     accent: "blue",
-    features: [],
+    features: [
+      "Website audit with a real crawler that respects robots.txt and shows live progress",
+      "52 documented checks across crawlability, links, titles and meta, content, images, structured data and HTTPS",
+      "Site score and grade, with a separate score for each category",
+      "Recommendations sorted by severity, each with a plain explanation of the fix",
+      "Technical SEO view for robots.txt, sitemaps, status codes and canonicals",
+      "On-page inspector that lists every crawled page with its title, headings, word count and issues",
+      "Reports saved from finished audits, ready to print or save as PDF",
+      "Private guest workspace with websites, projects, audit history and SEO guides",
+    ],
+    notes:
+      "Search volume, backlink data and AI suggestions need outside data services that are not connected on the live site yet. Rankify says so on those pages and never shows made-up numbers. The audit in these screenshots is a real one, run on this portfolio.",
     role: "Full-Stack Developer",
-    projectType: "Solo project (independently developed) · SaaS concept",
+    projectType: "Solo project (independently developed)",
+    shots: ["/images/projects/rankify-home.webp", "/images/projects/rankify-workspace.webp", "/images/projects/rankify-audit.webp", "/images/projects/rankify-technical-seo.webp", "/images/projects/rankify-on-page-seo.webp"],
+    shotAlts: ["Workspace overview", "Website audit result", "Technical SEO findings", "On-page SEO inspector"],
   },
+
 ];
 
 export const experience = [
