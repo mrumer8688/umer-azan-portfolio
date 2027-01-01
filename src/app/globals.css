@@ -901,15 +901,19 @@ html.js-motion .fold-text-piece {
 .ps-meta-rule { flex: 0 0 3rem; height: 1px; background: var(--color-orange); }
 
 /* Projects gallery. Base: a plain list. .is-3d: a pinned room, each project hangs on a wall (ProjectGallery). */
-.pg { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); --glow: rgba(255, 226, 120, 0.95); }
+.pg { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
 .pg-plane, .pg-mirror { display: none; }
 .pg-list { display: grid; gap: clamp(3.5rem, 8vw, 6rem); max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 3vw, 2rem); }
 .pg-in { position: relative; display: grid; gap: 1.75rem; align-items: center; }
 @media (min-width: 1024px) { .pg:not(.is-3d) .pg-in { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; } }
+/* black wood frame, lit from above, with a thin brass lip around the picture */
 .pg-frame {
-  position: relative; display: block; overflow: hidden; aspect-ratio: var(--ar, 16 / 10);
-  border: 8px solid #070403; background: #070403; box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+  position: relative; z-index: 2; display: block; padding: 13px;
+  background: linear-gradient(#4a3d35, #1d1512 9%, #120c0a 60%, #080504);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 205, 0.55), inset 1px 0 0 rgba(255, 220, 180, 0.14), inset -1px 0 0 rgba(0, 0, 0, 0.6),
+    0 3px 4px rgba(50, 10, 0, 0.55), 0 16px 22px rgba(60, 14, 0, 0.5), 0 42px 60px rgba(60, 14, 0, 0.5);
 }
+.pg-pic { position: relative; display: block; overflow: hidden; aspect-ratio: var(--ar, 16 / 10); box-shadow: 0 0 0 2px #b98a45, 0 0 0 3px #2a1808; }
 .pg-label { min-width: 0; }
 .pg-num { font-size: 0.9375rem; font-weight: 800; color: #ffa05c; }
 .pg-name { margin-top: 0.35rem; font-family: var(--font-display); text-transform: uppercase; line-height: 0.98; font-size: clamp(3rem, 2rem + 4vw, 5rem); color: var(--color-cream); }
@@ -928,40 +932,48 @@ html.js-motion .fold-text-piece {
 .is-3d .pg-view { position: absolute; inset: 80px 0 0; }
 .is-3d .pg-world, .is-3d .pg-list { transform-style: preserve-3d; }
 /* the world is a zero-size point in the middle of the view; --k fits the room to the screen */
-.is-3d .pg-view { perspective: var(--view); perspective-origin: 50% var(--mid); --mid: 50%; }
+.is-3d .pg-view { perspective: var(--view); perspective-origin: 50% var(--mid); --mid: 48.5%; }
 .is-tall .pg-view { --mid: 48%; }
 /* clicks belong to the projects */
 .is-3d .pg-view, .is-3d .pg-world { pointer-events: none; }
 .is-3d .pg-item .pg-in { pointer-events: auto; }
 /* the near edge of the floor sinks into the dark, under the progress line */
-.is-3d .pg-view::after { content: ""; position: absolute; inset: auto 0 0; height: 13%; background: linear-gradient(transparent, #120b08 80%); pointer-events: none; }
+.is-3d .pg-view::after { content: ""; position: absolute; inset: auto 0 0; height: 84px; background: linear-gradient(transparent, rgba(18, 11, 8, 0.9) 50%, #120b08); pointer-events: none; }
 .is-3d .pg-world { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; }
 .is-3d .pg-list { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; margin: 0; max-width: none; }
 .is-3d .pg-plane { display: block; position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; will-change: transform; }
-.is-3d .pg-wall, .is-3d .pg-item { background: linear-gradient(#f2560a, #ff7d1a 45%, #f75f0c); box-shadow: 3px 0 #fb6c13, -3px 0 #fb6c13; height: var(--room-h); }
+.is-3d .pg-wall, .is-3d .pg-item { box-shadow: 2px 0 #c24d08, -2px 0 #c24d08;
+  background:
+    linear-gradient(#fff2dc, #e9d3b6 12%, #cdb08d) 0 100% / 100% calc(20px * var(--k)) no-repeat,
+    linear-gradient(transparent, rgba(70, 14, 0, 0.55)) 0 calc(100% - 20px * var(--k)) / 100% calc(10px * var(--k)) no-repeat,
+    var(--pool, linear-gradient(transparent, transparent)),
+    linear-gradient(rgba(90, 18, 0, 0.5), transparent 16%, transparent 80%, rgba(90, 18, 0, 0.35)),
+    url(/images/gallery/wall.webp) 0 0 / calc(740px * var(--k)); height: var(--room-h); }
 .is-3d .pg-wall.is-start { width: var(--first); transform: translate3d(var(--half), calc(var(--room-h) / -2), calc(var(--first) * -1)) rotateY(-90deg); }
 .is-3d .pg-wall.is-left.is-rest { width: calc(var(--len) - var(--left-end)); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), calc(var(--left-end) * -1)) rotateY(90deg); }
 .is-3d .pg-wall.is-right.is-rest { width: calc(var(--len) - var(--right-end)); transform: translate3d(var(--half), calc(var(--room-h) / -2), calc(var(--len) * -1)) rotateY(-90deg); }
-.is-3d .pg-floor { width: calc(var(--half) * 2); height: calc(var(--slab) + 1px); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / 2), calc(var(--slab) * var(--n) * -1)) rotateX(-90deg); background: linear-gradient(90deg, rgba(74, 20, 2, 0.6), rgba(18, 7, 3, 0.86) 50%, rgba(74, 20, 2, 0.6)); }
-.is-3d .pg-ceiling { width: calc(var(--half) * 2); height: var(--len); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), 0) rotateX(-90deg); background: linear-gradient(90deg, #1c0a04 45%, #fff3d6 47%, #fff3d6 53%, #1c0a04 55%); }
-.is-3d .pg-end { width: calc(var(--half) * 2); height: var(--room-h); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), calc(var(--len) * -1)); background: radial-gradient(circle at 50% 60%, #ffe08a, #ff8a1f 40%, #e2480a 85%); }
+.is-3d .pg-floor { width: calc(var(--half) * 2); height: calc(var(--slab) + 24px); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / 2), calc(var(--slab) * var(--n) * -1)) rotateX(-90deg); background: linear-gradient(90deg, rgba(255, 104, 20, 0.42), rgba(20, 6, 2, 0.12) 26%, rgba(255, 226, 180, 0.2) 50%, rgba(20, 6, 2, 0.12) 74%, rgba(255, 104, 20, 0.42)), url(/images/gallery/floor.webp) 50% calc(var(--slab) * var(--n) * -1) / calc(var(--slab) * 6); }
+.is-3d .pg-ceiling { width: calc(var(--half) * 2); height: calc(var(--slab) + 24px); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), calc(var(--slab) * var(--n) * -1)) rotateX(-90deg); background: linear-gradient(90deg, #6b2405, #2a1109 12%, #2a1712 38%, #7b5a42 45.6%, #0e0806 46%, #0e0806 46.5%, #fffdf4 46.6%, #fffdf4 53.4%, #0e0806 53.5%, #0e0806 54%, #7b5a42 54.4%, #2a1712 62%, #2a1109 88%, #6b2405); }
+.is-3d .pg-end { width: calc(var(--half) * 2); height: var(--room-h); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), calc(var(--len) * -1)); background: linear-gradient(#fff2dc, #cdb08d) 0 100% / 100% calc(20px * var(--k)) no-repeat, radial-gradient(ellipse 60% 75% at 50% 25%, rgba(255, 244, 190, 0.85), rgba(255, 190, 80, 0.25) 60%, rgba(90, 18, 0, 0.35)), url(/images/gallery/wall.webp) 50% 0 / calc(740px * var(--k)); }
 .is-3d .pg-item, .is-3d .pg-mirror {
   position: absolute; left: 0; top: 0; width: var(--seg); height: var(--room-h); display: grid; grid-template-rows: max-content; place-content: center; transform-origin: 0 0; will-change: transform;
 }
 /* The clip belongs here, not on the wall piece (Chrome then stops sending it clicks).
    The padding leaves room for the lamp and its light; ProjectGallery takes --py off when it measures. */
 .is-3d .pg-in { --py: 110px; --px: 190px; box-sizing: content-box; padding: var(--py) var(--px); overflow: hidden; zoom: var(--k); width: 1300px; grid-template-columns: 850px minmax(0, 1fr); gap: 50px; }
-.is-3d .pg-item { transform: translate3d(calc(var(--half) * -1), 0, var(--z)) rotateY(90deg) translate(-50%, -50%); }
+.is-3d .pg-item { transform: translate3d(calc(var(--half) * -1), 0, var(--z)) rotateY(90deg) translate(calc(-50% + var(--nx, 0px)), calc(-50% + var(--ny, 0px))); }
 .is-3d.is-tall .pg-mirror { display: none; }
 /* the picture reflected in the floor */
-.is-3d .pg-mirror { pointer-events: none; filter: blur(4px); transform: translate3d(calc(var(--half) * -1), var(--room-h), var(--z)) scaleY(-1) rotateY(90deg) translate(-50%, -50%); }
+.is-3d .pg-mirror { pointer-events: none; filter: blur(1.2px); transform: translate3d(calc(var(--half) * -1), var(--room-h), var(--z)) scaleY(-1) rotateY(90deg) translate(-50%, -50%); }
 .is-3d .pg-mirror.is-right { transform: translate3d(var(--half), var(--room-h), var(--z)) scaleY(-1) rotateY(-90deg) translate(-50%, -50%); }
-.is-3d .pg-item.is-right { transform: translate3d(var(--half), 0, var(--z)) rotateY(-90deg) translate(-50%, -50%); }
-/* lamp over the picture and its light on the wall */
-.is-3d .pg-item .pg-in::before { content: ""; position: absolute; z-index: -1; left: 0; width: 1230px; top: 50%; height: 800px; translate: 0 -50%; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 44%, var(--glow), rgba(255, 176, 60, 0.4) 55%, transparent 78%); }
-.is-3d.is-tall .pg-item .pg-in::before { width: 730px; top: 0; height: 560px; translate: none; }
+.is-3d .pg-item.is-right { transform: translate3d(var(--half), 0, var(--z)) rotateY(-90deg) translate(calc(-50% + var(--nx, 0px)), calc(-50% + var(--ny, 0px))); }
+/* the lamp's light on the wall around the picture */
+.is-3d .pg-item { --pool: radial-gradient(ellipse calc(680px * var(--k)) calc(470px * var(--k)) at calc(50% - 225px * var(--k)) calc(50% - 250px * var(--k)), rgba(255, 246, 205, 0.9), rgba(255, 214, 120, 0.5) 38%, rgba(255, 170, 60, 0.16) 72%, transparent); }
+.is-3d.is-tall .pg-item { --pool: radial-gradient(ellipse calc(360px * var(--k)) calc(330px * var(--k)) at 50% calc(50% - 400px * var(--k)), rgba(255, 246, 205, 0.9), rgba(255, 214, 120, 0.45) 40%, rgba(255, 170, 60, 0.14) 74%, transparent); }
 .pg-art { position: relative; display: block; }
-.is-3d .pg-art::before { content: ""; position: absolute; left: 34%; right: 34%; top: -38px; height: 7px; border-radius: 9px; background: #fffbe8; box-shadow: 0 0 36px 10px rgba(255, 244, 190, 0.9); }
+/* brass picture light: two arms and a tube that glows underneath */
+.is-3d .pg-art::before { content: ""; position: absolute; z-index: 1; left: 30%; right: 30%; top: -40px; height: 15px; border-radius: 8px 8px 3px 3px; background: linear-gradient(#7d5522, #f6d792 22%, #c08c3c 45%, #6d4414 72%, #fffdf0 76%, #fffdf0); box-shadow: 0 5px 14px 3px rgba(255, 250, 220, 0.95), 0 14px 46px 12px rgba(255, 232, 150, 0.7); }
+.is-3d .pg-art::after { content: ""; position: absolute; left: 41%; right: 41%; z-index: 1; top: -26px; height: 27px; border: solid #7d5522; border-width: 0 6px; }
 /* dark text and buttons on the bright walls */
 .is-3d .pg-num, .is-3d .pg-name, .is-3d .pg-summary, .is-3d .pg-meta, .is-3d .pg-detail { color: var(--color-bg); }
 .is-3d .pg-name a:hover { color: #fff; }

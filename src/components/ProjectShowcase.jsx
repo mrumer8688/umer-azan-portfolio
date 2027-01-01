@@ -16,16 +16,18 @@ const pad = (n) => String(n).padStart(2, "0");
  *  - VELMONT: its flat-lay artwork, shown whole.
  */
 const identity = {
-  shipflow: { meta: "Front-End Developer / Project Lead · Solo project", shot: "/images/projects/shipflow-sea-freight.webp" },
-  velmont: { meta: "Front-End Developer · Solo project", shot: "/images/projects/velmont-flatlay.svg", ratio: "1600 / 1067" },
-  "apex-velocity": { shot: "/images/projects/apex-velocity-home.webp" },
-  rankify: { meta: "Full-Stack Developer · Solo project", shot: "/images/projects/rankify-home.webp" },
+  shipflow: { meta: "Front-End Developer / Project Lead · Solo project", shot: "/images/projects/shipflow-hd.webp", ratio: "2400 / 1338" },
+  velmont: { meta: "Front-End Developer · Solo project", shot: "/images/projects/velmont-hd.webp", ratio: "1600 / 1067" },
+  "apex-velocity": { shot: "/images/projects/apex-velocity-hd.webp" },
+  rankify: { meta: "Full-Stack Developer · Solo project", shot: "/images/projects/rankify-hd.webp" },
 };
 
 function Picture({ id }) {
   return (
-    <span className="pg-frame" style={{ "--ar": id.ratio }}>
-      <Image src={id.shot} alt="" fill quality={90} sizes="(min-width: 1024px) 62vw, 92vw" className="object-cover object-top" />
+    <span className="pg-frame">
+      <span className="pg-pic" style={{ "--ar": id.ratio }}>
+        <Image src={id.shot} alt="" fill quality={90} sizes="(min-width: 1024px) 62vw, 92vw" className="object-cover object-top" />
+      </span>
     </span>
   );
 }

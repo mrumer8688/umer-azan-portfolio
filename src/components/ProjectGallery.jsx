@@ -26,6 +26,12 @@ const ROOM = {
   tall: { w: 610, half: 360, view: 700, first: 1150, gap: 1080, back: 60 },
 };
 
+/**
+ * Short floor and ceiling pieces: Chrome skips a piece that reaches right under the camera, and one long
+ * ceiling hides part of the wall on some screen sizes.
+ */
+const floorPieces = (n) => (n + 2) * 6;
+
 const smooth = (x) => x * x * (3 - 2 * x);
 const mix = (a, b, x) => a + (b - a) * x;
 
@@ -97,17 +103,18 @@ export default function ProjectGallery({ children, count }) {
         root.style.setProperty("--k", 1);
         const block = Math.max(...items.map((it) => it.firstElementChild.offsetHeight));
         const tallest = block - 220; // without its padding (--py, twice)
-        const k = Math.min(view.clientWidth / r.w, view.clientHeight / (tallest + (tall ? 140 : 100)));
+        const k = Math.min(view.clientWidth / r.w, view.clientHeight / (tallest + (tall ? 140 : 185)));
         scale = +k.toFixed(4);
         root.style.setProperty("--k", scale);
         // Walls taller than every block: one that pokes through the floor or ceiling gets torn when drawn.
-        set("--room-h", Math.max(block + 12, 740));
+        // Also taller than the view, so the floor line never shows while standing in front of a project.
+        set("--room-h", Math.max(block + 12, 740, (view.clientHeight / scale) * 1.07));
         set("--half", r.half);
         set("--view", r.view);
         set("--len", length);
         // Each project is its own stretch of wall, two gaps long, so nothing lies on top of anything else.
         set("--seg", 2 * r.gap + 2);
-        set("--slab", length / (count + 2));
+        set("--slab", length / floorPieces(count));
         const lastLeft = count - 1 - ((count - 1) % 2);
         const lastRight = count - 2 + (count % 2 ? 0 : 1);
         set("--first", r.first);
@@ -117,18 +124,39 @@ export default function ProjectGallery({ children, count }) {
         return k;
       };
 
+      // Put each project on whole screen pixels when the camera stands in front of it: half a pixel off
+      // and the browser smears every letter and picture.
+      const snap = () => {
+        const u = cam.u;
+        // ScrollTrigger pins at a whole scroll position, so the section rests a fraction of a pixel off.
+        const docTop = (root.closest(".pin-spacer") ?? root).getBoundingClientRect().top + window.scrollY;
+        const pinned = Math.round(docTop) - docTop;
+        items.forEach((it, i) => {
+          it.style.setProperty("--nx", "0px");
+          it.style.setProperty("--ny", "0px");
+          cam.u = restAt(i);
+          render();
+          const box = it.querySelector(".pg-pic").getBoundingClientRect();
+          const top = root.getBoundingClientRect().top; // the pinned section itself may sit between pixels now
+          it.style.setProperty("--nx", `${(Math.round(box.left) - box.left).toFixed(3)}px`);
+          it.style.setProperty("--ny", `${(Math.round(box.top - top) - (box.top - top) + pinned).toFixed(3)}px`);
+        });
+        cam.u = u;
+        render();
+      };
+
       root.classList.add("is-3d", tall ? "is-tall" : "is-wide");
       const leave = () => {
         root.classList.remove("is-3d", "is-tall", "is-wide");
         ["--k", "--half", "--view", "--len", "--room-h", "--seg", "--slab", "--first", "--left-end", "--right-end"].forEach((v) => root.style.removeProperty(v));
         world.style.transform = "";
-        pieces.forEach((it) => it.style.removeProperty("--z"));
+        pieces.forEach((it) => ["--z", "--nx", "--ny"].forEach((v) => it.style.removeProperty(v)));
       };
       if (fit() < (tall ? 0.5 : 0.66)) {
         leave();
         return;
       }
-      render();
+      snap();
       setOn(true);
 
       const tw = gsap.to(cam, {
@@ -143,7 +171,7 @@ export default function ProjectGallery({ children, count }) {
           scrub: 0.8,
           anticipatePin: 1,
           refreshPriority: 10, // after the pins above it (hero, scenes, card rows)
-          onRefresh: () => { fit(); render(); },
+          onRefresh: () => { fit(); snap(); },
           onUpdate: (self) => {
             const u = self.progress * total(count);
             setStep(gsap.utils.clamp(0, count - 1, Math.round((u - restAt(0)) / (HOLD + WALK))));
@@ -152,7 +180,7 @@ export default function ProjectGallery({ children, count }) {
       });
       trigger.current = tw.scrollTrigger;
       ScrollTrigger.sort();
-      document.fonts?.ready.then(() => { if (trigger.current) { fit(); render(); } });
+      document.fonts?.ready.then(() => { if (trigger.current) { fit(); snap(); } });
 
       // Keyboard: focusing a link of another project walks to that project.
       const onFocus = (e) => {
@@ -176,16 +204,17 @@ export default function ProjectGallery({ children, count }) {
     <div ref={wrap} className="pg">
       <div className="pg-view">
         <div className="pg-world">
-          <span aria-hidden className="pg-plane pg-ceiling" />
           <span aria-hidden className="pg-plane pg-end" />
           {/* bare wall before the first right-hand project and after the last one on each side */}
           <span aria-hidden className="pg-plane pg-wall is-right is-start" />
           <span aria-hidden className="pg-plane pg-wall is-left is-rest" />
           <span aria-hidden className="pg-plane pg-wall is-right is-rest" />
           {children}
-          {Array.from({ length: count + 2 }, (_, i) => (
-            <span key={i} aria-hidden className="pg-plane pg-floor" style={{ "--n": i }} />
-          ))}
+          {["pg-floor", "pg-ceiling"].map((name) =>
+            Array.from({ length: floorPieces(count) }, (_, i) => (
+              <span key={name + i} aria-hidden className={`pg-plane ${name}`} style={{ "--n": i }} />
+            )),
+          )}
         </div>
       </div>
       {on && (
