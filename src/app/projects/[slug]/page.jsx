@@ -71,6 +71,12 @@ export default async function ProjectPage({ params }) {
             </div>
             <div className="lg:justify-self-end">
               <ProjectLinks project={project} size="md" />
+              {project.caseStudyUrl && (
+                // A plain link: the case study is a static page, not a Next.js route
+                <a href={project.caseStudyUrl} className="btn btn-ghost mt-2.5">
+                  Full Case Study <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </a>
+              )}
             </div>
           </Reveal>
 

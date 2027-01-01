@@ -9,7 +9,14 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rankify — Case Study by Umer Azan">
 <meta property="og:description" content="A full-stack SEO platform that audits websites, explains what to fix and builds reports, with no sign-up.">
-<meta property="og:image" content="/images/rankify-case-study/home.webp">
+<meta property="og:url" content="https://umer-azan-portfolio.vercel.app/rankify-case-study.html">
+<meta property="og:image" content="https://umer-azan-portfolio.vercel.app/images/rankify-case-study/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rankify home page: SEO that turns visibility into growth">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://umer-azan-portfolio.vercel.app/rankify-case-study.html">
 <link rel="icon" href="/icon.svg">
 <link rel="preload" href="/fonts/rankify/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -27,7 +34,7 @@ a{color:inherit}
 
 .nav{position:sticky;top:0;z-index:10;background:rgba(11,9,6,.92);border-bottom:1px solid var(--line-d)}
 .nav .wrap{display:flex;align-items:center;gap:28px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--cream);text-decoration:none;margin-right:auto}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--cream);text-decoration:none;margin-right:auto}
 .brand svg{width:22px;height:20px}
 .nav ul{display:flex;gap:22px;list-style:none}
 .nav li a{display:block;padding:10px 0;font-size:15px;font-weight:600;text-decoration:none}
@@ -58,6 +65,18 @@ section{padding-block:clamp(72px,9vw,128px)}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line-d);background:var(--ink)}
 .light .shot{border-color:transparent}
+a.shot{display:block}
+a.shot:hover{border-color:var(--amber)}
+.swatches{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 20px;margin-top:48px;font-size:15px;line-height:1.5}
+.swatches span{display:block;height:112px;border-radius:14px;margin-bottom:14px}
+.swatches .edge{border:1px solid var(--line-l)}
+.swatches strong{display:block;font-size:17px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 40px;margin-top:52px;padding-top:36px;border-top:1px solid var(--line-l)}
+.types p{font-size:16px}
+.types .sample{display:flex;align-items:center;min-height:52px;margin-bottom:10px;font-size:clamp(1.8rem,2.8vw,2.3rem);font-weight:800;letter-spacing:-.035em;line-height:1.15;color:var(--text)}
+.tags{gap:8px}
+.tags i{font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;padding:5px 14px;border-radius:99px;background:#17130f}
+.tags .ok{color:#4ade80}.tags .fx{color:#fbbf24}.tags .bd{color:#f87171}
 .hero .shot{margin-top:clamp(40px,5vw,64px);border-radius:16px 16px 0 0;border-bottom:0}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);background:var(--ink);padding-inline:max(0px,calc((100% - var(--wrap))/2))}
 .facts>div{padding:28px var(--gut)}
@@ -87,7 +106,7 @@ figcaption strong{color:var(--cream)}
 .phones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:460px;margin-inline:auto}
 .phones .shot{border-radius:26px}
 
-.agent{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:52px}
+.agent{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:center;margin-top:52px}
 .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:48px}
 .stack h3{padding-bottom:12px;border-bottom:1px solid var(--line-l)}
 .stack p{margin-top:12px;font-size:16px}
@@ -109,6 +128,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .split,.agent{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:1fr 1fr}
   .stack{grid-template-columns:1fr 1fr}
+  .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .types{grid-template-columns:minmax(0,1fr)}
   .fixes>div{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:1fr 1fr}
   .facts>div:nth-child(3){border-left:0}
@@ -120,6 +141,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   .facts>div{padding:22px 20px}
   .hero .btn{flex:1 1 100%}
   .shot{border-radius:10px}
+  .swatches{grid-template-columns:1fr 1fr}
+  .swatches span{height:84px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -133,6 +156,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <li><a href="#problem">Problem</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#screens">Screens</a></li>
+      <li><a href="#design">Design</a></li>
       <li><a href="#agent">SEO Agent</a></li>
       <li><a href="#challenges">Challenges</a></li>
       <li><a href="#result">Result</a></li>
@@ -209,13 +233,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <p class="kicker">Screens</p>
     <h2>Real screens from <em class="s">the live site.</em></h2>
-    <p class="lead">These show an audit of books.toscrape.com, a public practice website.</p>
+    <p class="lead">These show an audit of books.toscrape.com, a public practice website. Select any screen to open it in full size.</p>
     <div class="gallery">
-      <figure class="big"><div class="shot"><img loading="lazy" src="/images/rankify-case-study/overview.webp" width="2000" height="1250" alt="Rankify workspace overview with the audit form, SEO health 89 and 132 issues"></div><figcaption><strong>Workspace.</strong> The audit form comes first. Below it: health, open issues, crawled pages and recent work.</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/audit.webp" width="2000" height="1250" alt="Audit page with a score of 89, grade B, and the number of checks evaluated"></div><figcaption><strong>Audit.</strong> The score sits beside what was checked, what did not apply and why the result is partial.</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/issues.webp" width="2000" height="1250" alt="Issue list grouped by rule, with severity and the affected page addresses"></div><figcaption><strong>Issues.</strong> Problems are grouped by rule, with the severity and the exact pages.</figcaption></figure>
-      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/report.webp" width="2000" height="1250" alt="SEO report page with PDF download and CSV export buttons"></div><figcaption><strong>Report.</strong> A saved snapshot that a later audit cannot change, ready as a PDF or CSV.</figcaption></figure>
-      <figure><div class="phones"><div class="shot"><img loading="lazy" src="/images/rankify-case-study/m-home.webp" width="780" height="1688" alt="Rankify home page on a phone"></div><div class="shot"><img loading="lazy" src="/images/rankify-case-study/m-audit.webp" width="780" height="1688" alt="Rankify audit result on a phone"></div></div><figcaption><strong>Phone.</strong> The same tools on a small screen, with the score first.</figcaption></figure>
+      <figure class="big"><a class="shot" href="/images/rankify-case-study/overview.webp"><img loading="lazy" src="/images/rankify-case-study/overview.webp" width="2000" height="1250" alt="Rankify workspace overview with the audit form, SEO health 89 and 132 issues"></a><figcaption><strong>Workspace.</strong> The audit form comes first. Below it: health, open issues, crawled pages and recent work.</figcaption></figure>
+      <figure><a class="shot" href="/images/rankify-case-study/audit.webp"><img loading="lazy" src="/images/rankify-case-study/audit.webp" width="2000" height="1250" alt="Audit page with a score of 89, grade B, and the number of checks evaluated"></a><figcaption><strong>Audit.</strong> The score sits beside what was checked, what did not apply and why the result is partial.</figcaption></figure>
+      <figure><a class="shot" href="/images/rankify-case-study/issues.webp"><img loading="lazy" src="/images/rankify-case-study/issues.webp" width="2000" height="1250" alt="Issue list grouped by rule, with severity and the affected page addresses"></a><figcaption><strong>Issues.</strong> Problems are grouped by rule, with the severity and the exact pages.</figcaption></figure>
+      <figure><a class="shot" href="/images/rankify-case-study/onpage.webp"><img loading="lazy" src="/images/rankify-case-study/onpage.webp" width="1600" height="1304" alt="On-page check of one page: score 68, with each signal marked pass or fix"></a><figcaption><strong>On-Page Assistant.</strong> Each signal on a page is marked pass or fix, with the measured value beside it.</figcaption></figure>
+      <figure><a class="shot" href="/images/rankify-case-study/editor.webp"><img loading="lazy" src="/images/rankify-case-study/editor.webp" width="1600" height="1304" alt="SEO content editor with an article draft above its SEO score of 65 and two suggestions"></a><figcaption><strong>Content Editor.</strong> The draft is scored from its own text, and the gaps are listed under it.</figcaption></figure>
+      <figure><a class="shot" href="/images/rankify-case-study/report.webp"><img loading="lazy" src="/images/rankify-case-study/report.webp" width="2000" height="1250" alt="SEO report page with PDF download and CSV export buttons"></a><figcaption><strong>Report.</strong> A saved snapshot that a later audit cannot change, ready as a PDF or CSV.</figcaption></figure>
+      <figure><div class="phones"><a class="shot" href="/images/rankify-case-study/m-home.webp"><img loading="lazy" src="/images/rankify-case-study/m-home.webp" width="780" height="1688" alt="Rankify home page on a phone"></a><a class="shot" href="/images/rankify-case-study/m-audit.webp"><img loading="lazy" src="/images/rankify-case-study/m-audit.webp" width="780" height="1688" alt="Rankify audit result on a phone"></a></div><figcaption><strong>Phone.</strong> The same tools on a small screen, with the score first.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="design">
+  <div class="wrap">
+    <p class="kicker">Design</p>
+    <h2>Dark, warm <em class="s">and easy to scan.</em></h2>
+    <p class="lead">One set of colors and two typefaces run through the landing page, the workspace and the agent.</p>
+    <ul class="swatches">
+      <li><span style="background:#0b0906"></span><strong>Ink</strong>#0B0906<br>Page background</li>
+      <li><span style="background:#17130f"></span><strong>Card</strong>#17130F<br>Panels and tables</li>
+      <li><span style="background:#ff7900"></span><strong>Orange</strong>#FF7900<br>Main actions</li>
+      <li><span style="background:#ff9b16"></span><strong>Amber</strong>#FF9B16<br>Links and highlights</li>
+      <li><span class="edge" style="background:#f5ebdd"></span><strong>Cream</strong>#F5EBDD<br>Headings</li>
+    </ul>
+    <div class="types">
+      <div><p class="sample">Manrope</p><p>Headings, body text and every number, in weights from regular to extra bold.</p></div>
+      <div><p class="sample"><em class="s">DM Serif Display</em></p><p>Italic only, for the one or two words in a heading that carry the point.</p></div>
+      <div><p class="sample tags"><i class="ok">Pass</i><i class="fx">Fix</i><i class="bd">Critical</i></p><p>Green, yellow and red are kept for results, always with a word beside the color.</p></div>
     </div>
   </div>
 </section>
@@ -225,7 +271,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p class="kicker">SEO Agent, in beta</p>
     <h2>Ask about your site <em class="s">in plain words.</em></h2>
     <div class="agent">
-      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/agent-answer.webp" width="1366" height="820" alt="The SEO Agent answering a question in Roman Urdu with the audit score and the biggest issues"></div><figcaption><strong>A real answer.</strong> The question was asked in Roman Urdu, and the agent replied in the same language.</figcaption></figure>
+      <figure><a class="shot" href="/images/rankify-case-study/agent-answer.webp"><img loading="lazy" src="/images/rankify-case-study/agent-answer.webp" width="842" height="512" alt="The SEO Agent answering a question in Roman Urdu with the audit score and the biggest issues"></a><figcaption><strong>A real answer.</strong> The question was asked in Roman Urdu, and the agent replied in the same language.</figcaption></figure>
       <ul class="rows">
         <li><h3>Works from saved data</h3><p>It reads the visitor's own audits, keywords and documents, and names the date of the data it used.</p></li>
         <li><h3>Does the task, not only the talking</h3><p>It can start an audit, list issues, create a report or write a 12-week SEO plan.</p></li>
