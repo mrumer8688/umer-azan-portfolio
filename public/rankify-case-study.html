@@ -106,7 +106,9 @@ figcaption strong{color:var(--cream)}
 .phones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:460px;margin-inline:auto}
 .phones .shot{border-radius:26px}
 
-.agent{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:center;margin-top:52px}
+.agent{margin-top:52px}
+.agent .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:48px;border-top:0}
+.agent .rows li{border-bottom:0;border-top:1px solid var(--line-d)}
 .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:48px}
 .stack h3{padding-bottom:12px;border-bottom:1px solid var(--line-l)}
 .stack p{margin-top:12px;font-size:16px}
@@ -125,7 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 @media (max-width:960px){
   .nav ul{display:none}
-  .split,.agent{grid-template-columns:minmax(0,1fr)}
+  .split,.agent .rows{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:1fr 1fr}
   .stack{grid-template-columns:1fr 1fr}
   .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -271,7 +273,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <p class="kicker">SEO Agent, in beta</p>
     <h2>Ask about your site <em class="s">in plain words.</em></h2>
     <div class="agent">
-      <figure><a class="shot" href="/images/rankify-case-study/agent-answer.webp"><img loading="lazy" src="/images/rankify-case-study/agent-answer.webp" width="842" height="512" alt="The SEO Agent answering a question in Roman Urdu with the audit score and the biggest issues"></a><figcaption><strong>A real answer.</strong> The question was asked in Roman Urdu, and the agent replied in the same language.</figcaption></figure>
+      <figure><a class="shot" href="/images/rankify-case-study/agent-answer.webp"><picture><source media="(max-width:620px)" srcset="/images/rankify-case-study/agent-answer-s.webp" width="1158" height="2535"><source media="(max-width:960px)" srcset="/images/rankify-case-study/agent-answer-m.webp" width="1860" height="2157"><img loading="lazy" src="/images/rankify-case-study/agent-answer.webp" width="2556" height="1872" alt="The SEO Agent answering a question in Roman Urdu with the audit score and the biggest issues"></picture></a><figcaption><strong>A real answer.</strong> The question was asked in Roman Urdu, and the agent replied in the same language.</figcaption></figure>
       <ul class="rows">
         <li><h3>Works from saved data</h3><p>It reads the visitor's own audits, keywords and documents, and names the date of the data it used.</p></li>
         <li><h3>Does the task, not only the talking</h3><p>It can start an audit, list issues, create a report or write a 12-week SEO plan.</p></li>
