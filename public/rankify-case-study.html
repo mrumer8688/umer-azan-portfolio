@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Rankify — Case Study by Umer Azan</title>
+<meta name="description" content="Rankify case study: a full-stack SEO platform that audits websites, explains what to fix and builds reports, with no sign-up. Built by Umer Azan.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rankify — Case Study by Umer Azan">
+<meta property="og:description" content="A full-stack SEO platform that audits websites, explains what to fix and builds reports, with no sign-up.">
+<meta property="og:image" content="/images/rankify-case-study/home.webp">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fonts/rankify/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Manrope";src:url(/fonts/rankify/manrope.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"DM Serif Display";src:url(/fonts/rankify/dm-serif-display-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{--ink:#0b0906;--ink-2:#15100a;--cream:#f6ecdd;--paper:#f8f1e5;--text:#2a1d10;--text-2:#5f4c38;--on-dark:#cbbda9;--orange:#ff7a00;--amber:#ffab2e;--rust:#b24a00;--line-d:rgba(255,171,46,.2);--line-l:rgba(42,29,16,.16);--wrap:1160px;--gut:clamp(20px,4vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font-family:"Manrope",system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--on-dark);background:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:20;background:var(--orange);color:var(--ink);padding:8px 16px;border-radius:99px}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(11,9,6,.92);border-bottom:1px solid var(--line-d)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--cream);text-decoration:none;margin-right:auto}
+.brand svg{width:22px;height:20px}
+.nav ul{display:flex;gap:22px;list-style:none}
+.nav li a{display:block;padding:10px 0;font-size:15px;font-weight:600;text-decoration:none}
+.nav li a:hover{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.btn.fill{background:linear-gradient(180deg,#ff9f1f,#ff7a00);color:var(--ink)}
+.btn.fill:hover{background:var(--amber)}
+.btn.line{border-color:rgba(246,236,221,.35);color:var(--cream)}
+.btn.line:hover{border-color:var(--amber);color:var(--amber)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+h1,h2,h3{color:var(--cream);letter-spacing:-.035em;line-height:1.06;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(2.7rem,6.6vw,5.4rem)}
+h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+h3{font-size:1.25rem;letter-spacing:-.015em;line-height:1.3}
+em.s{font-family:"DM Serif Display",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--orange)}
+p{max-width:64ch}
+.lead{font-size:clamp(1.08rem,1.5vw,1.25rem);margin-top:22px}
+.kicker{font-size:15px;font-weight:700;color:var(--amber);margin-bottom:14px}
+
+section{padding-block:clamp(72px,9vw,128px)}
+.light{background:var(--paper);color:var(--text-2)}
+.light h2,.light h3,.light strong{color:var(--text)}
+.light .kicker,.light em.s{color:var(--rust)}
+.deep{background:var(--ink-2)}
+
+.hero{padding-block:clamp(56px,7vw,96px) 0;background:radial-gradient(70% 60% at 50% 20%,rgba(255,122,0,.2),transparent 72%),var(--ink)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line-d);background:var(--ink)}
+.light .shot{border-color:transparent}
+.hero .shot{margin-top:clamp(40px,5vw,64px);border-radius:16px 16px 0 0;border-bottom:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);background:var(--ink);padding-inline:max(0px,calc((100% - var(--wrap))/2))}
+.facts>div{padding:28px var(--gut)}
+.facts>div+div{border-left:1px solid var(--line-d)}
+.facts dt{font-size:15px;line-height:1.4}
+.facts dd{font-size:clamp(2rem,3.6vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--cream)}
+.facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,88px);align-items:start}
+.rows{list-style:none;border-top:1px solid var(--line-d)}
+.light .rows{border-color:var(--line-l)}
+.rows li{padding:22px 0;border-bottom:1px solid var(--line-d)}
+.light .rows li{border-color:var(--line-l)}
+.rows p{margin-top:6px}
+
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px}
+.steps li{counter-increment:s;border-top:2px solid var(--rust);padding-top:18px}
+.steps li::before{content:counter(s);font-family:"DM Serif Display",serif;font-style:italic;font-size:2.2rem;line-height:1;color:var(--rust)}
+.steps h3{margin:10px 0 6px}
+.steps p{font-size:16px}
+
+figure figcaption{margin-top:14px;font-size:15.5px;max-width:64ch}
+figcaption strong{color:var(--cream)}
+.light figcaption strong{color:var(--text)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;margin-top:52px}
+.gallery .big{grid-column:1/-1}
+.phones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:460px;margin-inline:auto}
+.phones .shot{border-radius:26px}
+
+.agent{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:52px}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:48px}
+.stack h3{padding-bottom:12px;border-bottom:1px solid var(--line-l)}
+.stack p{margin-top:12px;font-size:16px}
+.fixes{margin-top:48px;border-top:1px solid var(--line-d)}
+.fixes>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,6fr);gap:12px 40px;padding:28px 0;border-bottom:1px solid var(--line-d)}
+.fixes b{display:block;font-size:14.5px;font-weight:700;color:var(--amber)}
+.status{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.status ul{margin-top:14px;padding-left:1.15em}
+.status li{margin-top:8px}
+.status li::marker{color:var(--rust)}
+.cta{text-align:center;background:radial-gradient(60% 90% at 50% 100%,rgba(255,122,0,.24),transparent 72%),var(--ink)}
+.cta p{margin:20px auto 0}
+.cta .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+footer{border-top:1px solid var(--line-d);padding:28px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (max-width:960px){
+  .nav ul{display:none}
+  .split,.agent{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:1fr 1fr}
+  .stack{grid-template-columns:1fr 1fr}
+  .fixes>div{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts>div:nth-child(3){border-left:0}
+  .facts>div:nth-child(n+3){border-top:1px solid var(--line-d)}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .gallery,.steps,.stack,.status{grid-template-columns:minmax(0,1fr)}
+  .facts>div{padding:22px 20px}
+  .hero .btn{flex:1 1 100%}
+  .shot{border-radius:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Case study">
+  <div class="wrap">
+    <a class="brand" href="#main"><svg viewBox="0 0 22 20" aria-hidden="true"><rect x="0" y="11" width="5" height="9" rx="1.5" fill="#f6ecdd"/><rect x="8" y="6" width="5" height="14" rx="1.5" fill="#f6ecdd"/><rect x="16" y="0" width="5" height="20" rx="1.5" fill="#ff8a10"/></svg>Rankify</a>
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#screens">Screens</a></li>
+      <li><a href="#agent">SEO Agent</a></li>
+      <li><a href="#challenges">Challenges</a></li>
+      <li><a href="#result">Result</a></li>
+    </ul>
+    <a class="btn fill" href="https://rankify-main.vercel.app" target="_blank" rel="noopener">View live site</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Case study: full-stack SEO platform</p>
+    <h1>From a website link to a clear <em class="s">list of fixes.</em></h1>
+    <p class="lead">Rankify crawls a website, scores its SEO, explains every problem and turns the result into a report. It opens without an account. Designed and built by Umer Azan as a solo full-stack project.</p>
+    <div class="acts">
+      <a class="btn fill" href="https://rankify-main.vercel.app" target="_blank" rel="noopener">Open Rankify</a>
+      <a class="btn line" href="#problem">Read the case study</a>
+    </div>
+    <div class="shot"><img src="/images/rankify-case-study/home.webp" width="2000" height="1250" alt="Rankify home page with the headline SEO that turns visibility into growth" fetchpriority="high"></div>
+  </div>
+</header>
+<dl class="facts">
+  <div><dt>documented SEO checks in every audit</dt><dd>52</dd></div>
+  <div><dt>categories behind one score</dt><dd>7</dd></div>
+  <div><dt>automated tests, all passing at launch</dt><dd>931</dd></div>
+  <div><dt>sign-ups needed to use it</dt><dd>0</dd></div>
+</dl>
+
+<section class="light" id="problem">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">The problem</p>
+      <h2>SEO tools show numbers. Owners need <em class="s">next steps.</em></h2>
+      <p class="lead">Someone with a small website wants to know three things: what is wrong, how serious it is, and what to do first. Most tools put an account, a price plan or a wall of charts in front of that answer.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>A sign-up before any value</h3><p>Visitors have to hand over an email address before they see a single result.</p></li>
+      <li><h3>Scores without a reason</h3><p>A number out of 100 does not help when nobody says which checks ran and which could not.</p></li>
+      <li><h3>Work spread over many tools</h3><p>The audit, the page editor, the keyword list and the client report all live in different places.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="role">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">My role</p>
+      <h2>One developer, <em class="s">the whole product.</em></h2>
+      <p class="lead">I worked as the full-stack developer on a solo project, using an AI-assisted workflow and checking every stage with tests before moving on.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>Product and design</h3><p>The dark and orange identity, the landing page, the workspace and how each tool leads to the next.</p></li>
+      <li><h3>Front end</h3><p>A responsive Next.js and React interface for audits, reports, keywords, competitors, writing and chat.</p></li>
+      <li><h3>Back end</h3><p>The crawler, the scoring, the database, private guest workspaces, PDF and CSV export and the agent.</p></li>
+      <li><h3>Testing and launch</h3><p>Automated tests, a separate staging site, and live checks on phone and desktop sizes before release.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="light" id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Four steps, <em class="s">one workspace.</em></h2>
+    <ol class="steps">
+      <li><h3>Paste a link</h3><p>Rankify creates a private guest workspace for that browser and starts straight away.</p></li>
+      <li><h3>Crawl the site</h3><p>It reads up to 25 pages by default, follows robots.txt and refuses private network addresses.</p></li>
+      <li><h3>Check and score</h3><p>52 checks run. Anything that could not be measured is named and left out of the score.</p></li>
+      <li><h3>Fix and report</h3><p>Every issue lists its pages and a fix. The result downloads as a PDF or CSV.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="deep" id="screens">
+  <div class="wrap">
+    <p class="kicker">Screens</p>
+    <h2>Real screens from <em class="s">the live site.</em></h2>
+    <p class="lead">These show an audit of books.toscrape.com, a public practice website.</p>
+    <div class="gallery">
+      <figure class="big"><div class="shot"><img loading="lazy" src="/images/rankify-case-study/overview.webp" width="2000" height="1250" alt="Rankify workspace overview with the audit form, SEO health 89 and 132 issues"></div><figcaption><strong>Workspace.</strong> The audit form comes first. Below it: health, open issues, crawled pages and recent work.</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/audit.webp" width="2000" height="1250" alt="Audit page with a score of 89, grade B, and the number of checks evaluated"></div><figcaption><strong>Audit.</strong> The score sits beside what was checked, what did not apply and why the result is partial.</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/issues.webp" width="2000" height="1250" alt="Issue list grouped by rule, with severity and the affected page addresses"></div><figcaption><strong>Issues.</strong> Problems are grouped by rule, with the severity and the exact pages.</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/report.webp" width="2000" height="1250" alt="SEO report page with PDF download and CSV export buttons"></div><figcaption><strong>Report.</strong> A saved snapshot that a later audit cannot change, ready as a PDF or CSV.</figcaption></figure>
+      <figure><div class="phones"><div class="shot"><img loading="lazy" src="/images/rankify-case-study/m-home.webp" width="780" height="1688" alt="Rankify home page on a phone"></div><div class="shot"><img loading="lazy" src="/images/rankify-case-study/m-audit.webp" width="780" height="1688" alt="Rankify audit result on a phone"></div></div><figcaption><strong>Phone.</strong> The same tools on a small screen, with the score first.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="wrap">
+    <p class="kicker">SEO Agent, in beta</p>
+    <h2>Ask about your site <em class="s">in plain words.</em></h2>
+    <div class="agent">
+      <figure><div class="shot"><img loading="lazy" src="/images/rankify-case-study/agent-answer.webp" width="1366" height="820" alt="The SEO Agent answering a question in Roman Urdu with the audit score and the biggest issues"></div><figcaption><strong>A real answer.</strong> The question was asked in Roman Urdu, and the agent replied in the same language.</figcaption></figure>
+      <ul class="rows">
+        <li><h3>Works from saved data</h3><p>It reads the visitor's own audits, keywords and documents, and names the date of the data it used.</p></li>
+        <li><h3>Does the task, not only the talking</h3><p>It can start an audit, list issues, create a report or write a 12-week SEO plan.</p></li>
+        <li><h3>Kept within limits</h3><p>Daily message limits protect the service, and paid data tools stay locked on the public site.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="stack">
+  <div class="wrap">
+    <p class="kicker">Technology</p>
+    <h2>What it is <em class="s">built with.</em></h2>
+    <div class="stack">
+      <div><h3>Interface</h3><p>Next.js 16, React 19, Tailwind CSS and GSAP, written in JavaScript.</p></div>
+      <div><h3>Server</h3><p>Next.js route handlers on Vercel Functions, with a crawler that can also render JavaScript pages.</p></div>
+      <div><h3>Data</h3><p>A Turso (libSQL) database with 43 tables, updated by additive migrations.</p></div>
+      <div><h3>Language model</h3><p>SenseNova, called from the server only and given a fixed set of tools.</p></div>
+      <div><h3>Quality</h3><p>Vitest for the automated tests, Playwright for browser checks, and ESLint.</p></div>
+      <div><h3>Hosting</h3><p>Vercel, with the server functions running in the Mumbai region next to the database.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="challenges">
+  <div class="wrap">
+    <p class="kicker">Challenges and fixes</p>
+    <h2>The hard parts, <em class="s">and what solved them.</em></h2>
+    <div class="fixes">
+      <div><h3>Privacy without accounts</h3><p><b>Problem</b>With no login, one visitor must still never reach another visitor's data.</p><p><b>Fix</b>Each browser gets a random secure cookie and its own workspace. Two test visitors then tried to read, change and list each other's data on the live site, and every attempt was refused.</p></div>
+      <div><h3>Long crawls on short-lived servers</h3><p><b>Problem</b>Serverless functions stop, but a crawl takes time.</p><p><b>Fix</b>Audits run as saved jobs. If a server stops halfway, the job is picked up and crawled again, and closing the tab does not stop the audit.</p></div>
+      <div><h3>Slow pages from far away</h3><p><b>Problem</b>The functions ran in the United States while the database was in Mumbai.</p><p><b>Fix</b>Moving the functions next to the database made API responses about 4 to 14 times faster on the staging site.</p></div>
+      <div><h3>When the language model fails</h3><p><b>Problem</b>An outside model can be slow, go silent or return an error.</p><p><b>Fix</b>The agent tries again, then shows the visitor's saved data directly and says the answer service is unavailable. It does not invent an answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="result">
+  <div class="wrap">
+    <p class="kicker">Result</p>
+    <h2>Live, and <em class="s">open to try.</em></h2>
+    <p class="lead">Rankify has been online since 1 January 2027. It is a portfolio project, so there are no customer numbers here, only what the product does today.</p>
+    <div class="status">
+      <div><h3>Working on the live site</h3><ul><li>Website audits with scores, issues and fixes</li><li>PDF and CSV reports</li><li>On-page checks and the SEO content editor</li><li>Competitor lists, keyword lists and keyword groups</li><li>The SEO Agent, in beta</li></ul></div>
+      <div><h3>Built, but switched off in the demo</h3><ul><li>Search volumes, backlinks and live rankings, which need a paid data provider</li><li>Core Web Vitals, which need a Google API key</li></ul><p style="margin-top:16px">Where a data source is off, Rankify says so. It never shows made-up numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Try it on <em class="s">your own website.</em></h2>
+    <p>Paste a link and read the first results. No account needed.</p>
+    <div class="acts">
+      <a class="btn fill" href="https://rankify-main.vercel.app/app" target="_blank" rel="noopener">Start an audit</a>
+      <a class="btn line" href="/#projects">Back to portfolio</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Rankify case study by Umer Azan</span><a href="/#contact">Contact</a></div></footer>
+</body>
+</html>
