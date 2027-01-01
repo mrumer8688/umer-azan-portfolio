@@ -901,7 +901,7 @@ html.js-motion .fold-text-piece {
 .ps-meta-rule { flex: 0 0 3rem; height: 1px; background: var(--color-orange); }
 
 /* Projects gallery. Base: a plain list. .is-3d: a pinned room, each project hangs on a wall (ProjectGallery). */
-.pg { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); --glow: rgba(255, 196, 140, 0.5); }
+.pg { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); --glow: rgba(255, 226, 120, 0.95); }
 .pg-plane, .pg-mirror { display: none; }
 .pg-list { display: grid; gap: clamp(3.5rem, 8vw, 6rem); max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 3vw, 2rem); }
 .pg-in { position: relative; display: grid; gap: 1.75rem; align-items: center; }
@@ -938,13 +938,13 @@ html.js-motion .fold-text-piece {
 .is-3d .pg-world { position: absolute; left: 50%; top: var(--mid); width: 0; height: 0; }
 .is-3d .pg-list { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; margin: 0; max-width: none; }
 .is-3d .pg-plane { display: block; position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; will-change: transform; }
-.is-3d .pg-wall, .is-3d .pg-item { background: linear-gradient(#35231a, #55392a 45%, #3b271c); height: var(--room-h); }
+.is-3d .pg-wall, .is-3d .pg-item { background: linear-gradient(#f2560a, #ff7d1a 45%, #f75f0c); box-shadow: 3px 0 #fb6c13, -3px 0 #fb6c13; height: var(--room-h); }
 .is-3d .pg-wall.is-start { width: var(--first); transform: translate3d(var(--half), calc(var(--room-h) / -2), calc(var(--first) * -1)) rotateY(-90deg); }
 .is-3d .pg-wall.is-left.is-rest { width: calc(var(--len) - var(--left-end)); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), calc(var(--left-end) * -1)) rotateY(90deg); }
 .is-3d .pg-wall.is-right.is-rest { width: calc(var(--len) - var(--right-end)); transform: translate3d(var(--half), calc(var(--room-h) / -2), calc(var(--len) * -1)) rotateY(-90deg); }
-.is-3d .pg-floor { width: calc(var(--half) * 2); height: calc(var(--slab) + 1px); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / 2), calc(var(--slab) * var(--n) * -1)) rotateX(-90deg); background: linear-gradient(90deg, rgba(48, 30, 21, 0.72), rgba(20, 13, 9, 0.88) 50%, rgba(48, 30, 21, 0.72)); }
-.is-3d .pg-ceiling { width: calc(var(--half) * 2); height: var(--len); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), 0) rotateX(-90deg); background: linear-gradient(90deg, #26180f 46%, #ffdcb8 47%, #ffdcb8 53%, #26180f 54%); }
-.is-3d .pg-end { width: calc(var(--half) * 2); height: var(--room-h); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), calc(var(--len) * -1)); background: radial-gradient(circle at 50% 60%, #f36b18, #7a2f08 45%, #1a0d07 80%); }
+.is-3d .pg-floor { width: calc(var(--half) * 2); height: calc(var(--slab) + 1px); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / 2), calc(var(--slab) * var(--n) * -1)) rotateX(-90deg); background: linear-gradient(90deg, rgba(74, 20, 2, 0.6), rgba(18, 7, 3, 0.86) 50%, rgba(74, 20, 2, 0.6)); }
+.is-3d .pg-ceiling { width: calc(var(--half) * 2); height: var(--len); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), 0) rotateX(-90deg); background: linear-gradient(90deg, #1c0a04 45%, #fff3d6 47%, #fff3d6 53%, #1c0a04 55%); }
+.is-3d .pg-end { width: calc(var(--half) * 2); height: var(--room-h); transform: translate3d(calc(var(--half) * -1), calc(var(--room-h) / -2), calc(var(--len) * -1)); background: radial-gradient(circle at 50% 60%, #ffe08a, #ff8a1f 40%, #e2480a 85%); }
 .is-3d .pg-item, .is-3d .pg-mirror {
   position: absolute; left: 0; top: 0; width: var(--seg); height: var(--room-h); display: grid; grid-template-rows: max-content; place-content: center; transform-origin: 0 0; will-change: transform;
 }
@@ -958,10 +958,18 @@ html.js-motion .fold-text-piece {
 .is-3d .pg-mirror.is-right { transform: translate3d(var(--half), var(--room-h), var(--z)) scaleY(-1) rotateY(-90deg) translate(-50%, -50%); }
 .is-3d .pg-item.is-right { transform: translate3d(var(--half), 0, var(--z)) rotateY(-90deg) translate(-50%, -50%); }
 /* lamp over the picture and its light on the wall */
-.is-3d .pg-item .pg-in::before { content: ""; position: absolute; z-index: -1; left: 0; width: 1230px; top: 50%; height: 800px; translate: 0 -50%; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 44%, var(--glow), rgba(255, 150, 80, 0.16) 58%, transparent 78%); }
+.is-3d .pg-item .pg-in::before { content: ""; position: absolute; z-index: -1; left: 0; width: 1230px; top: 50%; height: 800px; translate: 0 -50%; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 44%, var(--glow), rgba(255, 176, 60, 0.4) 55%, transparent 78%); }
 .is-3d.is-tall .pg-item .pg-in::before { width: 730px; top: 0; height: 560px; translate: none; }
 .pg-art { position: relative; display: block; }
-.is-3d .pg-art::before { content: ""; position: absolute; left: 34%; right: 34%; top: -38px; height: 7px; border-radius: 9px; background: #ffe0bd; box-shadow: 0 0 32px 7px rgba(255, 170, 90, 0.6); }
+.is-3d .pg-art::before { content: ""; position: absolute; left: 34%; right: 34%; top: -38px; height: 7px; border-radius: 9px; background: #fffbe8; box-shadow: 0 0 36px 10px rgba(255, 244, 190, 0.9); }
+/* dark text and buttons on the bright walls */
+.is-3d .pg-num, .is-3d .pg-name, .is-3d .pg-summary, .is-3d .pg-meta, .is-3d .pg-detail { color: var(--color-bg); }
+.is-3d .pg-name a:hover { color: #fff; }
+.is-3d .pg-tags .chip { color: var(--color-bg); border-color: rgba(11, 8, 7, 0.55); background: rgba(255, 255, 255, 0.16); }
+.is-3d .pg-links .btn-primary { background: var(--color-bg); color: #fff; }
+.is-3d .pg-links .btn-primary:hover { background: #fff; color: var(--color-bg); }
+.is-3d .pg-links .btn-ghost { background: transparent; color: var(--color-bg); border-color: var(--color-bg); }
+.is-3d .pg-links .btn-ghost:hover { background: var(--color-bg); color: #fff; }
 .is-3d .pg-num { font-size: 20px; }
 .is-3d .pg-name { font-size: 84px; margin-top: 4px; }
 .is-3d .pg-summary { font-size: 18.5px; margin-top: 14px; }
