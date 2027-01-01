@@ -10,7 +10,7 @@ export const site = {
   firstName: "Umer",
   role: "Front-End Developer",
   location: "Bahawalpur, Pakistan",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://umer.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://umer-azan-portfolio.vercel.app",
   /**
    * Formspree form id (https://formspree.io/f/<id>), set up by Umer and delivering to his Gmail.
    * The contact form posts straight to Formspree from the browser, so it works on any host,
