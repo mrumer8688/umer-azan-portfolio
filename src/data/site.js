@@ -188,7 +188,36 @@ export const projects = [
     shots: ["/images/projects/rankify-home.webp", "/images/projects/rankify-workspace.webp", "/images/projects/rankify-audit.webp", "/images/projects/rankify-technical-seo.webp", "/images/projects/rankify-on-page-seo.webp"],
     shotAlts: ["Workspace overview", "Website audit result", "Technical SEO findings", "On-page SEO inspector"],
   },
-
+  {
+    slug: "fintrack",
+    name: "FinTrack",
+    summary:
+      "Smart Personal Finance Platform — a full-stack MERN + TypeScript app to track income, expenses, budgets, goals and bills, with a Financial Health Score, spending heatmap and a real AI Copilot that answers from your own data.",
+    overview:
+      "FinTrack is a live, full-stack personal finance platform built with React and TypeScript on the front end and Node.js, Express and MongoDB on the back end. Every user gets a private account that starts at zero and fills with their own real data: transactions, accounts and wallets, budgets, savings goals, recurring bills and transactions, reports and a calendar view. Insights turn that data into a Financial Health Score, a spending heatmap and smart insights, and the AI Copilot answers questions about your money using only your own FinTrack data. The interface uses a Tangerine Orange + Charcoal identity with Playfair Display headings, balanced dark and light sections and a normal ambient background animation, fully responsive on mobile, tablet and desktop.",
+    goal: "To help people not just track their money, but understand their financial behaviour — where it goes, what is at risk, and how much they can save.",
+    tags: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "AI Copilot"],
+    verified: true,
+    image: "/images/projects/fintrack-cover.svg",
+    liveUrl: "https://fintrack-omega-livid.vercel.app",
+    repoUrl: "https://github.com/mrumer8688/fintrack",
+    accent: "tangerine",
+    features: [
+      "Real accounts with secure sign-up, login and password-reset email; every user's data is private and starts at zero",
+      "Dashboard with total balance, income, expenses and saved, realistic flip bank cards for Bank, Cash, JazzCash and EasyPaisa",
+      "Transactions with search, filters, tags, receipt photos and CSV import/export",
+      "Budgets with Safe / Warning / Over status, savings goals, bills and recurring transactions that add themselves on time",
+      "Reports with period selector (This Month, Last Month, Last 6 Months, This Year) and PDF download",
+      "Insights — Financial Health Score, spending heatmap, smart insights and a What-If simulator",
+      "Real AI Copilot that answers questions from your own income, spending, budgets, goals and bills",
+      "Calendar view, notifications, custom categories, dark/light mode and installable mobile app (PWA)",
+    ],
+    notes:
+      "Sample numbers on the landing page are clearly labelled Preview content. Inside the app there is no sample data — a new account starts at zero and every figure comes from the user's own entries. The AI Copilot answers only from that user's FinTrack data and gives general budgeting guidance, not professional financial advice.",
+    role: "Front-End Developer — design direction, UX structure, front-end build direction and quality assurance",
+    projectType: "Solo project (independently developed)",
+    shots: ["/images/projects/fintrack-cover.svg"],
+  },
 ];
 
 export const experience = [

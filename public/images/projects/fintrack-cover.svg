@@ -1,9 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1450"/><stop offset=".55" stop-color="#120a24"/><stop offset="1" stop-color="#050505"/></linearGradient>
-<radialGradient id="o" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#ff6a00" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
-<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity=".25"/></linearGradient></defs>
-<rect width="900" height="1200" fill="url(#g)"/><path d="M0 0 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 40 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 80 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 120 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 160 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 200 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 240 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 280 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 320 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 360 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 400 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 440 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 480 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 520 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 560 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 600 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 640 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 680 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 720 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 760 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 800 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 840 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 880 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 920 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 960 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 1000 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 1040 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 1080 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 1120 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 1160 H900" stroke="#fff" stroke-opacity=".05"/><path d="M0 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M40 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M80 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M120 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M160 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M200 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M240 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M280 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M320 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M360 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M400 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M440 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M480 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M520 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M560 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M600 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M640 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M680 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M720 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M760 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M800 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M840 0 V1200" stroke="#fff" stroke-opacity=".05"/><path d="M880 0 V1200" stroke="#fff" stroke-opacity=".05"/><rect width="900" height="1200" fill="url(#o)"/>
-<circle cx="450" cy="540" r="190" fill="none" stroke="#ff6a00" stroke-opacity=".35" stroke-width="2"/>
-<circle cx="450" cy="540" r="250" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/>
-<text x="450" y="620" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="240" fill="url(#t)">F</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf6ef"/><stop offset=".55" stop-color="#fbe8d3"/><stop offset="1" stop-color="#f6d9b8"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12151d"/><stop offset=".55" stop-color="#293041"/><stop offset="1" stop-color="#3b4356"/>
+    </linearGradient>
+    <linearGradient id="tang" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e85d04"/><stop offset=".6" stop-color="#f48c06"/><stop offset="1" stop-color="#faa307"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#faa307" stop-opacity=".55"/><stop offset="1" stop-color="#faa307" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#7a3a06" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1330" cy="120" r="380" fill="url(#glow)"/>
+  <circle cx="120" cy="900" r="300" fill="url(#glow)" opacity=".7"/>
+  <g stroke="#e85d04" stroke-opacity=".08"><path d="M0 125H1600M0 250H1600M0 375H1600M0 500H1600M0 625H1600M0 750H1600M0 875H1600M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/></g>
+
+  <!-- Text left -->
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <rect x="96" y="150" width="64" height="64" rx="16" fill="url(#tang)"/>
+    <g fill="#fff"><rect x="112" y="184" width="9" height="18" rx="3"/><rect x="127" y="172" width="9" height="30" rx="3"/><rect x="142" y="160" width="9" height="42" rx="3"/></g>
+    <text x="96" y="330" font-size="104" font-weight="700" fill="#202634">Fin<tspan fill="#e85d04" font-style="italic">Track</tspan></text>
+    <text x="100" y="392" font-family="Arial, sans-serif" font-size="30" letter-spacing="6" fill="#9a4a08">SMART PERSONAL FINANCE</text>
+    <text x="100" y="470" font-family="Arial, sans-serif" font-size="34" fill="#5b4a38">Don’t just track money.</text>
+    <text x="100" y="522" font-family="Arial, sans-serif" font-size="34" fill="#5b4a38">Understand it.</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="25" font-weight="700">
+    <rect x="96" y="592" width="196" height="54" rx="27" fill="#d9f5ec"/><text x="126" y="628" fill="#147a5f">● Saved</text>
+    <rect x="312" y="592" width="210" height="54" rx="27" fill="#ffe3c2"/><text x="342" y="628" fill="#9a4a08">● Budget</text>
+    <rect x="542" y="592" width="238" height="54" rx="27" fill="#fff0c9"/><text x="572" y="628" fill="#8a5a00">● Health 82</text>
+  </g>
+  <text x="100" y="742" font-family="Arial, sans-serif" font-size="27" fill="#8a6d4f">React · TypeScript · Node.js · MongoDB · AI Copilot</text>
+
+  <!-- Visual right: finance flat-lay panel, no device -->
+  <g filter="url(#soft)">
+    <rect x="880" y="130" width="600" height="740" rx="44" fill="url(#panel)"/>
+    <rect x="880" y="130" width="600" height="740" rx="44" fill="none" stroke="#faa307" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <text x="936" y="222" font-family="Arial, sans-serif" font-size="26" letter-spacing="4" fill="#d8c3a5">TOTAL BALANCE</text>
+  <text x="936" y="300" font-family="Georgia, serif" font-size="72" font-weight="700" fill="#ffffff">Rs 248,650</text>
+  <rect x="936" y="332" width="488" height="16" rx="8" fill="#ffffff" opacity=".14"/>
+  <rect x="936" y="332" width="352" height="16" rx="8" fill="url(#tang)"/>
+
+  <!-- bar chart -->
+  <g>
+    <rect x="936" y="430" width="52" height="150" rx="12" fill="#3b4356"/>
+    <rect x="1012" y="386" width="52" height="194" rx="12" fill="#e85d04"/>
+    <rect x="1088" y="452" width="52" height="128" rx="12" fill="#3b4356"/>
+    <rect x="1164" y="356" width="52" height="224" rx="12" fill="#faa307"/>
+    <rect x="1240" y="410" width="52" height="170" rx="12" fill="#2fbf9b"/>
+    <path d="M936 470 L1038 420 L1114 486 L1190 392 L1266 446 L1408 380" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <circle cx="1408" cy="380" r="12" fill="#faa307" stroke="#fff" stroke-width="5"/>
+  </g>
+
+  <!-- donut -->
+  <g transform="translate(1352 690)">
+    <circle r="86" fill="none" stroke="#3b4356" stroke-width="34"/>
+    <circle r="86" fill="none" stroke="#e85d04" stroke-width="34" stroke-dasharray="185 356" transform="rotate(-90)"/>
+    <circle r="86" fill="none" stroke="#faa307" stroke-width="34" stroke-dasharray="110 431" stroke-dashoffset="-195" transform="rotate(-90)"/>
+    <circle r="86" fill="none" stroke="#2fbf9b" stroke-width="34" stroke-dasharray="80 461" stroke-dashoffset="-315" transform="rotate(-90)"/>
+    <text y="4" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#fff">82</text>
+    <text y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" fill="#d8c3a5">HEALTH</text>
+  </g>
+
+  <!-- mini cards -->
+  <g font-family="Arial, sans-serif">
+    <rect x="936" y="640" width="300" height="86" rx="20" fill="#ffffff" opacity=".08"/>
+    <circle cx="978" cy="683" r="20" fill="#2fbf9b"/><text x="1014" y="676" font-size="24" fill="#d8c3a5">Income</text>
+    <text x="1014" y="706" font-size="28" font-weight="700" fill="#fff">Rs 145,000</text>
+    <rect x="936" y="748" width="300" height="86" rx="20" fill="#ffffff" opacity=".08"/>
+    <circle cx="978" cy="791" r="20" fill="#e64980"/><text x="1014" y="784" font-size="24" fill="#d8c3a5">Expenses</text>
+    <text x="1014" y="814" font-size="28" font-weight="700" fill="#fff">Rs 86,420</text>
+  </g>
+
+  <!-- coins -->
+  <g font-family="Georgia, serif" font-weight="700">
+    <circle cx="842" cy="824" r="46" fill="url(#tang)" stroke="#fff3df" stroke-width="6"/>
+    <text x="842" y="842" text-anchor="middle" font-size="44" fill="#fff">₨</text>
+    <circle cx="1518" cy="96" r="34" fill="#faa307" stroke="#fff3df" stroke-width="5"/>
+    <text x="1518" y="110" text-anchor="middle" font-size="32" fill="#fff">₨</text>
+  </g>
 </svg>

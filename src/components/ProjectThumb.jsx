@@ -6,6 +6,7 @@ const accents = {
   violet: "from-[#2a1450] via-[#140b26] to-[#070509]",
   silver: "from-[#3a3a3e] via-[#18181a] to-[#060606]",
   blue: "from-[#10265a] via-[#0a1430] to-[#05070d]",
+  tangerine: "from-[#3a1c05] via-[#241207] to-[#120a05]",
 };
 
 /** Real screenshot when provided; otherwise a branded cover that clearly says the screenshot is on its way. */
